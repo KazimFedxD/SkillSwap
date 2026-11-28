@@ -17,6 +17,13 @@ public class User
     public string Email { get; set; } = string.Empty;
     [Required]
     public string PasswordHash { get; set; } = string.Empty;
+
+    public int ReputationScore { get; set; } = 0;
+    public int FavourPoints { get; set; } = 0;
+    public float Rating { get; set; } = 0.0f;
+    public int RatingCount { get; set; } = 0;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
     
     public bool IsAdmin { get; set; } = false;
 
