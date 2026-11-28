@@ -1,11 +1,15 @@
 using Scalar.AspNetCore;
+using System.Text;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+
+using RazorLight;
 
 using SkillSwap.Data;
 using SkillSwap.Services;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
+using SkillSwap.Email;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +37,15 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
             ?? throw new InvalidOperationException("Jwt:Key configuration value is missing.")))
     };
 });
+
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+
+builder.Services.AddSingleton<IRazorLightEngine>(_ => new RazorLightEngineBuilder()
+    .UseFileSystemProject(Path.Combine(AppContext.BaseDirectory, "Email", "Templates"))
+    .UseMemoryCachingProvider()
+    .Build());
+
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 var app = builder.Build();
 
