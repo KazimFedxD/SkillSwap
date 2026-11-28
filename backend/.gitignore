@@ -1,0 +1,27 @@
+# Build results
+bin/
+obj/
+out/
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# Environment & secrets
+.env
+*.env
+appsettings.*.local.json
+
+# IDE / Editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+
+# OS
+.DS_Store
+Thumbs.db
+
