@@ -18,8 +18,6 @@ public class AuthService(AppDBContext context, IConfiguration configuration) : I
 {
 
     private readonly PasswordHasher<User> passwordHasher = new PasswordHasher<User>();
-
-    private async Task<User?> GetUserByEmailAsync(string email) => await context.Users.FirstOrDefaultAsync(u => u.Email == email);
     
 
     private bool checkPassword(User user, string password)
@@ -82,7 +80,7 @@ public class AuthService(AppDBContext context, IConfiguration configuration) : I
     
     private async Task<User?> ValidateRefreshToken(string email, string refreshToken)
     {
-        var user = await GetUserByEmailAsync(email);
+        var user = await context.GetUserByEmail(email);
         if (user == null || user.RefreshToken != refreshToken || user.RefreshTokenExpiryTime <= DateTime.Now)
             return null;
         
@@ -93,7 +91,7 @@ public class AuthService(AppDBContext context, IConfiguration configuration) : I
     public async Task<UserResponse?> CreateAccount(string username, string email, string password)
     {
 
-        if (await GetUserByEmailAsync(email) != null)
+        if (await context.GetUserByEmail(email) != null)
             throw new InvalidOperationException("User with this email already exists.");
         
 
@@ -115,7 +113,7 @@ public class AuthService(AppDBContext context, IConfiguration configuration) : I
         if (email == null || password == null)
             throw new ArgumentNullException("Email and password must be provided.");
         
-        if (await GetUserByEmailAsync(email) is not User user)
+        if (await context.GetUserByEmail(email) is not User user)
             throw new InvalidOperationException("Invalid credentials.");
         
         if (!checkPassword(user, password))

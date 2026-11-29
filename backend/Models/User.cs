@@ -20,6 +20,7 @@ public class User
 
     public int ReputationScore { get; set; } = 0;
     public int FavourPoints { get; set; } = 0;
+    [Range(0.0, 5.0)]
     public float Rating { get; set; } = 0.0f;
     public int RatingCount { get; set; } = 0;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
