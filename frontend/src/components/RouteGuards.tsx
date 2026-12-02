@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { RefreshCw } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { NotFoundPage } from '../pages/NotFoundPage';
 
 function SessionBootScreen() {
   return (
@@ -45,6 +46,21 @@ export function GuestOnlyRoute() {
     const redirectTo =
       (location.state as { from?: string } | null)?.from || '/app';
     return <Navigate to={redirectTo} replace />;
+  }
+
+  return <Outlet />;
+}
+
+export function AdminRoute() {
+  const { status, user } = useAuth();
+
+  if (status === 'loading') {
+    return <SessionBootScreen />;
+  }
+
+  // Return the same 404 Not Found page to non-admins and guests so admin routes are not exposed
+  if (status !== 'authenticated' || user?.role !== 'Admin') {
+    return <NotFoundPage />;
   }
 
   return <Outlet />;

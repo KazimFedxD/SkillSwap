@@ -6,13 +6,14 @@ import {
   Repeat,
   Trophy,
   Award,
+  Shield,
   LogOut,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const NAV_ITEMS = [
   { to: '/app', label: 'Ledger Overview', icon: LayoutDashboard, end: true },
-  { to: '/app/skills', label: 'Skill Marketplace', icon: Compass, badge: 'WIP' },
+  { to: '/app/skills', label: 'Skill Marketplace', icon: Compass },
   { to: '/app/exchanges', label: 'Swaps & Favors', icon: Repeat, badge: 'Phase 3' },
   { to: '/app/leaderboard', label: 'Leaderboard', icon: Trophy, badge: 'Phase 5' },
   { to: '/app/portfolio', label: 'Verified Portfolio', icon: Award, badge: 'Phase 5' },
@@ -89,6 +90,13 @@ export function AppShell() {
                 {badge && <span className="nav-soon-dot">{badge}</span>}
               </NavLink>
             ))}
+            {user?.role === 'Admin' && (
+              <Link to="/admin/categories" className="app-nav-link app-nav-admin">
+                <Shield size={15} />
+                Categories
+                <span className="nav-admin-dot">Admin</span>
+              </Link>
+            )}
           </div>
         </nav>
       </header>

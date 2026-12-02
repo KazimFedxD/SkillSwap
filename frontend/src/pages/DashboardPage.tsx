@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import {
   RefreshCw,
   ShieldCheck,
+  Shield,
   KeyRound,
   Coins,
   Trophy,
@@ -26,17 +27,6 @@ const SECTION_BLUEPRINTS: Record<
     endpoints: string[];
   }
 > = {
-  skills: {
-    stamp: 'Phase 1 • Backend WIP',
-    title: 'Skill Discovery & Marketplace',
-    summary:
-      'Browse Skills Offered and Skills Wanted across Programming, Design, Writing, Tutoring, and Media with proficiency and category filters.',
-    endpoints: [
-      'GET /api/skill?query=...',
-      'GET /api/skill/{id}',
-      'POST /api/skill (Bearer JWT)',
-    ],
-  },
   exchanges: {
     stamp: 'Phase 2–4 • Upcoming',
     title: 'Direct Swaps & 2x Favor Requests',
@@ -65,8 +55,8 @@ const SECTION_BLUEPRINTS: Record<
 };
 
 export function ModulePlaceholderPage() {
-  const { section = 'skills' } = useParams<{ section: string }>();
-  const meta = SECTION_BLUEPRINTS[section] ?? SECTION_BLUEPRINTS.skills;
+  const { section = 'exchanges' } = useParams<{ section: string }>();
+  const meta = SECTION_BLUEPRINTS[section] ?? SECTION_BLUEPRINTS.exchanges;
 
   return (
     <div className="ledger-card panel-card reveal" style={{ maxWidth: 760 }}>
@@ -175,15 +165,23 @@ export function DashboardPage() {
             Good to see you, <span className="font-display">{user?.username}</span>.
           </h1>
           <p style={{ margin: 0, color: 'var(--ink-secondary)' }}>
-            Your JWT session is wired to the ASP.NET Core API—ready for Skill
-            Marketplace listings next.
+            Your JWT session is wired to the ASP.NET Core API—Skill Marketplace and
+            category listings are live.
           </p>
         </div>
 
-        <Link to="/app/skills" className="btn btn-ink">
-          <Compass size={16} />
-          Preview Skills Slot
-        </Link>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+          {user?.role === 'Admin' && (
+            <Link to="/admin/categories" className="btn btn-ghost">
+              <Shield size={16} />
+              Admin Categories
+            </Link>
+          )}
+          <Link to="/app/skills" className="btn btn-ink">
+            <Compass size={16} />
+            Open Skill Marketplace
+          </Link>
+        </div>
       </div>
 
       <section
@@ -341,18 +339,35 @@ export function DashboardPage() {
           <div className="roadmap-list">
             <Link to="/app/skills" className="roadmap-item">
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
-                <Compass size={17} style={{ color: 'var(--accent)' }} />
+                <Compass size={17} style={{ color: 'var(--forest)' }} />
                 <div>
                   <strong style={{ display: 'block', fontSize: '0.9rem' }}>
                     Skill Marketplace
                   </strong>
                   <span style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>
-                    Search, filter &amp; publish Offered / Wanted skills
+                    Search, filter, publish, edit &amp; delete Offered / Wanted skills
                   </span>
                 </div>
               </div>
-              <span className="stamp stamp-terracotta">Next Up</span>
+              <span className="stamp stamp-forest">Live</span>
             </Link>
+
+            {user?.role === 'Admin' && (
+              <Link to="/admin/categories" className="roadmap-item">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+                  <Shield size={17} style={{ color: 'var(--ochre)' }} />
+                  <div>
+                    <strong style={{ display: 'block', fontSize: '0.9rem' }}>
+                      Category Management Console
+                    </strong>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>
+                      Admin-only CRUD for marketplace categories
+                    </span>
+                  </div>
+                </div>
+                <span className="stamp stamp-ochre">Admin</span>
+              </Link>
+            )}
 
             <Link to="/app/exchanges" className="roadmap-item">
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>

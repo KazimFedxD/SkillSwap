@@ -48,8 +48,10 @@ export interface LoginPayload {
   password: string;
 }
 
-// Mirrors backend/DTOs/SkillDTO.cs so Phase 1 Marketplace plugs straight in
-export type ListingType = 0 | 1 | 'Offered' | 'Wanted';
+// Mirrors backend/DTOs/SkillDTO.cs, CategoryDTO.cs, and AuthDTOs.cs
+export type ListingTypeCode = 0 | 1; // 0 = Offered, 1 = Wanted
+export type ListingType = ListingTypeCode | 'Offered' | 'Wanted';
+export type MatchMode = 0 | 1; // 0 = Any, 1 = All
 
 export interface SkillItem {
   id: number;
@@ -60,4 +62,38 @@ export interface SkillItem {
   listingType: ListingType;
   user: string;
   createdAt: string;
+}
+
+export interface SkillPayload {
+  name: string;
+  description: string;
+  proficiencyLevel: number;
+  categoryName: string;
+  listingType: ListingTypeCode;
+}
+
+export interface SkillFilterParams {
+  query?: string;
+  categoryName?: string;
+  minimumProficiency?: number;
+  maximumProficiency?: number;
+  listingType?: ListingTypeCode;
+  userEmail?: string;
+}
+
+export interface CategoryItem {
+  id: number;
+  name: string;
+  description: string;
+  skillCount: number;
+}
+
+export interface CategoryPayload {
+  name: string;
+  description: string;
+}
+
+export interface UserNameItem {
+  id: number;
+  username: string;
 }

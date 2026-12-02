@@ -7,7 +7,9 @@
     "dev": "node run-vite.mjs",
     "build": "tsc --noEmit && node run-vite.mjs build",
     "preview": "node run-vite.mjs preview",
-    "test:auth": "node src/lib/auth-storage.test.ts"
+    "test:auth": "node src/lib/auth-storage.test.ts",
+    "test:skills": "node src/lib/skills-utils.test.ts",
+    "test": "npm run test:auth && npm run test:skills"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

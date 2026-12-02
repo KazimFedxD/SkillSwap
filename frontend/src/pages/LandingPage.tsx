@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowLeftRight,
+  Compass,
   Sparkles,
   ShieldCheck,
   Coins,
@@ -25,6 +26,10 @@ export function LandingPage() {
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+            <Link to="/skills" className="btn btn-ghost btn-sm">
+              <Compass size={15} />
+              Browse Skills
+            </Link>
             {isAuthenticated ? (
               <>
                 <span
@@ -73,18 +78,25 @@ export function LandingPage() {
 
             <div className="hero-actions">
               {isAuthenticated ? (
-                <Link to="/app" className="btn btn-primary">
-                  Continue to Ledger ({user?.username})
-                  <ArrowRight size={17} />
-                </Link>
+                <>
+                  <Link to="/app" className="btn btn-primary">
+                    Continue to Ledger ({user?.username})
+                    <ArrowRight size={17} />
+                  </Link>
+                  <Link to="/app/skills" className="btn btn-ghost">
+                    <Compass size={16} />
+                    Open Marketplace
+                  </Link>
+                </>
               ) : (
                 <>
                   <Link to="/register" className="btn btn-primary">
                     Create Member Account
                     <ArrowRight size={17} />
                   </Link>
-                  <Link to="/login" className="btn btn-ghost">
-                    I already have a pass
+                  <Link to="/skills" className="btn btn-ghost">
+                    <Compass size={16} />
+                    Browse Skills
                   </Link>
                 </>
               )}

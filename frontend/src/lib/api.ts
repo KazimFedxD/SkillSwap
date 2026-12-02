@@ -1,15 +1,31 @@
 import { clearSession, loadSession, saveSession } from './auth-storage.ts';
+import {
+  buildSkillFilterBody,
+  filterAndDedupeSkills,
+  hasAdvancedSkillFilters,
+} from './skills-utils.ts';
 import type {
   ApiError,
   ApiResponse,
+  CategoryItem,
+  CategoryPayload,
+  ListingTypeCode,
   LoginPayload,
+  MatchMode,
   RegisterPayload,
+  SkillFilterParams,
+  SkillItem,
+  SkillPayload,
   StoredSession,
   TokenResponse,
+  UserNameItem,
   UserResponse,
 } from './types.ts';
 
 const API_BASE = (import.meta.env?.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? '';
+// ponytail: configurable filter route; defaults to /api/skill/search (avoids POST /api/skill collision with CreateSkill)
+const SKILL_FILTER_PATH =
+  (import.meta.env?.VITE_SKILL_FILTER_PATH as string | undefined)?.trim() || '/api/skill/search';
 
 export class ApiRequestError extends Error {
   status: number;
@@ -221,6 +237,208 @@ export const authApi = {
   checkAdmin() {
     return apiRequest<string>('/api/auth/admin', {
       method: 'GET',
+    });
+  },
+};
+
+function isEmptyNotFound(err: unknown): boolean {
+  return err instanceof ApiRequestError && err.status === 404;
+}
+
+function isUnmappedRoute(err: unknown): boolean {
+  return (
+    err instanceof ApiRequestError &&
+    (err.status === 405 || (err.status === 404 && err.errors.length === 0))
+  );
+}
+
+function withQueryParam(path: string, query?: string): string {
+  const trimmed = query?.trim();
+  if (!trimmed) return path;
+  const qs = new URLSearchParams({ query: trimmed }).toString();
+  return `${path}?${qs}`;
+}
+
+async function fetchSkillsGet(query?: string): Promise<SkillItem[]> {
+  try {
+    const res = await apiRequest<SkillItem[]>(withQueryParam('/api/skill', query), {
+      method: 'GET',
+    });
+    return res.data ?? [];
+  } catch (err) {
+    if (isEmptyNotFound(err)) return [];
+    throw err;
+  }
+}
+
+export const skillsApi = {
+  async list(filters: SkillFilterParams = {}): Promise<SkillItem[]> {
+    if (!hasAdvancedSkillFilters(filters)) {
+      const items = await fetchSkillsGet(filters.query);
+      return filterAndDedupeSkills(items, filters);
+    }
+
+    try {
+      const res = await apiRequest<SkillItem[]>(
+        withQueryParam(SKILL_FILTER_PATH, filters.query),
+        {
+          method: 'POST',
+          body: buildSkillFilterBody(filters),
+        }
+      );
+      return filterAndDedupeSkills(res.data ?? [], filters);
+    } catch (err) {
+      if (isUnmappedRoute(err)) {
+        // Fallback to GET /api/skill + client-side filtering if filter POST route is not mapped yet
+        const fallback = await fetchSkillsGet(filters.query);
+        return filterAndDedupeSkills(fallback, filters);
+      }
+      if (isEmptyNotFound(err)) return [];
+      throw err;
+    }
+  },
+
+  async listAll(filters: Omit<SkillFilterParams, 'listingType'> = {}): Promise<SkillItem[]> {
+    const [offered, wanted] = await Promise.all([
+      skillsApi.list({ ...filters, listingType: 0 }),
+      skillsApi.list({ ...filters, listingType: 1 }),
+    ]);
+    return filterAndDedupeSkills([...offered, ...wanted], filters);
+  },
+
+  async getById(id: number): Promise<SkillItem> {
+    const res = await apiRequest<SkillItem>(`/api/skill/${id}`, {
+      method: 'GET',
+    });
+    if (!res.data) {
+      throw new ApiRequestError('Skill details were empty.', 404);
+    }
+    return res.data;
+  },
+
+  async create(payload: SkillPayload): Promise<SkillItem> {
+    const res = await apiRequest<SkillItem>('/api/skill', {
+      method: 'POST',
+      body: {
+        name: payload.name.trim(),
+        description: payload.description.trim(),
+        proficiencyLevel: payload.proficiencyLevel,
+        categoryName: payload.categoryName.trim(),
+        listingType: payload.listingType,
+      },
+    });
+    if (!res.data) {
+      throw new ApiRequestError('Skill creation returned no data.', 500);
+    }
+    return res.data;
+  },
+
+  async update(id: number, payload: SkillPayload): Promise<SkillItem> {
+    const res = await apiRequest<SkillItem>(`/api/skill/${id}`, {
+      method: 'PUT',
+      body: {
+        name: payload.name.trim(),
+        description: payload.description.trim(),
+        proficiencyLevel: payload.proficiencyLevel,
+        categoryName: payload.categoryName.trim(),
+        listingType: payload.listingType,
+      },
+    });
+    if (!res.data) {
+      throw new ApiRequestError('Skill update returned no data.', 500);
+    }
+    return res.data;
+  },
+
+  async remove(id: number): Promise<void> {
+    await apiRequest<null>(`/api/skill/${id}`, {
+      method: 'DELETE',
+    });
+  },
+
+  async findUsersBySkill(
+    skillNames: string[],
+    matchMode: MatchMode = 1,
+    listingType: ListingTypeCode = 0
+  ): Promise<UserNameItem[]> {
+    const params = new URLSearchParams();
+    for (const name of skillNames) {
+      const trimmed = name.trim();
+      if (trimmed) params.append('skillNames', trimmed);
+    }
+    params.set('matchMode', String(matchMode));
+    params.set('listingType', String(listingType));
+
+    try {
+      const res = await apiRequest<UserNameItem[]>(
+        `/api/skill/users-by-skill?${params.toString()}`,
+        {
+          method: 'POST',
+        }
+      );
+      return res.data ?? [];
+    } catch (err) {
+      if (isEmptyNotFound(err)) return [];
+      throw err;
+    }
+  },
+};
+
+export const categoriesApi = {
+  async list(query?: string): Promise<CategoryItem[]> {
+    try {
+      const res = await apiRequest<CategoryItem[]>(withQueryParam('/api/category', query), {
+        method: 'GET',
+      });
+      return res.data ?? [];
+    } catch (err) {
+      if (isEmptyNotFound(err)) return [];
+      throw err;
+    }
+  },
+
+  async getByIdOrName(idOrName: string | number): Promise<CategoryItem> {
+    const res = await apiRequest<CategoryItem>(
+      `/api/category/${encodeURIComponent(String(idOrName))}`,
+      { method: 'GET' }
+    );
+    if (!res.data) {
+      throw new ApiRequestError('Category details were empty.', 404);
+    }
+    return res.data;
+  },
+
+  async create(payload: CategoryPayload): Promise<CategoryItem> {
+    const res = await apiRequest<CategoryItem>('/api/category', {
+      method: 'POST',
+      body: {
+        name: payload.name.trim(),
+        description: payload.description.trim(),
+      },
+    });
+    if (!res.data) {
+      throw new ApiRequestError('Category creation returned no data.', 500);
+    }
+    return res.data;
+  },
+
+  async update(id: number, payload: CategoryPayload): Promise<CategoryItem> {
+    const res = await apiRequest<CategoryItem>(`/api/category/${id}`, {
+      method: 'PUT',
+      body: {
+        name: payload.name.trim(),
+        description: payload.description.trim(),
+      },
+    });
+    if (!res.data) {
+      throw new ApiRequestError('Category update returned no data.', 500);
+    }
+    return res.data;
+  },
+
+  async remove(id: number): Promise<void> {
+    await apiRequest<null>(`/api/category/${id}`, {
+      method: 'DELETE',
     });
   },
 };

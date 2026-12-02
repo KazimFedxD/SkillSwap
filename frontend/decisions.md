@@ -10,3 +10,15 @@
 - Modifying `backend/Program.cs` to add CORS (forbidden by strict `frontend/`-only constraint).
 - Adding Axios, Zustand/Redux, `jwt-decode`, or `react-hook-form` + `zod` (native Web APIs and React Context cover the full auth surface in ~250 lines).
 - Generic SaaS UI kits; adopted a custom warm archival parchment + espresso ink "Editorial Craft Guild / Barter Ledger" design system tailored to peer-to-peer skill bartering.
+
+## 2026-12-02 22:18 — Skill Marketplace CRUD, Dual Public/Workspace Views & 404-Masked Standalone Admin Categories
+**Decision:** Wired `SkillController` and `CategoryController` into `frontend/src/lib/api.ts` (`skillsApi`, `categoriesApi`), exposed a shared `SkillsMarketplace` view at both public `/skills` (read-only browse + `users-by-skill` Find Members tab) and authenticated `/app/skills` (full Create/Edit/Delete + My Skills), and added a standalone `/admin/categories` console guarded by `AdminRoute` that renders the exact same `NotFoundPage` (`404`) to non-admins and unauthenticated visitors.
+**Why:**
+1. Returning the identical `404` page for non-admins/guests on `/admin/categories` avoids disclosing that an admin console exists while hiding admin links from `AppShell` and `DashboardPage` for regular users.
+2. `SkillController.GetSkills` and `CategoryController.GetCategories` return HTTP `404` when empty; treating `404` as `[]` on list/search endpoints gives clean empty states without error banners.
+3. Browsers disallow request bodies on `GET`; `skillsApi.list()` routes simple queries through `GET /api/skill?query=...` and advanced filter bodies through `POST` (`VITE_SKILL_FILTER_PATH`, default `/api/skill/search` to avoid colliding with `POST /api/skill` `CreateSkill`), falling back to `GET /api/skill` + client-side `filterAndDedupeSkills()` if the filter route is unmapped.
+4. `CategoryService.DeleteCategory` cascades and removes every skill in the deleted category; adding an explicit two-step inline confirmation warning prevents accidental data loss.
+**Rejected:**
+- Sending a JSON body on `GET /api/skill` (impossible in browsers per WHATWG Fetch Standard).
+- Showing a `403 Forbidden` screen on `/admin/categories` (explicitly requested to show `404 Not Found` instead).
+- Duplicating the Marketplace UI between `/skills` and `/app/skills` (one shared component parameterized by `publicMode` keeps maintenance minimal).
