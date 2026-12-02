@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Authorization;
 
 using SkillSwap.DTOs;
 using SkillSwap.Services;
-
 [ApiController]
 [Route("api/[controller]")]
 public class CategoryController(ICategoryService service) : ControllerBase
@@ -49,8 +48,11 @@ public class CategoryController(ICategoryService service) : ControllerBase
             category = await service.GetCategoryByName(IdOrName);
         }
         if (category == null)
-            return NotFound(new ErrorResponse<object>("Category not found", new List<Error> { new Error { Type = "NotFound", Message = $"No category found with ID or name {id}." } }, statusCode: 404));
+            return NotFound(new ErrorResponse<object>("Category not found", new List<Error> { new Error { Type = "NotFound", Message = $"No category found with ID or name {IdOrName}." } }, statusCode: 404));
         return Ok(new SuccessResponse<CategoryResponse>("Category retrieved successfully", category));
+        }
+        catch (InvalidOperationException e) {
+            return BadRequest(new ErrorResponse<object>("Category not found", new List<Error> { new Error { Type = "NotFound", Message = e.Message } }, statusCode: 404));
         }
     
     }  

@@ -16,7 +16,7 @@ public interface ISkillService
                                                 string? category = null,
                                                 float? minProficiency = null,
                                                 float? maxProficiency = null,
-                                                ListingType listingType = ListingType.Offered,
+                                                ListingType? listingType = ListingType.Offered,
                                                 string? userEmail = null
     );
 

@@ -16,15 +16,7 @@ public class SkillService(DataManager db) : ISkillService
         User user = db.GetUserById(UserId) ?? throw new InvalidOperationException($"User with ID '{UserId}' does not exist.");
 
 
-        Skill newSkill = new Skill
-        {
-            Name = Name,
-            Description = Description,
-            ProficiencyLevel = ProficiencyLevel,
-            ListingType = ListingType,
-            User = user,
-            Category = category
-        };
+        Skill newSkill = new Skill(Name, Description, ProficiencyLevel, ListingType, category, user);
         db.Skills.Add(newSkill);
         db.SaveChanges();
         return new SkillResponse(newSkill);
@@ -48,7 +40,7 @@ public class SkillService(DataManager db) : ISkillService
         return new SkillResponse(skill);
     }
 
-    public async Task<IEnumerable<SkillResponse>> GetSkills(string? query = null, string? category = null, float? minProficiency = null, float? maxProficiency = null, ListingType listingType = ListingType.Offered, string? userEmail = null)
+    public async Task<IEnumerable<SkillResponse>> GetSkills(string? query = null, string? category = null, float? minProficiency = null, float? maxProficiency = null, ListingType? listingType = ListingType.Offered, string? userEmail = null)
     {
         IEnumerable<Skill> skills = db.Skills.AsEnumerable().Where(s => s.ListingType == listingType);
         if (!string.IsNullOrWhiteSpace(category))

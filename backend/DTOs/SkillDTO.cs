@@ -21,8 +21,8 @@ public class SkillResponse
         Description = skill.Description;
         ProficiencyLevel = skill.ProficiencyLevel;
         ListingType = skill.ListingType;
-        Category = skill.Category?.Name!; // Assuming Category is optional
-        User = skill.User.Email; 
+        Category = skill.Category.Name;
+        User = skill.User.Email;
         CreatedAt = skill.CreatedAt;
     }
 }

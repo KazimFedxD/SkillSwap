@@ -21,6 +21,16 @@ public class DataManager
         Skills = new DataSet<Skill>(Path.Combine(folder, "skills.json"));
 
         SeedCategories();
+        FillSkillFromId();
+    }
+
+    private void FillSkillFromId()
+    {
+        foreach (var skill in Skills)
+        {
+            skill.User = Users.FirstOrDefault(u => u.Id == skill.UserId) ?? throw new InvalidOperationException($"User with ID '{skill.UserId}' does not exist.");
+            skill.Category = Categories.FirstOrDefault(c => c.Id == skill.CategoryId) ?? throw new InvalidOperationException($"Category with ID '{skill.CategoryId}' does not exist.");
+        }
     }
 
     private void SeedCategories()
