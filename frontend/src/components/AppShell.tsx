@@ -10,6 +10,7 @@ import {
   LogOut,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { ThemeToggle } from './ThemeToggle';
 
 const NAV_ITEMS = [
   { to: '/app', label: 'Ledger Overview', icon: LayoutDashboard, end: true },
@@ -45,6 +46,7 @@ export function AppShell() {
           </div>
 
           <div className="user-cluster">
+            <ThemeToggle />
             <div className="user-pill">
               <span className="user-avatar" aria-hidden="true">
                 {initial}

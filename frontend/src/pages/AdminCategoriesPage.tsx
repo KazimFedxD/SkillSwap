@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { categoriesApi, skillsApi } from '../lib/api';
 import { validateCategoryPayload } from '../lib/skills-utils';
 import type { CategoryItem, CategoryPayload } from '../lib/types';
@@ -311,6 +312,7 @@ export function AdminCategoriesPage() {
           </div>
 
           <div className="user-cluster">
+            <ThemeToggle />
             <Link to="/app" className="btn btn-ghost btn-sm">
               <ArrowLeft size={14} />
               Workspace

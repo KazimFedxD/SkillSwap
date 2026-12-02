@@ -37,6 +37,7 @@ import type {
   UserNameItem,
 } from '../lib/types';
 import { SkillFormModal } from '../components/SkillFormModal';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 type MarketplaceTab = 'all' | 'offered' | 'wanted' | 'mine' | 'members';
 
@@ -1093,6 +1094,7 @@ export function PublicSkillsPage() {
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+            <ThemeToggle />
             {isAuthenticated ? (
               <>
                 <span

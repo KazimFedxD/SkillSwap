@@ -22,3 +22,14 @@
 - Sending a JSON body on `GET /api/skill` (impossible in browsers per WHATWG Fetch Standard).
 - Showing a `403 Forbidden` screen on `/admin/categories` (explicitly requested to show `404 Not Found` instead).
 - Duplicating the Marketplace UI between `/skills` and `/app/skills` (one shared component parameterized by `publicMode` keeps maintenance minimal).
+
+## 2026-12-02 22:43 — 3-Way Theme Switcher (Light / Dark / System) & Archival Midnight Dark Palette
+**Decision:** Added a 3-way theme system (`light` | `dark` | `system`, defaulting to `light` for brand-new visitors) backed by `src/lib/theme-storage.ts`, `src/context/ThemeContext.tsx`, an inline anti-FOUC `<head>` boot script in `index.html`, a reusable compact icon+label pill switcher (`src/components/ThemeToggle.tsx`) mounted across all layouts, and a warm "Archival Midnight Ledger" dark theme under `:root[data-theme='dark']` in `src/index.css`.
+**Why:**
+1. Preserving `:root` values verbatim and extracting previously hardcoded light colors (`.public-topbar`, `.ticket-header`, `.auth-aside`, `.input:focus`, `.modal-backdrop`, borders/shadows) into semantic tokens keeps the existing light theme 100% unchanged while ensuring WCAG AA+ contrast in dark mode.
+2. Keeping `.ticket-header` and `.auth-aside` as dedicated dark editorial ink bands (`--ticket-header-bg`, `--aside-bg`) prevents inverted mint/parchment accents from becoming illegible in dark mode.
+3. Applying `data-theme` and `colorScheme` synchronously inside `index.html` prevents a bright parchment flash when reloading with `dark` or dark-OS `system` active, while `ThemeContext` keeps live `prefers-color-scheme` and cross-tab `storage` updates synchronized.
+**Rejected:**
+- Adding a third-party theme library (`next-themes` / CSS-in-JS) when native CSS custom properties + ~80 lines of React Context cover storage, media-query listening, and cross-tab sync with zero dependencies.
+- Inverting `--shadow-ledger` / `--ink` blindly in dark mode (creates harsh bright-cream drop shadows and unreadable inverted panels).
+- Defaulting brand-new visitors to `system` without explicit preference (keeping `light` as the initial default preserves the approved light look until the user switches).

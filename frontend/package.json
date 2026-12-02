@@ -9,7 +9,8 @@
     "preview": "node run-vite.mjs preview",
     "test:auth": "node src/lib/auth-storage.test.ts",
     "test:skills": "node src/lib/skills-utils.test.ts",
-    "test": "npm run test:auth && npm run test:skills"
+    "test:theme": "node src/lib/theme-storage.test.ts",
+    "test": "npm run test:auth && npm run test:skills && npm run test:theme"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

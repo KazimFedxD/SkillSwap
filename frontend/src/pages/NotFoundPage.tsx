@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowLeftRight, Compass, FileQuestion } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 export function NotFoundPage() {
   const { status } = useAuth();
@@ -18,6 +19,7 @@ export function NotFoundPage() {
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+            <ThemeToggle />
             <Link to="/skills" className="btn btn-ghost btn-sm">
               <Compass size={15} />
               Browse Skills

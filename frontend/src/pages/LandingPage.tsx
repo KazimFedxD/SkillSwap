@@ -9,6 +9,7 @@ import {
   Flame,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 export function LandingPage() {
   const { status, user } = useAuth();
@@ -26,6 +27,7 @@ export function LandingPage() {
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+            <ThemeToggle />
             <Link to="/skills" className="btn btn-ghost btn-sm">
               <Compass size={15} />
               Browse Skills

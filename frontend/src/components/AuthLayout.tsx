@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeftRight, Sparkles, ShieldCheck } from 'lucide-react';
+import { ThemeToggle } from './ThemeToggle';
 
 interface AuthLayoutProps {
   eyebrow: string;
@@ -25,7 +26,7 @@ export function AuthLayout({
     <div className="auth-shell">
       <aside className="auth-aside">
         <div>
-          <Link to="/" className="brand-mark" style={{ color: 'var(--ink-on-dark)' }}>
+          <Link to="/" className="brand-mark" style={{ color: 'var(--aside-ink)' }}>
             <span className="brand-glyph" aria-hidden="true">
               <ArrowLeftRight size={16} />
             </span>
@@ -108,6 +109,9 @@ export function AuthLayout({
       </aside>
 
       <main className="auth-main">
+        <div className="auth-main-topbar">
+          <ThemeToggle />
+        </div>
         <div className="ledger-card auth-card reveal">
           <div className="auth-card-header">
             <span className="eyebrow">{eyebrow}</span>
