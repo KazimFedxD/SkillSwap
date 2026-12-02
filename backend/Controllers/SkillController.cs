@@ -49,4 +49,62 @@ public class SkillController(ISkillService service): ControllerBase
         } 
     }
 
+    [HttpPost("users-by-skill")]
+    public async Task<IActionResult> GetUsersBySkill([FromQuery] string[] skillNames, [FromQuery] MatchMode matchMode = MatchMode.All, [FromQuery] ListingType listingType = ListingType.Offered)
+    {
+        if (!skillNames.Any())
+            return BadRequest(new ErrorResponse<object>("Skill names are required", new List<Error> { new Error { Type = "InvalidInput", Message = "Skill names are required." } }));
+        
+        var users = await service.GetUsersBySkill(skillNames, matchMode, listingType);
+        if (users == null || !users.Any())
+            return NotFound(new ErrorResponse<object>("No users found", new List<Error> { new Error { Type = "NotFound", Message = "No users match the provided skill criteria." } }, statusCode: 404));
+        
+        return Ok(new SuccessResponse<IEnumerable<UserNameResponse>>("Users retrieved successfully", users));
+    }
+
+    [HttpPut("{id}")]
+    [Authorize]
+    public async Task<IActionResult> UpdateSkill(int id, [FromBody] SkillCreateRequest request)
+    {
+        try
+        {
+            int userId = int.Parse(User.Claims.First(c => c.Type == "UserId").Value);
+            var skill = await service.UpdateSkill(id, userId, request.Name, request.Description, request.ProficiencyLevel, request.CategoryName, request.ListingType);
+            return Ok(new SuccessResponse<SkillResponse>("Skill updated successfully", skill));
+        }
+        catch (InvalidOperationException e)
+        {
+            return NotFound(new ErrorResponse<object>("Skill not found", new List<Error> { new Error { Type = "NotFound", Message = e.Message } }, statusCode: 404));
+        }
+        catch (UnauthorizedAccessException e)
+        {
+            return StatusCode(403, new ErrorResponse<object>("You are not authorized to update this skill.", new List<Error> { new Error { Type = "Forbidden", Message = e.Message } }, statusCode: 403));
+        }
+        catch (Exception e)
+        {
+            return BadRequest(new ErrorResponse<object>("Skill update failed", new List<Error> { new Error { Type = "InvalidInput", Message = e.Message } }));
+        }
+    }   
+
+    [HttpDelete("{id}")]
+    [Authorize]
+    public async Task<IActionResult> DeleteSkill(int id)
+    {
+        try
+        {
+            int userId = int.Parse(User.Claims.First(c => c.Type == "UserId").Value);
+            bool deleted = await service.DeleteSkill(id, userId);
+            if (!deleted)
+                return NotFound(new ErrorResponse<object>("Skill not found", new List<Error> { new Error { Type = "NotFound", Message = $"No skill found with ID {id}." } }, statusCode: 404));
+            return Ok(new SuccessResponse<object>("Skill deleted successfully", null));
+        }
+        catch (UnauthorizedAccessException e)
+        {
+            return StatusCode(403, new ErrorResponse<object>("You are not authorized to delete this skill.", new List<Error> { new Error { Type = "Forbidden", Message = e.Message } }, statusCode: 403));
+        }
+        catch (InvalidOperationException e)
+        {
+            return NotFound(new ErrorResponse<object>("Skill not found", new List<Error> { new Error { Type = "NotFound", Message = e.Message } }, statusCode: 404));
+        }
+    }
 }

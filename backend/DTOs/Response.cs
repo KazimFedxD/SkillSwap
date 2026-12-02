@@ -20,7 +20,7 @@ public class GenericResponse<T>
     public GenericResponse(bool success, int statusCode, string message, T? data = default, List<Error>? errors = null)
     {
         Success = success;
-        StatusCode = success ? 200 : 400;
+        StatusCode = statusCode;
         Message = message;
         Data = data;
         Errors = errors ?? new List<Error>();

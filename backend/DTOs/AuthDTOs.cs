@@ -16,6 +16,18 @@ public class UserResponse
 
 }
 
+public class UserNameResponse
+{
+    public int Id { get; set; }
+    public string Username { get; set; } = string.Empty;
+
+    public UserNameResponse(User user)
+    {
+        Id = user.Id;
+        Username = user.Username;
+    }
+}
+
 public class RegisterRequest
 {
     public string Username { get; set; } = string.Empty;

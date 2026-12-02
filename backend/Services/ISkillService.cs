@@ -16,7 +16,7 @@ public interface ISkillService
                                                 string? category = null,
                                                 float? minProficiency = null,
                                                 float? maxProficiency = null,
-                                                ListingType? listingType = ListingType.Offered,
+                                                ListingType listingType = ListingType.Offered,
                                                 string? userEmail = null
     );
 
@@ -24,6 +24,11 @@ public interface ISkillService
 
     public Task<SkillResponse> CreateSkill(string Name, string Description, float ProficiencyLevel, string CategoryName, ListingType ListingType, int UserId);
 
-    public Task<IEnumerable<UserResponse>> GetUsersBySkill(List<string> skillNames, MatchMode matchMode, ListingType? listingType = null);
+    public Task<SkillResponse> UpdateSkill(int id, int userId, string? Name = null, string? Description = null, float? ProficiencyLevel = null, string? CategoryName = null, ListingType? ListingType = null);
+
+    public Task<bool> DeleteSkill(int id, int userId);
+
+    public Task<IEnumerable<UserNameResponse>> GetUsersBySkill(List<string> skillNames, MatchMode matchMode = MatchMode.All, ListingType listingType = ListingType.Offered);
+
 
 }

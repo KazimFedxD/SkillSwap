@@ -21,7 +21,7 @@ public class SkillResponse
         Description = skill.Description;
         ProficiencyLevel = skill.ProficiencyLevel;
         ListingType = skill.ListingType;
-        Category = skill.Category?.Name ?? string.Empty; // Assuming Category is optional
+        Category = skill.Category?.Name!; // Assuming Category is optional
         User = skill.User.Email; 
         CreatedAt = skill.CreatedAt;
     }
@@ -44,3 +44,4 @@ public class SkillRequest
     public ListingType ListingType { get; set; } = ListingType.Offered;
     public string UserEmail { get; set; } = string.Empty;
 }
+
