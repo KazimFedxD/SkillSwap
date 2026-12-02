@@ -23,9 +23,6 @@ import type {
 } from './types.ts';
 
 const API_BASE = (import.meta.env?.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? '';
-// ponytail: configurable filter route; defaults to /api/skill/search (avoids POST /api/skill collision with CreateSkill)
-const SKILL_FILTER_PATH =
-  (import.meta.env?.VITE_SKILL_FILTER_PATH as string | undefined)?.trim() || '/api/skill/search';
 
 export class ApiRequestError extends Error {
   status: number;
@@ -245,13 +242,6 @@ function isEmptyNotFound(err: unknown): boolean {
   return err instanceof ApiRequestError && err.status === 404;
 }
 
-function isUnmappedRoute(err: unknown): boolean {
-  return (
-    err instanceof ApiRequestError &&
-    (err.status === 405 || (err.status === 404 && err.errors.length === 0))
-  );
-}
-
 function withQueryParam(path: string, query?: string): string {
   const trimmed = query?.trim();
   if (!trimmed) return path;
@@ -279,20 +269,12 @@ export const skillsApi = {
     }
 
     try {
-      const res = await apiRequest<SkillItem[]>(
-        withQueryParam(SKILL_FILTER_PATH, filters.query),
-        {
-          method: 'POST',
-          body: buildSkillFilterBody(filters),
-        }
-      );
+      const res = await apiRequest<SkillItem[]>(withQueryParam('/api/skill', filters.query), {
+        method: 'POST',
+        body: buildSkillFilterBody(filters),
+      });
       return filterAndDedupeSkills(res.data ?? [], filters);
     } catch (err) {
-      if (isUnmappedRoute(err)) {
-        // Fallback to GET /api/skill + client-side filtering if filter POST route is not mapped yet
-        const fallback = await fetchSkillsGet(filters.query);
-        return filterAndDedupeSkills(fallback, filters);
-      }
       if (isEmptyNotFound(err)) return [];
       throw err;
     }
@@ -317,7 +299,7 @@ export const skillsApi = {
   },
 
   async create(payload: SkillPayload): Promise<SkillItem> {
-    const res = await apiRequest<SkillItem>('/api/skill', {
+    const res = await apiRequest<SkillItem>('/api/skill/create', {
       method: 'POST',
       body: {
         name: payload.name.trim(),

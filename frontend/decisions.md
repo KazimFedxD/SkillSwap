@@ -16,7 +16,7 @@
 **Why:**
 1. Returning the identical `404` page for non-admins/guests on `/admin/categories` avoids disclosing that an admin console exists while hiding admin links from `AppShell` and `DashboardPage` for regular users.
 2. `SkillController.GetSkills` and `CategoryController.GetCategories` return HTTP `404` when empty; treating `404` as `[]` on list/search endpoints gives clean empty states without error banners.
-3. Browsers disallow request bodies on `GET`; `skillsApi.list()` routes simple queries through `GET /api/skill?query=...` and advanced filter bodies through `POST` (`VITE_SKILL_FILTER_PATH`, default `/api/skill/search` to avoid colliding with `POST /api/skill` `CreateSkill`), falling back to `GET /api/skill` + client-side `filterAndDedupeSkills()` if the filter route is unmapped.
+3. Browsers disallow request bodies on `GET`; `skillsApi.list()` routes simple queries through `GET /api/skill?query=...` and filtered queries through `POST /api/skill?query=...` (matching `SkillController.GetSkillsFiltered`), while `skillsApi.create()` posts to `POST /api/skill/create`.
 4. `CategoryService.DeleteCategory` cascades and removes every skill in the deleted category; adding an explicit two-step inline confirmation warning prevents accidental data loss.
 **Rejected:**
 - Sending a JSON body on `GET /api/skill` (impossible in browsers per WHATWG Fetch Standard).

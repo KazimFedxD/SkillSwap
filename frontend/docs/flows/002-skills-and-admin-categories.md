@@ -18,13 +18,13 @@ Wires the React + TypeScript frontend (`frontend/`) to `SkillController` (`/api/
 3. `loadSkills()` builds `SkillFilterParams` from the active tab (`all` | `offered` | `wanted` | `mine`), search query, category chip, and min/max proficiency selects:
    - `offered` / `wanted` call `skillsApi.list(filters)`:
      - Simple queries call `fetchSkillsGet(query)` → `GET /api/skill?query=...`.
-     - Filtered queries call `POST` to `SKILL_FILTER_PATH` (default `/api/skill/search`, configurable via `VITE_SKILL_FILTER_PATH`) with `buildSkillFilterBody(filters)`. If unmapped (`405` or empty `404`), falls back to `GET /api/skill` + client-side `filterAndDedupeSkills()`.
+     - Filtered queries call `POST /api/skill?query=...` with `buildSkillFilterBody(filters)` → `SkillController.GetSkillsFiltered`.
    - `all` / `mine` call `skillsApi.listAll(filters)` → parallel Offered + Wanted fetches merged and deduplicated by `id`.
 4. Clicking **Inspect** on any card calls `handleInspect(skill)` → `skillsApi.getById(skill.id)` → `GET /api/skill/{id}` → opens `SkillDetailModal`.
 
 ### 2. Creating, Editing & Deleting Skills (`/app/skills` — Authenticated)
 1. **Create:** Clicking **Publish Skill** opens `SkillFormModal` (`src/components/SkillFormModal.tsx`) with `initialSkill = null`.
-   - `SkillFormModal.handleSubmit` runs `validateSkillPayload()` (`src/lib/skills-utils.ts`, mirroring `Skill.Validate()`), then calls `skillsApi.create(payload)` → `POST /api/skill` (with Bearer JWT + automatic 401 refresh via `apiRequest`).
+   - `SkillFormModal.handleSubmit` runs `validateSkillPayload()` (`src/lib/skills-utils.ts`, mirroring `Skill.Validate()`), then calls `skillsApi.create(payload)` → `POST /api/skill/create` (with Bearer JWT + automatic 401 refresh via `apiRequest`).
    - `onSaved()` shows a confirmation banner and triggers `loadSkills()`.
 2. **Edit:** Shown only when `isSkillOwner(skill, user?.email)` is true. Opens `SkillFormModal` pre-filled → `skillsApi.update(id, payload)` → `PUT /api/skill/{id}`.
 3. **Delete:** Clicking **Delete** toggles an inline confirmation strip (`confirmDeleteId`). Confirming calls `handleDelete(id, name)` → `skillsApi.remove(id)` → `DELETE /api/skill/{id}` and removes the card from state.
