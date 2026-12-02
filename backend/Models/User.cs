@@ -1,13 +1,10 @@
 using System.ComponentModel.DataAnnotations;
-using Microsoft.EntityFrameworkCore;
 
 namespace SkillSwap.Models;
 
 
-[Index(nameof(Email), IsUnique = true)]
-public class User
+public class User : IEntity
 {
-    [Key]
     public int Id { get; set; }
     [Required]
     [MaxLength(50)]
@@ -30,5 +27,23 @@ public class User
 
     public string? RefreshToken { get; set; }
     public DateTime? RefreshTokenExpiryTime { get; set; }
+
+    public void Validate()
+    {
+        if (string.IsNullOrWhiteSpace(Username))
+            throw new ValidationException("Username is required.");
+        if (string.IsNullOrWhiteSpace(Email))
+            throw new ValidationException("Email is required.");
+        if (string.IsNullOrWhiteSpace(PasswordHash))
+            throw new ValidationException("PasswordHash is required.");
+        if (ReputationScore < 0)
+            throw new ValidationException("ReputationScore cannot be negative.");
+        if (FavourPoints < 0)
+            throw new ValidationException("FavourPoints cannot be negative.");
+        if (Rating < 0.0f || Rating > 5.0f)
+            throw new ValidationException("Rating must be between 0.0 and 5.0.");
+        if (RatingCount < 0)
+            throw new ValidationException("RatingCount cannot be negative.");
+    }
 
 }

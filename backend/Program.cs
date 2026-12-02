@@ -1,7 +1,6 @@
 using Scalar.AspNetCore;
 using System.Text;
 
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -22,8 +21,7 @@ builder.Services.AddOpenApi();
 // Add services to the container.
 builder.Services.AddScoped<IAuthService, AuthService>();
 
-builder.Services.AddDbContext<AppDBContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddSingleton<DataManager>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options => {
     options.TokenValidationParameters = new TokenValidationParameters {

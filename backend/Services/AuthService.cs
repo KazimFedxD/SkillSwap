@@ -1,7 +1,6 @@
 using System.Security.Claims;
 using System.IdentityModel.Tokens.Jwt;
 
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 
@@ -14,7 +13,7 @@ using System.Security.Cryptography;
 
 namespace SkillSwap.Services;
 
-public class AuthService(AppDBContext context, IConfiguration configuration) : IAuthService
+public class AuthService(DataManager db, IConfiguration configuration) : IAuthService
 {
 
     private readonly PasswordHasher<User> passwordHasher = new PasswordHasher<User>();
@@ -73,14 +72,14 @@ public class AuthService(AppDBContext context, IConfiguration configuration) : I
         var refreshToken = CreateRefreshToken();
         user.RefreshToken = refreshToken;
         user.RefreshTokenExpiryTime = DateTime.Now.AddDays(7); // Set refresh token
-        context.Users.Update(user);
-        await context.SaveChangesAsync();
+        db.Users.Update(user);
+        db.SaveChanges();
         return refreshToken;
     }
     
     private async Task<User?> ValidateRefreshToken(string email, string refreshToken)
     {
-        var user = await context.GetUserByEmail(email);
+        var user = db.GetUserByEmail(email);
         if (user == null || user.RefreshToken != refreshToken || user.RefreshTokenExpiryTime <= DateTime.Now)
             return null;
         
@@ -91,7 +90,7 @@ public class AuthService(AppDBContext context, IConfiguration configuration) : I
     public async Task<UserResponse?> CreateAccount(string username, string email, string password)
     {
 
-        if (await context.GetUserByEmail(email) != null)
+        if (db.GetUserByEmail(email) != null)
             throw new InvalidOperationException("User with this email already exists.");
         
 
@@ -102,8 +101,8 @@ public class AuthService(AppDBContext context, IConfiguration configuration) : I
         };
         string hashedPassword = passwordHasher.HashPassword(new User(), password);
         user.PasswordHash = hashedPassword;
-        context.Users.Add(user);
-        await context.SaveChangesAsync();
+        db.Users.Add(user);
+        db.SaveChanges();
 
         return new UserResponse(user);
     }
@@ -113,7 +112,7 @@ public class AuthService(AppDBContext context, IConfiguration configuration) : I
         if (email == null || password == null)
             throw new ArgumentNullException("Email and password must be provided.");
         
-        if (await context.GetUserByEmail(email) is not User user)
+        if (db.GetUserByEmail(email) is not User user)
             throw new InvalidOperationException("Invalid credentials.");
         
         if (!checkPassword(user, password))

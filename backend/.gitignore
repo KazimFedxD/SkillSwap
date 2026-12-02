@@ -8,6 +8,9 @@ out/
 *.db-shm
 *.db-wal
 
+# JSON data store
+Data/Data/
+
 # Environment & secrets
 .env
 *.env
