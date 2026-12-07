@@ -1,4 +1,5 @@
 import { clearSession, loadSession, saveSession } from './auth-storage.ts';
+import { normalizeExchange } from './exchanges-utils.ts';
 import {
   buildSkillFilterBody,
   filterAndDedupeSkills,
@@ -9,6 +10,9 @@ import type {
   ApiResponse,
   CategoryItem,
   CategoryPayload,
+  CounterExchangePayload,
+  CreateExchangePayload,
+  ExchangeRecord,
   ListingTypeCode,
   LoginPayload,
   MatchMode,
@@ -422,5 +426,100 @@ export const categoriesApi = {
     await apiRequest<null>(`/api/category/${id}`, {
       method: 'DELETE',
     });
+  },
+};
+
+export const exchangesApi = {
+  async list(): Promise<ExchangeRecord[]> {
+    try {
+      const res = await apiRequest<unknown[]>('/api/exchange', {
+        method: 'GET',
+      });
+      const items = (res.data ?? []).map((raw) => normalizeExchange(raw));
+      return items.sort((a, b) => b.id - a.id);
+    } catch (err) {
+      if (isEmptyNotFound(err)) return [];
+      throw err;
+    }
+  },
+
+  async getById(exchangeId: number): Promise<ExchangeRecord> {
+    const res = await apiRequest<unknown>(`/api/exchange/${exchangeId}`, {
+      method: 'GET',
+    });
+    if (!res.data) {
+      throw new ApiRequestError('Exchange details were empty.', 404);
+    }
+    return normalizeExchange(res.data);
+  },
+
+  async create(payload: CreateExchangePayload): Promise<ExchangeRecord> {
+    const res = await apiRequest<unknown>('/api/exchange/create', {
+      method: 'POST',
+      body: {
+        title: payload.title.trim(),
+        offerorId: payload.offerorId,
+        offereeId: payload.offereeId,
+        offeredItems: payload.offeredItems,
+        requestedItems: payload.requestedItems,
+        offerorDescription: payload.offerorDescription.trim(),
+        offereeDescription: payload.offereeDescription.trim(),
+      },
+    });
+    if (!res.data) {
+      throw new ApiRequestError('Exchange creation returned no data.', 500);
+    }
+    return normalizeExchange(res.data);
+  },
+
+  async counter(
+    exchangeId: number,
+    payload: CounterExchangePayload
+  ): Promise<ExchangeRecord> {
+    const res = await apiRequest<unknown>(`/api/exchange/${exchangeId}/counter`, {
+      method: 'POST',
+      body: {
+        parentExchangeId: payload.parentExchangeId,
+        title: payload.title.trim(),
+        offeredItems: payload.offeredItems,
+        requestedItems: payload.requestedItems,
+        offerorDescription: payload.offerorDescription.trim(),
+        offereeDescription: payload.offereeDescription.trim(),
+      },
+    });
+    if (!res.data) {
+      throw new ApiRequestError('Counter-offer returned no data.', 500);
+    }
+    return normalizeExchange(res.data);
+  },
+
+  async accept(exchangeId: number): Promise<ExchangeRecord> {
+    const res = await apiRequest<unknown>(`/api/exchange/${exchangeId}/accept`, {
+      method: 'POST',
+    });
+    if (!res.data) {
+      throw new ApiRequestError('Accept exchange returned no data.', 500);
+    }
+    return normalizeExchange(res.data);
+  },
+
+  async reject(exchangeId: number): Promise<ExchangeRecord> {
+    const res = await apiRequest<unknown>(`/api/exchange/${exchangeId}/reject`, {
+      method: 'POST',
+    });
+    if (!res.data) {
+      throw new ApiRequestError('Reject exchange returned no data.', 500);
+    }
+    return normalizeExchange(res.data);
+  },
+
+  async cancel(exchangeId: number): Promise<ExchangeRecord> {
+    const res = await apiRequest<unknown>(`/api/exchange/${exchangeId}/cancel`, {
+      method: 'POST',
+    });
+    if (!res.data) {
+      throw new ApiRequestError('Cancel exchange returned no data.', 500);
+    }
+    return normalizeExchange(res.data);
   },
 };

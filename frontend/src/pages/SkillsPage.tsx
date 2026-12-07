@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeftRight,
@@ -56,17 +56,23 @@ function SkillDetailModal({
   loading,
   error,
   canEdit,
+  canSwap,
+  publicGuest,
   onClose,
   onEdit,
   onRequestDelete,
+  onProposeSwap,
 }: {
   skill: SkillItem | null;
   loading: boolean;
   error: string | null;
   canEdit: boolean;
+  canSwap: boolean;
+  publicGuest: boolean;
   onClose: () => void;
   onEdit: (skill: SkillItem) => void;
   onRequestDelete: (skillId: number) => void;
+  onProposeSwap: (skill: SkillItem) => void;
 }) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -161,8 +167,10 @@ function SkillDetailModal({
                   <span className="kv-val">#{skill.id}</span>
                 </div>
                 <div className="kv-row">
-                  <span className="kv-key">Member Email</span>
-                  <span className="kv-val">{skill.user}</span>
+                  <span className="kv-key">Member</span>
+                  <span className="kv-val">
+                    {skill.username ? `${skill.username} (${skill.user})` : skill.user}
+                  </span>
                 </div>
                 <div className="kv-row">
                   <span className="kv-key">Published</span>
@@ -173,6 +181,30 @@ function SkillDetailModal({
           )}
 
           <div className="modal-footer">
+            {skill && canSwap && (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => {
+                  onClose();
+                  onProposeSwap(skill);
+                }}
+              >
+                <ArrowLeftRight size={14} />
+                Propose Swap
+              </button>
+            )}
+            {skill && !canEdit && publicGuest && (
+              <Link
+                to="/login"
+                state={{ from: '/app/exchanges' }}
+                className="btn btn-primary btn-sm"
+                onClick={onClose}
+              >
+                <ArrowLeftRight size={14} />
+                Sign in to Swap
+              </Link>
+            )}
             {skill && canEdit && (
               <>
                 <button
@@ -212,9 +244,14 @@ function SkillDetailModal({
 function SkillsMarketplace({ publicMode }: { publicMode: boolean }) {
   const { user, status } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const isAuthenticated = status === 'authenticated';
   const isAdmin = user?.role === 'Admin';
   const canCreateOrEdit = isAuthenticated;
+
+  const handleProposeSwap = (skill: SkillItem) => {
+    navigate('/app/exchanges', { state: { prefillSkill: skill } });
+  };
 
   const [tab, setTab] = useState<MarketplaceTab>('all');
   const [skills, setSkills] = useState<SkillItem[]>([]);
@@ -962,8 +999,11 @@ function SkillsMarketplace({ publicMode }: { publicMode: boolean }) {
                     </div>
 
                     <div className="skill-card-meta font-mono">
-                      <span title={skill.user} className="skill-owner-email">
-                        {skill.user}
+                      <span
+                        title={skill.username ? `${skill.username} (${skill.user})` : skill.user}
+                        className="skill-owner-email"
+                      >
+                        {skill.username ? `${skill.username} • ${skill.user}` : skill.user}
                         {owner && <span className="owner-chip">You</span>}
                       </span>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', flexShrink: 0 }}>
@@ -1007,7 +1047,7 @@ function SkillsMarketplace({ publicMode }: { publicMode: boolean }) {
                           Inspect
                         </button>
 
-                        {canCreateOrEdit && owner && (
+                        {canCreateOrEdit && owner ? (
                           <div style={{ display: 'flex', gap: '0.45rem' }}>
                             <button
                               type="button"
@@ -1028,7 +1068,26 @@ function SkillsMarketplace({ publicMode }: { publicMode: boolean }) {
                               Delete
                             </button>
                           </div>
-                        )}
+                        ) : isAuthenticated && !owner ? (
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            onClick={() => handleProposeSwap(skill)}
+                            title="Propose a skill exchange with this member"
+                          >
+                            <ArrowLeftRight size={14} />
+                            Propose Swap
+                          </button>
+                        ) : !isAuthenticated ? (
+                          <Link
+                            to="/login"
+                            state={{ from: '/app/exchanges' }}
+                            className="btn btn-ghost btn-sm"
+                          >
+                            <ArrowLeftRight size={14} />
+                            Sign in to Swap
+                          </Link>
+                        ) : null}
                       </div>
                     )}
                   </article>
@@ -1063,11 +1122,18 @@ function SkillsMarketplace({ publicMode }: { publicMode: boolean }) {
               detailState.skill &&
               isSkillOwner(detailState.skill, user?.email)
           )}
+          canSwap={Boolean(
+            isAuthenticated &&
+              detailState.skill &&
+              !isSkillOwner(detailState.skill, user?.email)
+          )}
+          publicGuest={!isAuthenticated}
           onClose={() =>
             setDetailState({ open: false, skill: null, loading: false, error: null })
           }
           onEdit={handleOpenEdit}
           onRequestDelete={(id) => setConfirmDeleteId(id)}
+          onProposeSwap={handleProposeSwap}
         />
       )}
     </div>

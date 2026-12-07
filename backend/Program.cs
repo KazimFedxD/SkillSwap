@@ -22,6 +22,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ISkillService, SkillService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IExchangeService, ExchangeService>();
 
 
 builder.Services.AddSingleton<DataManager>();

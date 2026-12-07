@@ -177,6 +177,10 @@ export function DashboardPage() {
               Admin Categories
             </Link>
           )}
+          <Link to="/app/exchanges" className="btn btn-primary">
+            <Repeat size={16} />
+            Open Exchanges
+          </Link>
           <Link to="/app/skills" className="btn btn-ink">
             <Compass size={16} />
             Open Skill Marketplace
@@ -371,17 +375,17 @@ export function DashboardPage() {
 
             <Link to="/app/exchanges" className="roadmap-item">
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
-                <Repeat size={17} style={{ color: 'var(--ochre)' }} />
+                <Repeat size={17} style={{ color: 'var(--forest)' }} />
                 <div>
                   <strong style={{ display: 'block', fontSize: '0.9rem' }}>
-                    AI Task Valuation &amp; Swaps
+                    Skill Exchanges &amp; Counter-Offers
                   </strong>
                   <span style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)' }}>
-                    1–10 LLM complexity scoring + 2x Favor engine
+                    Multi-deliverable swap proposals, counter-offers &amp; barter agreements
                   </span>
                 </div>
               </div>
-              <span className="stamp stamp-ink">Phase 2–4</span>
+              <span className="stamp stamp-forest">Live</span>
             </Link>
 
             <Link to="/app/portfolio" className="roadmap-item">

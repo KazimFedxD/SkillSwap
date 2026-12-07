@@ -12,10 +12,16 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { ThemeToggle } from './ThemeToggle';
 
-const NAV_ITEMS = [
+const NAV_ITEMS: Array<{
+  to: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  end?: boolean;
+  badge?: string;
+}> = [
   { to: '/app', label: 'Ledger Overview', icon: LayoutDashboard, end: true },
   { to: '/app/skills', label: 'Skill Marketplace', icon: Compass },
-  { to: '/app/exchanges', label: 'Swaps & Favors', icon: Repeat, badge: 'Phase 3' },
+  { to: '/app/exchanges', label: 'Skill Exchanges', icon: Repeat },
   { to: '/app/leaderboard', label: 'Leaderboard', icon: Trophy, badge: 'Phase 5' },
   { to: '/app/portfolio', label: 'Verified Portfolio', icon: Award, badge: 'Phase 5' },
 ];

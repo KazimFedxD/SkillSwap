@@ -33,3 +33,13 @@
 - Adding a third-party theme library (`next-themes` / CSS-in-JS) when native CSS custom properties + ~80 lines of React Context cover storage, media-query listening, and cross-tab sync with zero dependencies.
 - Inverting `--shadow-ledger` / `--ink` blindly in dark mode (creates harsh bright-cream drop shadows and unreadable inverted panels).
 - Defaulting brand-new visitors to `system` without explicit preference (keeping `light` as the initial default preserves the approved light look until the user switches).
+
+## 2026-12-07 10:28 — Skill Exchanges Workspace, Multi-Item Barter Tickets & Counter-Offer Side Swapping
+**Decision:** Wired `ExchangeController` (`/api/exchange`) into `frontend/src/lib/api.ts` (`exchangesApi`), added pure normalization/permission/draft utilities (`src/lib/exchanges-utils.ts` + `exchanges-utils.test.ts`), built a unified multi-item Create & Counter modal (`src/components/ExchangeFormModal.tsx`), a Specimen Ticket detail inspector (`src/components/ExchangeDetailModal.tsx`), and the `/app/exchanges` workspace (`src/pages/ExchangesPage.tsx`), plus a **Propose Swap** deep-link CTA on Marketplace skill cards (`src/pages/SkillsPage.tsx`).
+**Why:**
+1. `Exchange.CounterExchange` flips `Offeror` and `Offeree` when creating a counter-exchange; `buildCounterDraftFromExchange()` swaps `requestedItems` ↔ `offeredItems` and `offereeDescription` ↔ `offerorDescription` when opening the Counter modal so the countering member edits "You Offer" and "You Request" naturally.
+2. Keeping `SkillResponse.User` as email (`string`) while adding `UserId` (`int`) and `Username` (`string`) preserves existing Skill Marketplace ownership checks and filters while allowing `ExchangeFormModal` to resolve `OffereeId` directly from any Marketplace skill card.
+3. `CompleteExchange` currently throws `NotImplementedException` on the backend; keeping `canComplete = false` in `getAvailableExchangeActions()` avoids exposing a `500` error trigger while displaying clear active-agreement status on `Accepted` swaps.
+**Rejected:**
+- Exposing an active Complete button before `ExchangeService.CompleteExchange` is implemented on the backend.
+- Hardcoding light-only colors on new Exchange cards/modals; reused existing Specimen Ticket and Barter Ledger semantic CSS tokens for seamless Light/Dark parity.

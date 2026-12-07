@@ -112,44 +112,46 @@ public class Exchange : IEntity
         return items;
     }
 
-    public static Exchange CounterExchange(Exchange originalExchange, List<ExchangeItemRequest> newOfferedItems, List<ExchangeItemRequest> newRequestedItems, string offerorDescription, string offereeDescription) 
-    => new()
-       {
-            Title = originalExchange.Title,
+    public static Exchange CounterExchange(
+        Exchange originalExchange,
+        string title,
+        List<ExchangeItem> newOfferedItems,
+        List<ExchangeItem> newRequestedItems,
+        string offerorDescription,
+        string offereeDescription)
+    {
+        var counter = new Exchange
+        {
+            Title = string.IsNullOrWhiteSpace(title) ? originalExchange.Title : title.Trim(),
             OfferorId = originalExchange.OffereeId, // The original offeree becomes the new offeror
             OffereeId = originalExchange.OfferorId, // The original offeror becomes the new offeree
             Offeror = originalExchange.Offeree,
             Offeree = originalExchange.Offeror,
-            OfferedItems = RenumberItems([.. newOfferedItems.Select((i, index) => new ExchangeItem
-            {
-                Id = index + 1,
-                Title = i.Title,
-                SkillId = i.SkillId,
-                Note = i.Note,
-                Deadline = i.Deadline
-            })]),
-            RequestedItems = RenumberItems([.. newRequestedItems.Select((i, index) => new ExchangeItem
-            {
-                Id = index + 1,
-                Title = i.Title,
-                SkillId = i.SkillId,
-                Note = i.Note,
-                Deadline = i.Deadline
-            })]),
+            OfferedItems = RenumberItems(newOfferedItems),
+            RequestedItems = RenumberItems(newRequestedItems),
             OfferorDescription = offerorDescription,
             OffereeDescription = offereeDescription,
+            OfferorBonusPoints = originalExchange.OffereeBonusPoints,
+            OffereeBonusPoints = originalExchange.OfferorBonusPoints,
             ExchangeStatus = Status.Offered,
-            Counter = true, 
+            Counter = true,
             CounterNumber = originalExchange.CounterNumber + 1,
             ParentExchangeId = originalExchange.Id,
             OfferorAcceptance = true,
             OffereeAcceptance = false
         };
-    
+        counter.Validate();
+        return counter;
+    }
+
     public void Validate()
     {
         if (OfferorId == OffereeId)
             throw new InvalidOperationException("Offeror and Offeree cannot be the same user.");
+        foreach (var item in OfferedItems)
+            item.Validate();
+        foreach (var item in RequestedItems)
+            item.Validate();
     }
 
     public bool IsUserInvolved(int userId) => userId == OfferorId || userId == OffereeId;

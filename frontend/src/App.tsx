@@ -8,6 +8,7 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { DashboardPage, ModulePlaceholderPage } from './pages/DashboardPage';
 import { PublicSkillsPage, WorkspaceSkillsPage } from './pages/SkillsPage';
+import { ExchangesPage } from './pages/ExchangesPage';
 import { AdminCategoriesPage } from './pages/AdminCategoriesPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -29,6 +30,7 @@ export function App() {
               <Route element={<AppShell />}>
                 <Route index element={<DashboardPage />} />
                 <Route path="skills" element={<WorkspaceSkillsPage />} />
+                <Route path="exchanges" element={<ExchangesPage />} />
                 <Route path=":section" element={<ModulePlaceholderPage />} />
               </Route>
             </Route>

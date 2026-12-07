@@ -47,7 +47,7 @@ public class ExchangeController(IExchangeService service) : ControllerBase
 
         try
         {
-            var exchange = service.CreateExchange(request.Title, request.OfferorId, request.OffereeId, request.OfferedItems, request.RequestedItems, request.OferrorDescription, request.OffereeDescription);
+            var exchange = service.CreateExchange(request.Title, request.OfferorId, request.OffereeId, request.OfferedItems, request.RequestedItems, request.OfferorDescription, request.OffereeDescription);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange created successfully", exchange));
         }
         catch (Exception e)
@@ -63,12 +63,16 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var exchange = service.CounterExchange(exchangeId, userId, request.Title, request.OfferedItems, request.RequestedItems, request.OferrorDescription, request.OffereeDescription);
+            var exchange = service.CounterExchange(exchangeId, userId, request.Title, request.OfferedItems, request.RequestedItems, request.OfferorDescription, request.OffereeDescription);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange countered successfully", exchange));
         }
         catch (UnauthorizedAccessException)
         {
             return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to counter it." } }, statusCode: 404));
+        }
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException)
+        {
+            return BadRequest(new ErrorResponse<object>("Exchange could not be countered.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
         }
     }
 
@@ -86,6 +90,10 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         {
             return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to accept it." } }, statusCode: 404));
         }
+        catch (InvalidOperationException e)
+        {
+            return BadRequest(new ErrorResponse<object>("Exchange could not be accepted.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
+        }
     }
 
     [HttpPost("{exchangeId}/reject")]
@@ -101,6 +109,10 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         catch (UnauthorizedAccessException)
         {
             return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to reject it." } }, statusCode: 404));
+        }
+        catch (InvalidOperationException e)
+        {
+            return BadRequest(new ErrorResponse<object>("Exchange could not be rejected.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
         }
     }
     [HttpPost("{exchangeId}/complete")]
@@ -132,6 +144,10 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         catch (UnauthorizedAccessException)
         {
             return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to cancel it." } }, statusCode: 404));
+        }
+        catch (InvalidOperationException e)
+        {
+            return BadRequest(new ErrorResponse<object>("Exchange could not be canceled.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
         }
     }
 
