@@ -10,7 +10,7 @@ public class SkillResponse
     public string Category { get; set; }
     public float ProficiencyLevel { get; set; }
     public ListingType ListingType { get; set; }
-    public string User { get; set; }
+    public int User { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
 
@@ -22,7 +22,7 @@ public class SkillResponse
         ProficiencyLevel = skill.ProficiencyLevel;
         ListingType = skill.ListingType;
         Category = skill.Category.Name;
-        User = skill.User.Email;
+        User = skill.User.Id;
         CreatedAt = skill.CreatedAt;
     }
 }

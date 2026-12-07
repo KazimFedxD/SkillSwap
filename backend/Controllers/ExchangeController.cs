@@ -37,7 +37,7 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         }
     }
 
-    [HttpPost("/create")]
+    [HttpPost("create")]
     [Authorize]
     public IActionResult CreateExchange([FromBody] CreateExchangeRequest request)
     {

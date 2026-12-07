@@ -27,7 +27,7 @@ public class ExchangeService(DataManager db) : IExchangeService
         Exchange exchange = db.Exchanges.First(e => e.Id == exchangeId) ?? throw new InvalidOperationException($"No exchange found with ID {exchangeId}.");
         if (!exchange.IsUserOfferor(userId))
             throw new UnauthorizedAccessException("You are not authorized to cancel this exchange.");  
-        if (exchange.ExchangeStatus == Status.Completed || exchange.ExchangeStatus == Status.Cancelled)
+        if (exchange.ExchangeStatus == Status.Completed || exchange.ExchangeStatus == Status.Canceled)
             throw new InvalidOperationException("This exchange has already been completed or cancelled.");
         if (exchange.ExchangeStatus == Status.Rejected)
             throw new InvalidOperationException("This exchange has already been rejected.");
@@ -66,29 +66,38 @@ public class ExchangeService(DataManager db) : IExchangeService
         return new ExchangeResponse(counterExchange);
     }
 
+    // Temporary method to assign points to exchange items. In a real application, this would be based on AI analysis.
+    private List<ExchangeItem> GivePoints(List<ExchangeItem> items)
+    {
+        foreach (ExchangeItem item in items)
+            item.Points = 10;
+        return items;
+    }
+
     public ExchangeResponse CreateExchange(string Title, int offerorId, int offereeId, List<ExchangeItemRequest> offeredItems, List<ExchangeItemRequest> requestedItems, string offerorDescription, string offereeDescription)
     {
-        var exchange = new Exchange
+        List<ExchangeItem> offeredItemsWithPoints = GivePoints(offeredItems.Select(i => new ExchangeItem
+        {
+            Title = i.Title,
+            SkillId = i.SkillId,
+            Note = i.Note,
+            Deadline = i.Deadline
+        }).ToList());
+        List<ExchangeItem> requestedItemsWithPoints = GivePoints(requestedItems.Select(i => new ExchangeItem
+        {
+            Title = i.Title,
+            SkillId = i.SkillId,
+            Note = i.Note,
+            Deadline = i.Deadline
+        }).ToList());
+
+        Exchange exchange = new Exchange
         {
             Title = Title,
             OfferorId = offerorId,
             OffereeId = offereeId,
-            OfferedItems = [.. offeredItems.Select((i, index) => new ExchangeItem
-            {
-                Id = index + 1,
-                Title = i.Title,
-                SkillId = i.SkillId,
-                Note = i.Note,
-                Deadline = i.Deadline
-            })],
-            RequestedItems = [.. requestedItems.Select((i, index) => new ExchangeItem
-            {
-                Id = index + 1,
-                Title = i.Title,
-                SkillId = i.SkillId,
-                Note = i.Note,
-                Deadline = i.Deadline
-            })],
+            OfferedItems = offeredItemsWithPoints,
+            RequestedItems = requestedItemsWithPoints,
             OfferorDescription = offerorDescription,
             OffereeDescription = offereeDescription,
             ExchangeStatus = Status.Offered,
@@ -96,7 +105,9 @@ public class ExchangeService(DataManager db) : IExchangeService
             CounterNumber = 0,
             ParentExchangeId = 0, // No parent for the initial exchange
             OfferorAcceptance = true,
-            OffereeAcceptance = false
+            OffereeAcceptance = false,
+            OfferorBonusPoints = 5,
+            OffereeBonusPoints = 5
         };
 
         db.Exchanges.Add(exchange);

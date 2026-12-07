@@ -91,6 +91,7 @@ public class DataManager
             Users.Save();
             Categories.Save();
             Skills.Save();
+            Exchanges.Save();
         }
     }
 
