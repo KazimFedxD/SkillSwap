@@ -12,7 +12,7 @@ public enum MatchMode
 
 public interface ISkillService
 {
-    public Task<IEnumerable<SkillResponse>> GetSkills(string? query = null, 
+    public IEnumerable<SkillResponse> GetSkills(string? query = null, 
                                                 string? category = null,
                                                 float? minProficiency = null,
                                                 float? maxProficiency = null,
@@ -20,15 +20,15 @@ public interface ISkillService
                                                 string? userEmail = null
     );
 
-    public Task<SkillResponse> GetSkillById(int id);
+    public SkillResponse GetSkillById(int id);
 
-    public Task<SkillResponse> CreateSkill(string Name, string Description, float ProficiencyLevel, string CategoryName, ListingType ListingType, int UserId);
+    public SkillResponse CreateSkill(string Name, string Description, float ProficiencyLevel, string CategoryName, ListingType ListingType, int UserId);
 
-    public Task<SkillResponse> UpdateSkill(int id, int userId, string? Name = null, string? Description = null, float? ProficiencyLevel = null, string? CategoryName = null, ListingType? ListingType = null);
+    public SkillResponse UpdateSkill(int id, int userId, string? Name = null, string? Description = null, float? ProficiencyLevel = null, string? CategoryName = null, ListingType? ListingType = null);
 
-    public Task<bool> DeleteSkill(int id, int userId);
+    public bool DeleteSkill(int id, int userId);
 
-    public Task<IEnumerable<UserNameResponse>> GetUsersBySkill(List<string> skillNames, MatchMode matchMode = MatchMode.All, ListingType listingType = ListingType.Offered);
+    public IEnumerable<UserNameResponse> GetUsersBySkill(List<string> skillNames, MatchMode matchMode = MatchMode.All, ListingType listingType = ListingType.Offered);
 
 
 }

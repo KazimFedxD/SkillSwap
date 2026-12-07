@@ -14,11 +14,11 @@ public class AuthController(IAuthService service): ControllerBase
 
 
     [HttpPost("register")]
-    public async Task<ActionResult<GenericResponse<UserResponse>>> Register([FromBody] RegisterRequest request)
+    public ActionResult<GenericResponse<UserResponse>> Register([FromBody] RegisterRequest request)
     {
         try
         {
-            var user = await service.CreateAccount(request.Username, request.Email, request.Password);
+            var user = service.CreateAccount(request.Username, request.Email, request.Password);
             return Ok(new SuccessResponse<UserResponse>("Account created successfully", user));
         }
         catch (InvalidOperationException e)
@@ -28,11 +28,11 @@ public class AuthController(IAuthService service): ControllerBase
     }
 
     [HttpPost("login")]
-    public async Task<ActionResult<GenericResponse<TokenResponse>>> Login([FromBody] LoginRequest request)
+    public ActionResult<GenericResponse<TokenResponse>> Login([FromBody] LoginRequest request)
     {
         try
         {
-            var user = await service.Authenticate(request.Email, request.Password);
+            var user = service.Authenticate(request.Email, request.Password);
             return Ok(new SuccessResponse<TokenResponse>("Login successful", user));
         }
         catch (InvalidOperationException e)
@@ -43,11 +43,11 @@ public class AuthController(IAuthService service): ControllerBase
     }
 
     [HttpPost("refresh")]
-    public async Task<ActionResult<GenericResponse<TokenResponse>>> RefreshToken([FromBody] RefreshTokenRequest request)
+    public ActionResult<GenericResponse<TokenResponse>> RefreshToken([FromBody] RefreshTokenRequest request)
     {
         try
         {
-            var user = await service.RefreshToken(request.Email, request.RefreshToken);
+            var user = service.RefreshToken(request.Email, request.RefreshToken);
             return Ok(new SuccessResponse<TokenResponse>("Token refreshed successfully", user));
         }
         catch (InvalidOperationException e)

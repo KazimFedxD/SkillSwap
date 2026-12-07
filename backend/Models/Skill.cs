@@ -53,4 +53,18 @@ public class Skill : IEntity
         UserId = user.Id;
     }
 
+    public Skill(string name, string description, float proficiencyLevel, ListingType listingType, int categoryId, int userId)
+    {
+        Name = name;
+        Description = description;
+        ProficiencyLevel = proficiencyLevel;
+        ListingType = listingType;
+        CategoryId = categoryId;
+        UserId = userId;
+    }
+
+    [JsonConstructor]
+    public Skill() {}
+
+
 }

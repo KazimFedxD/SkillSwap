@@ -67,7 +67,7 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
         }
     }
 
-    private async Task<string> GenerateAndSaveRefreshToken(User user)
+    private string GenerateAndSaveRefreshToken(User user)
     {
         var refreshToken = CreateRefreshToken();
         user.RefreshToken = refreshToken;
@@ -77,7 +77,7 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
         return refreshToken;
     }
     
-    private async Task<User?> ValidateRefreshToken(string email, string refreshToken)
+    private User? ValidateRefreshToken(string email, string refreshToken)
     {
         var user = db.GetUserByEmail(email);
         if (user == null || user.RefreshToken != refreshToken || user.RefreshTokenExpiryTime <= DateTime.Now)
@@ -87,7 +87,7 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
     }
 
 
-    public async Task<UserResponse?> CreateAccount(string username, string email, string password)
+    public UserResponse? CreateAccount(string username, string email, string password)
     {
 
         if (db.GetUserByEmail(email) != null)
@@ -107,7 +107,7 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
         return new UserResponse(user);
     }
 
-    public async Task<TokenResponse?> Authenticate(string email, string password)
+    public TokenResponse? Authenticate(string email, string password)
     {
         if (email == null || password == null)
             throw new ArgumentNullException("Email and password must be provided.");
@@ -119,23 +119,23 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
             throw new InvalidOperationException("Invalid credentials.");
         
         string accesstoken = CreateToken(user);
-        string refreshToken = await GenerateAndSaveRefreshToken(user);
+        string refreshToken = GenerateAndSaveRefreshToken(user);
 
         return new TokenResponse(user.Email, accesstoken, refreshToken);
 
     }
 
-    public async Task<TokenResponse?> RefreshToken(string email, string refreshToken)
+    public TokenResponse? RefreshToken(string email, string refreshToken)
     {
         if (email == null || refreshToken == null)
             throw new ArgumentNullException("Email and refresh token must be provided.");
         
-        var user = await ValidateRefreshToken(email, refreshToken);
+        var user = ValidateRefreshToken(email, refreshToken);
         if (user == null)
             throw new InvalidOperationException("Invalid refresh token.");
         
         string newAccessToken = CreateToken(user);
-        string newRefreshToken = await GenerateAndSaveRefreshToken(user);
+        string newRefreshToken = GenerateAndSaveRefreshToken(user);
         
         return new TokenResponse(user.Email, newAccessToken, newRefreshToken);
     }

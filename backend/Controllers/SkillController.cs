@@ -13,9 +13,9 @@ namespace SkillSwap.Controllers;
 public class SkillController(ISkillService service): ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetSkills([FromQuery] string? query = null)
+    public IActionResult GetSkills([FromQuery] string? query = null)
     {
-        var skills = await service.GetSkills(query);
+        var skills = service.GetSkills(query);
         if (skills == null || !skills.Any())
             return NotFound(new ErrorResponse<object>("No skills found", new List<Error> { new Error { Type = "NotFound", Message = "No skills match the provided criteria." } }, statusCode: 404));
         
@@ -24,9 +24,9 @@ public class SkillController(ISkillService service): ControllerBase
 
 
     [HttpPost]
-    public async Task<IActionResult> GetSkillsFiltered([FromQuery] string? query = null, [FromBody] SkillRequest? filters = null)
+    public IActionResult GetSkillsFiltered([FromQuery] string? query = null, [FromBody] SkillRequest? filters = null)
     {
-        var skills = await service.GetSkills(query, filters?.CategoryName, filters?.MinimumProficiency, filters?.MaximumProficiency, filters?.ListingType, filters?.UserEmail);
+        var skills = service.GetSkills(query, filters?.CategoryName, filters?.MinimumProficiency, filters?.MaximumProficiency, filters?.ListingType, filters?.UserEmail);
         if (skills == null || !skills.Any())
             return NotFound(new ErrorResponse<object>("No skills found", new List<Error> { new Error { Type = "NotFound", Message = "No skills match the provided criteria." } }, statusCode: 404));
         
@@ -34,9 +34,9 @@ public class SkillController(ISkillService service): ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetSkillById(int id)
+    public IActionResult GetSkillById(int id)
     {
-        var skill = await service.GetSkillById(id);
+        var skill = service.GetSkillById(id);
         if (skill == null)
             return NotFound(new ErrorResponse<object>("Skill not found", new List<Error> { new Error { Type = "NotFound", Message = $"No skill found with ID {id}." } }, statusCode: 404));
         return Ok(new SuccessResponse<SkillResponse>("Skill retrieved successfully", skill));
@@ -44,13 +44,13 @@ public class SkillController(ISkillService service): ControllerBase
 
     [HttpPost("create")]
     [Authorize]
-    public async Task<IActionResult> CreateSkill([FromBody] SkillCreateRequest request)
+    public IActionResult CreateSkill([FromBody] SkillCreateRequest request)
     {
         // Extract user ID from claims
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var skill = await service.CreateSkill(request.Name, request.Description, request.ProficiencyLevel, request.CategoryName, request.ListingType, userId);
+            var skill = service.CreateSkill(request.Name, request.Description, request.ProficiencyLevel, request.CategoryName, request.ListingType, userId);
             return Ok(new SuccessResponse<SkillResponse>("Skill created successfully", skill));
         }
         catch (InvalidOperationException e) {
@@ -59,12 +59,12 @@ public class SkillController(ISkillService service): ControllerBase
     }
 
     [HttpPost("users-by-skill")]
-    public async Task<IActionResult> GetUsersBySkill([FromQuery] List<string> skillNames, [FromQuery] MatchMode matchMode = MatchMode.All, [FromQuery] ListingType listingType = ListingType.Offered)
+    public IActionResult GetUsersBySkill([FromQuery] List<string> skillNames, [FromQuery] MatchMode matchMode = MatchMode.All, [FromQuery] ListingType listingType = ListingType.Offered)
     {
         if (!skillNames.Any())
             return BadRequest(new ErrorResponse<object>("Skill names are required", new List<Error> { new Error { Type = "InvalidInput", Message = "Skill names are required." } }));
         
-        var users = await service.GetUsersBySkill(skillNames, matchMode, listingType);
+        var users = service.GetUsersBySkill(skillNames, matchMode, listingType);
         if (users == null || !users.Any())
             return NotFound(new ErrorResponse<object>("No users found", new List<Error> { new Error { Type = "NotFound", Message = "No users match the provided skill criteria." } }, statusCode: 404));
         
@@ -73,12 +73,12 @@ public class SkillController(ISkillService service): ControllerBase
 
     [HttpPut("{id}")]
     [Authorize]
-    public async Task<IActionResult> UpdateSkill(int id, [FromBody] SkillCreateRequest request)
+    public IActionResult UpdateSkill(int id, [FromBody] SkillCreateRequest request)
     {
         try
         {
             int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
-            var skill = await service.UpdateSkill(id, userId, request.Name, request.Description, request.ProficiencyLevel, request.CategoryName, request.ListingType);
+            var skill = service.UpdateSkill(id, userId, request.Name, request.Description, request.ProficiencyLevel, request.CategoryName, request.ListingType);
             return Ok(new SuccessResponse<SkillResponse>("Skill updated successfully", skill));
         }
         catch (InvalidOperationException e)
@@ -97,12 +97,12 @@ public class SkillController(ISkillService service): ControllerBase
 
     [HttpDelete("{id}")]
     [Authorize]
-    public async Task<IActionResult> DeleteSkill(int id)
+    public IActionResult DeleteSkill(int id)
     {
         try
         {
             int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
-            bool deleted = await service.DeleteSkill(id, userId);
+            bool deleted = service.DeleteSkill(id, userId);
             if (!deleted)
                 return NotFound(new ErrorResponse<object>("Skill not found", new List<Error> { new Error { Type = "NotFound", Message = $"No skill found with ID {id}." } }, statusCode: 404));
             return Ok(new SuccessResponse<object>("Skill deleted successfully", null));

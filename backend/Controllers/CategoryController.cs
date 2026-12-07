@@ -8,9 +8,9 @@ using SkillSwap.Services;
 public class CategoryController(ICategoryService service) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetCategories([FromQuery] string? query = null)
+    public IActionResult GetCategories([FromQuery] string? query = null)
     {
-        var categories = await service.GetCategories(query);
+        var categories = service.GetCategories(query);
         if (categories == null || !categories.Any())
             return NotFound(new ErrorResponse<object>("No categories found", new List<Error> { new Error { Type = "NotFound", Message = "No categories match the provided criteria." } }, statusCode: 404));
         
@@ -21,11 +21,11 @@ public class CategoryController(ICategoryService service) : ControllerBase
 
     [HttpPost]
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> CreateCategory([FromBody] CategoryCreateRequest request)
+    public IActionResult CreateCategory([FromBody] CategoryCreateRequest request)
     {
         try
         {
-            var category = await service.CreateCategory(request.Name, request.Description);
+            var category = service.CreateCategory(request.Name, request.Description);
             return Ok(new SuccessResponse<CategoryResponse>("Category created successfully", category));
         }
         catch (InvalidOperationException e) {
@@ -34,18 +34,18 @@ public class CategoryController(ICategoryService service) : ControllerBase
     }
 
     [HttpGet("{IdOrName}")]
-    public async Task<IActionResult> GetCategoryById(string IdOrName)
+    public IActionResult GetCategoryById(string IdOrName)
     {
         // IF id is an integer, treat it as an ID; otherwise, treat it as a name
         try {
         CategoryResponse category;
         if (int.TryParse(IdOrName, out int categoryId))
         {
-            category = await service.GetCategoryById(categoryId);
+            category = service.GetCategoryById(categoryId);
         }
         else
         {
-            category = await service.GetCategoryByName(IdOrName);
+            category = service.GetCategoryByName(IdOrName);
         }
         if (category == null)
             return NotFound(new ErrorResponse<object>("Category not found", new List<Error> { new Error { Type = "NotFound", Message = $"No category found with ID or name {IdOrName}." } }, statusCode: 404));
@@ -60,11 +60,11 @@ public class CategoryController(ICategoryService service) : ControllerBase
 
     [HttpPut("{id}")]
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> UpdateCategory(int id, [FromBody] CategoryCreateRequest request)
+    public IActionResult UpdateCategory(int id, [FromBody] CategoryCreateRequest request)
     {
         try
         {
-            CategoryResponse category = await service.UpdateCategory(id, request.Name, request.Description);
+            CategoryResponse category = service.UpdateCategory(id, request.Name, request.Description);
             return Ok(new SuccessResponse<CategoryResponse>("Category updated successfully", category));
         }
         catch (InvalidOperationException e) {
@@ -74,9 +74,9 @@ public class CategoryController(ICategoryService service) : ControllerBase
 
     [HttpDelete("{id}")]
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> DeleteCategory(int id)
+    public IActionResult DeleteCategory(int id)
     {
-        var result = await service.DeleteCategory(id);
+        var result = service.DeleteCategory(id);
         if (!result)
             return NotFound(new ErrorResponse<object>("Category deletion failed", new List<Error> { new Error { Type = "NotFound", Message = $"No category found with ID {id}." } }, statusCode: 404));
         return Ok(new SuccessResponse<object>("Category deleted successfully"));

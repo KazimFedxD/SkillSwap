@@ -18,6 +18,7 @@ public class DataSet<T> : IEnumerable<T> where T : IEntity
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
         ReferenceHandler = ReferenceHandler.IgnoreCycles,
+        PropertyNameCaseInsensitive = true,
         Converters = { new JsonStringEnumConverter() } // Saves Enum values as strings instead of numbers
     };
 
@@ -27,7 +28,7 @@ public class DataSet<T> : IEnumerable<T> where T : IEntity
         _items = LoadFromFile();
         foreach (T item in _items)
             item.Validate();
-
+        _nextId = _items.Count > 0 ? _items.Max(i => i.Id) + 1 : 1;
     }
 
     private List<T> LoadFromFile()

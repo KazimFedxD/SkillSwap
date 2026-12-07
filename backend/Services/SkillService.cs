@@ -9,7 +9,7 @@ public class SkillService(DataManager db) : ISkillService
 {
    
 
-    public async Task<SkillResponse> CreateSkill(string Name, string Description, float ProficiencyLevel, string CategoryName, ListingType ListingType, int UserId)
+    public SkillResponse CreateSkill(string Name, string Description, float ProficiencyLevel, string CategoryName, ListingType ListingType, int UserId)
     {
 
         Category category = db.GetCategoryByName(CategoryName) ?? throw new InvalidOperationException($"Category '{CategoryName}' does not exist.");
@@ -22,7 +22,7 @@ public class SkillService(DataManager db) : ISkillService
         return new SkillResponse(newSkill);
     }
 
-    public async Task<bool> DeleteSkill(int id, int userId)
+    public bool DeleteSkill(int id, int userId)
     {
         Skill? skill = db.GetSkillById(id) ?? throw new InvalidOperationException($"Skill with ID '{id}' does not exist.");
         if (skill.User.Id != userId)
@@ -34,13 +34,13 @@ public class SkillService(DataManager db) : ISkillService
 
     
 
-    public async Task<SkillResponse> GetSkillById(int id)
+    public SkillResponse GetSkillById(int id)
     {
         Skill skill = db.GetSkillById(id) ?? throw new InvalidOperationException($"Skill with ID '{id}' does not exist.");
         return new SkillResponse(skill);
     }
 
-    public async Task<IEnumerable<SkillResponse>> GetSkills(string? query = null, string? category = null, float? minProficiency = null, float? maxProficiency = null, ListingType? listingType = ListingType.Offered, string? userEmail = null)
+    public IEnumerable<SkillResponse> GetSkills(string? query = null, string? category = null, float? minProficiency = null, float? maxProficiency = null, ListingType? listingType = ListingType.Offered, string? userEmail = null)
     {
         IEnumerable<Skill> skills = db.Skills.AsEnumerable().Where(s => s.ListingType == listingType);
         if (!string.IsNullOrWhiteSpace(category))
@@ -56,7 +56,7 @@ public class SkillService(DataManager db) : ISkillService
         return skills.Select(s => new SkillResponse(s));
     }
 
-    public async Task<IEnumerable<UserNameResponse>> GetUsersBySkill(List<string> skillNames, MatchMode matchMode, ListingType listingType = ListingType.Offered)
+    public IEnumerable<UserNameResponse> GetUsersBySkill(List<string> skillNames, MatchMode matchMode, ListingType listingType = ListingType.Offered)
     {
         IEnumerable<Skill> skills = db.Skills.AsEnumerable().Where(s => s.ListingType == listingType);
 
@@ -82,7 +82,7 @@ public class SkillService(DataManager db) : ISkillService
 
    
 
-    public async Task<SkillResponse> UpdateSkill(int id, int userId, string? Name = null, string? Description = null, float? ProficiencyLevel = null, string? CategoryName = null, ListingType? ListingType = null)
+    public SkillResponse UpdateSkill(int id, int userId, string? Name = null, string? Description = null, float? ProficiencyLevel = null, string? CategoryName = null, ListingType? ListingType = null)
     {
         Skill? skill = db.GetSkillById(id) ?? throw new InvalidOperationException($"Skill with ID '{id}' does not exist.");
         if (skill.User.Id != userId)

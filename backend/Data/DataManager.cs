@@ -9,6 +9,7 @@ public class DataManager
     public DataSet<User> Users { get; private set; }
     public DataSet<Category> Categories { get; private set; }
     public DataSet<Skill> Skills { get; private set; }
+    public DataSet<Exchange> Exchanges { get; private set; }
 
     public DataManager(IWebHostEnvironment env)
     {
@@ -19,9 +20,42 @@ public class DataManager
         Users = new DataSet<User>(Path.Combine(folder, "users.json"));
         Categories = new DataSet<Category>(Path.Combine(folder, "categories.json"));
         Skills = new DataSet<Skill>(Path.Combine(folder, "skills.json"));
+        Exchanges = new DataSet<Exchange>(Path.Combine(folder, "exchanges.json"));
 
         SeedCategories();
         FillSkillFromId();
+        //FillExchangeItemsFromIds();
+        FillExchangeFromIds();
+    }
+
+    // private void FillExchangeItemsFromIds()
+    // {
+    //     // This method is no longer needed since we're not using ExchangeItems
+    //     foreach (var exchangeItem in ExchangeItems)
+    //     {
+    //         exchangeItem.Exchange = Exchanges.FirstOrDefault(e => e.Id == exchangeItem.ExchangeId) ?? throw new InvalidOperationException($"Exchange with ID '{exchangeItem.ExchangeId}' does not exist.");
+    //         exchangeItem.Skill = Skills.FirstOrDefault(s => s.Id == exchangeItem.SkillId) ?? throw new InvalidOperationException($"Skill with ID '{exchangeItem.SkillId}' does not exist.");
+    //         exchangeItem.Provider = Users.FirstOrDefault(u => u.Id == exchangeItem.ProviderId) ?? throw new InvalidOperationException($"User with ID '{exchangeItem.ProviderId}' does not exist.");
+    //     }
+    // }
+
+    private void FillExchangeFromIds()
+    {
+        foreach (var exchange in Exchanges)
+        {
+            exchange.Offeror = Users.FirstOrDefault(u => u.Id == exchange.OfferorId) ?? throw new InvalidOperationException($"User with ID '{exchange.OfferorId}' does not exist.");
+            exchange.Offeree = Users.FirstOrDefault(u => u.Id == exchange.OffereeId) ?? throw new InvalidOperationException($"User with ID '{exchange.OffereeId}' does not exist.");
+            foreach (var offeredItem in exchange.OfferedItems)
+            {
+                offeredItem.Skill = Skills.FirstOrDefault(s => s.Id == offeredItem.SkillId) ?? throw new InvalidOperationException($"Skill with ID '{offeredItem.SkillId}' does not exist.");
+                offeredItem.Provider = Users.FirstOrDefault(u => u.Id == offeredItem.ProviderId) ?? throw new InvalidOperationException($"User with ID '{offeredItem.ProviderId}' does not exist.");
+            }
+            foreach (var requestedItem in exchange.RequestedItems)
+            {
+                requestedItem.Skill = Skills.FirstOrDefault(s => s.Id == requestedItem.SkillId) ?? throw new InvalidOperationException($"Skill with ID '{requestedItem.SkillId}' does not exist.");
+                requestedItem.Provider = Users.FirstOrDefault(u => u.Id == requestedItem.ProviderId) ?? throw new InvalidOperationException($"User with ID '{requestedItem.ProviderId}' does not exist.");
+            }
+        }
     }
 
     private void FillSkillFromId()

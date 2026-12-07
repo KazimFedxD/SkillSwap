@@ -6,7 +6,7 @@ namespace SkillSwap.Services;
 
 public class CategoryService(DataManager db) : ICategoryService
 {
-     public Task<CategoryResponse> CreateCategory(string Name, string Description)
+     public CategoryResponse CreateCategory(string Name, string Description)
     {
         Category newCategory = new Category
         {
@@ -15,10 +15,10 @@ public class CategoryService(DataManager db) : ICategoryService
         };
         db.Categories.Add(newCategory);
         db.SaveChanges();
-        return Task.FromResult(new CategoryResponse(newCategory));
+        return new CategoryResponse(newCategory);
     }
 
-    public async Task<bool> DeleteCategory(int id)
+    public bool DeleteCategory(int id)
     {
         Category? category = db.GetCategoryById(id);
         if (category == null)
@@ -33,7 +33,7 @@ public class CategoryService(DataManager db) : ICategoryService
         return true;
     }
 
-    public async Task<IEnumerable<CategoryResponse>> GetCategories(string? query = null)
+    public IEnumerable<CategoryResponse> GetCategories(string? query = null)
     {
         IEnumerable<Category> categories = db.Categories.AsEnumerable();
         if (!string.IsNullOrWhiteSpace(query))
@@ -41,7 +41,7 @@ public class CategoryService(DataManager db) : ICategoryService
         return categories.Select(c => new CategoryResponse(c));
     }
 
-    public async Task<CategoryResponse> UpdateCategory(int id, string? Name = null, string? Description = null)
+    public CategoryResponse UpdateCategory(int id, string? Name = null, string? Description = null)
     {
         Category? category = db.GetCategoryById(id) ?? throw new InvalidOperationException($"Category with ID '{id}' does not exist.");
 
@@ -55,13 +55,13 @@ public class CategoryService(DataManager db) : ICategoryService
         return new CategoryResponse(category);
     }
 
-    public async Task<CategoryResponse> GetCategoryById(int id)
+    public CategoryResponse GetCategoryById(int id)
     {
         Category? category = db.GetCategoryById(id) ?? throw new InvalidOperationException($"Category with ID '{id}' does not exist.");
         return new CategoryResponse(category);
     }
 
-    public async Task<CategoryResponse> GetCategoryByName(string name)
+    public CategoryResponse GetCategoryByName(string name)
     {
         Category? category = db.GetCategoryByName(name) ?? throw new InvalidOperationException($"Category with name '{name}' does not exist.");
         return new CategoryResponse(category);

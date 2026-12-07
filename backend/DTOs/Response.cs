@@ -1,6 +1,3 @@
-using SkillSwap.Models;
-using System.Collections.Generic;
-
 namespace SkillSwap.DTOs;
 
 public class Error
