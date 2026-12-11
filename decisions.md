@@ -19,3 +19,11 @@
 2. Auto-calling `POST /api/Auth/login` right after `POST /api/Auth/register` (with graceful fallback to `/login`) bridges the backend quirk where `/register` returns `UserResponse` without tokens.
 **Rejected:**
 - Storing a separate `useState<MyProfileResponse>` copy inside `AuthContext` that requires manual `refreshProfile()` calls in every mutation handler (prone to stale wallet balances).
+
+## 2026-12-11 16:18 — PartnerPicker Directory Bridge & Split-Pane Exchange Refutation Polarity
+**Decision:** Built a reusable `PartnerPicker` modal component combining `POST /api/Skill` (`Offered`) and `GET /api/User/leaderboard?limit=50` when proposing Exchanges or drafting Favours without a preselected member, and modeled Exchange verification/refutation strictly through pure helpers in `src/utils/permissions.ts`.
+**Why:**
+1. `UserController` exposes no global user-search endpoint; merging offered skill owners with leaderboard entries lets members initiate trades from `/exchanges` or `/favours` without dead ends while hydrating full partner skills via `GET /api/User/{id}`.
+2. Backend partial refutation stores `offerorRefuteReason` on the Offeror side (set by Offeree) and `offereeRefuteReason` on the Offeree side (set by Offeror), while `offerorsOk` reflects Offeror verifying Offeree; centralizing this in `permissions.ts` keeps split-pane UI banners and button gating 100% consistent with `ExchangeService`.
+**Rejected:**
+- Asking users to type raw numeric User IDs manually in Propose Exchange / Draft Favour modals.
