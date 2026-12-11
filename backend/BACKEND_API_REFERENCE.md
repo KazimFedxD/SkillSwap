@@ -17,7 +17,7 @@
   - `favours.json`
   - `reviews.json`
 - **Hydration & Persistence:** `[JsonIgnore]` navigation properties are hydrated once at startup via `FillSkillFromId()`, `FillExchangeFromIds()`, `FillFavourFromIds()`, and `FillReviewFromIds()`. Mutations (`Add`, `Update`, `Remove`) validate entities in memory; `DataManager.SaveChanges()` acquires `_lock` and atomically writes all datasets via `.tmp`/`.bak` swap.
-- **No Disk Storage for Proof Files:** Proof endpoints accept `List<IFormFile>?` via `multipart/form-data`, validate files in memory (`ProofValidator`), pass them to `IAiService.EvaluateProof(...)`, and persist only `ProofLinks`, `ProofNote`, AI score, and AI summary in JSON.
+- **No Disk Storage for Proof Files:** Proof endpoints accept `List<IFormFile>?` via `multipart/form-data`, validate files in memory (`ProofValidator`), pass them to `await IAiService.EvaluateProofAsync(...)`, and persist only `ProofLinks`, `ProofNote`, AI score, and AI summary in JSON.
 
 ### Authentication, CORS & Serialization (`Program.cs`)
 - **JWT Bearer Auth:** HMAC-SHA512 (`Jwt:Key` >= 64 chars, `Jwt:Issuer`, `Jwt:Audience`, `Jwt:ExpireDays` defaulting to `1` day; UTC timestamps). Claims issued: `ClaimTypes.NameIdentifier` (user ID), `ClaimTypes.Name` (username), `ClaimTypes.Email`, `ClaimTypes.Role` (`"Admin"` or `"User"`). Refresh tokens expire after 7 days (UTC) and rotate on refresh.
@@ -38,7 +38,7 @@
 
 ### Intentionally Deferred / Stubbed Components
 - **Email (`backend/Email/`):** Deferred (out of scope). Registered in `Program.cs` (`EmailSettings`, `IRazorLightEngine`, `IEmailService`), untouched and not injected into any service or controller.
-- **AI Evaluation (`backend/Services/AiService.cs`):** Minimal synchronous stub with zero external SDK/`HttpClient` dependencies so real LLM calls can be dropped in manually later (see Section 5).
+- **AI Evaluation (`backend/Services/AiService.cs`):** Minimal `async` stub (`Task<T>` with `CancellationToken`) and zero external SDK/`HttpClient` dependencies so real `await` LLM calls can be dropped in manually later without changing any caller signatures (see Section 5).
 
 ---
 
@@ -68,7 +68,7 @@ All models implement `IEntity` (`int Id { get; set; }`, `void Validate()`) under
 
 ## 3. Services Reference
 
-All feature services are registered as **Scoped** in `Program.cs` and are synchronous.
+All feature services are registered as **Scoped** in `Program.cs`. Methods are synchronous except `IAiService` and the 5 AI-consuming workflows (`ExchangeService.CreateExchangeAsync`, `CounterExchangeAsync`, `CompleteExchangeAsync`; `FavourService.CreateFavourDraftAsync`, `CompleteFavourAsync`), which are `async Task<...>` with `CancellationToken` propagation all the way up through their controllers.
 
 ### `AuthService : IAuthService` (`DataManager db, IConfiguration configuration`)
 - `UserResponse? CreateAccount(string username, string email, string password)` — Rejects blank password and duplicate email; hashes via `PasswordHasher<User>` using actual `user`; starts with `FavourPoints = 0`, `ReputationScore = 0`.
@@ -85,19 +85,19 @@ All feature services are registered as **Scoped** in `Program.cs` and are synchr
 - `GetSkillById(int id)`, `GetUsersBySkill(List<string> skillNames, MatchMode matchMode = MatchMode.All, ListingType listingType = ListingType.Offered)` (groups by `UserId`).
 - `CreateSkill(...)` / `UpdateSkill(...)` / `DeleteSkill(int id, int userId)` — Enforces owner check on update/delete, updates `Skill.CategoryId` & `UpdatedAt`, keeps `Category.SkillCount` synchronized, and blocks deletion if referenced by any `Exchange` or `Favour`.
 
-### `AiService : IAiService` *(Stub)*
-- `EvaluateExchange(...)` → `10` pts per item, `5` bonus points per side.
-- `EvaluateFavour(...)` → `10` pts per item, `5` bonus points.
-- `EvaluateProof(...)` → `Score = 85.0`, stub summary.
+### `AiService : IAiService` *(Async Stub)*
+- `Task<AiExchangeValuationResult> EvaluateExchangeAsync(..., CancellationToken cancellationToken = default)` → `10` pts per item, `5` bonus points per side.
+- `Task<AiFavourValuationResult> EvaluateFavourAsync(..., CancellationToken cancellationToken = default)` → `10` pts per item, `5` bonus points.
+- `Task<AiProofEvaluationResult> EvaluateProofAsync(..., CancellationToken cancellationToken = default)` → `Score = 85.0`, stub summary.
 
 ### `ExchangeService : IExchangeService` (`DataManager db, IAiService ai`)
-- **Methods:** `GetUserExchanges`, `GetExchangeById`, `CreateExchange`, `CounterExchange`, `AcceptExchange`, `RejectExchange`, `CancelExchange`, `CompleteExchangeItem`, `UncompleteExchangeItem`, `CompleteExchange`, `VerifyExchangeCompletion`, `RefuteExchangeCompletion`.
+- **Methods:** `GetUserExchanges`, `GetExchangeById`, `CreateExchangeAsync`, `CounterExchangeAsync`, `AcceptExchange`, `RejectExchange`, `CancelExchange`, `CompleteExchangeItem`, `UncompleteExchangeItem`, `CompleteExchangeAsync`, `VerifyExchangeCompletion`, `RefuteExchangeCompletion`.
 - **Workflow & Rules:**
-  - `CreateExchange` / `CounterExchange`: Validates non-empty title/items and that every `SkillId` belongs to its provider; assigns points via `ai.EvaluateExchange(...)`; numbers items sequentially across both lists (`1..M`, `M+1..M+N`). Counter swaps roles and sets parent to `Countered`.
+  - `CreateExchangeAsync` / `CounterExchangeAsync`: Validates non-empty title/items and that every `SkillId` belongs to its provider; assigns points via `await ai.EvaluateExchangeAsync(...)`; re-checks parent status after `await` on counter; numbers items sequentially across both lists (`1..M`, `M+1..M+N`). Counter swaps roles and sets parent to `Countered`.
   - `AcceptExchange` / `RejectExchange`: Offeree only when `Offered`.
   - `CancelExchange`: Offeror only when `Offered`.
   - `CompleteExchangeItem` / `UncompleteExchangeItem`: Provider toggles `IsCompleted` while `Accepted` (or `Refuted` if caller's side is not currently submitted).
-  - `CompleteExchange` (Submit Proof): Requires all caller's items completed + at least 1 proof file or non-empty link. File constraints (in-memory only): max 5 files, `> 0` and `<= 10 MB`, `image/jpeg | image/png | image/webp | application/pdf`. Calls `ai.EvaluateProof(...)`; **scores `< 50.0` are rejected without saving**. When both `IsOfferedCompleted && IsRequestedCompleted` become `true`, status moves to `PendingVerification`.
+  - `CompleteExchangeAsync` (Submit Proof): Requires all caller's items completed + at least 1 proof file or non-empty link. File constraints (in-memory only): max 5 files, `> 0` and `<= 10 MB`, `image/jpeg | image/png | image/webp | application/pdf`. Calls `await ai.EvaluateProofAsync(...)`; **scores `< 50.0` are rejected without saving**; re-checks status & side completion after `await`. When both `IsOfferedCompleted && IsRequestedCompleted` become `true`, status moves to `PendingVerification`.
   - `RefuteExchangeCompletion`: In `PendingVerification`, resets **only** the other party's completion & caller's ok flag, records refute reason, and moves to `Refuted`.
   - `VerifyExchangeCompletion`: In `PendingVerification`, Offeror sets `OfferorsOk = true` (verifying Offeree), Offeree sets `OffereesOk = true` (verifying Offeror). When both are `true`, status becomes `Completed` and payouts settle:
     - `offerorEarned = Round(TotalOfferedPoints * (OfferorCompletionScore / 100.0), AwayFromZero)`
@@ -105,14 +105,14 @@ All feature services are registered as **Scoped** in `Program.cs` and are synchr
     - Both `ReputationScore` AND `FavourPoints` are incremented by each user's respective earned amount.
 
 ### `FavourService : IFavourService` (`DataManager db, IAiService ai`)
-- **Methods:** `GetUserFavours`, `GetFavourById`, `CreateFavourDraft`, `UpdateFavourDraft`, `SubmitFavour`, `CancelFavour`, `AcceptFavour`, `RejectFavour`, `CompleteFavourItem`, `UncompleteFavourItem`, `CompleteFavour`, `VerifyFavourCompletion`, `RefuteFavourCompletion`.
+- **Methods:** `GetUserFavours`, `GetFavourById`, `CreateFavourDraftAsync`, `UpdateFavourDraft`, `SubmitFavour`, `CancelFavour`, `AcceptFavour`, `RejectFavour`, `CompleteFavourItem`, `UncompleteFavourItem`, `CompleteFavourAsync`, `VerifyFavourCompletion`, `RefuteFavourCompletion`.
 - **Workflow, Escrow & Multipliers:**
-  - `CreateFavourDraft`: Validates provider skill ownership, runs `ai.EvaluateFavour(...)`, creates `Draft` (`ExtraBonusPoints = 0`, no wallet deduction yet).
+  - `CreateFavourDraftAsync`: Validates provider skill ownership, runs `await ai.EvaluateFavourAsync(...)`, creates `Draft` (`ExtraBonusPoints = 0`, no wallet deduction yet).
   - `UpdateFavourDraft`: Requester only in `Draft`. Enforces `0 <= ExtraBonusPoints <= min(BaseAiPoints * 2, 100)`.
   - `SubmitFavour`: Requester only in `Draft`. Requires `requester.FavourPoints >= TotalFavourPoints`; **escrows immediately** (`requester.FavourPoints -= TotalFavourPoints`) and moves to `Requested`.
   - `CancelFavour`: Requester only — `Draft` → `Canceled` (no refund); `Requested` → `Canceled` + full escrow refund.
   - `AcceptFavour` (`Requested` → `Accepted`) / `RejectFavour` (`Requested` → `Rejected` + full escrow refund): Provider only.
-  - `CompleteFavourItem` / `UncompleteFavourItem` / `CompleteFavour`: Provider completes all items and submits proof (same in-memory validation & AI `>= 50%` gate) → `PendingVerification`.
+  - `CompleteFavourItem` / `UncompleteFavourItem` / `CompleteFavourAsync`: Provider completes all items and submits proof (same in-memory validation, `await ai.EvaluateProofAsync(...)` `>= 50%` gate, and post-`await` state re-check) → `PendingVerification`.
   - `RefuteFavourCompletion`: Requester in `PendingVerification` → resets `IsProviderCompleted = false`, records `RefuteReason`, sets `Refuted`.
   - `VerifyFavourCompletion`: Requester in `PendingVerification` → checks **Anti-Farming Pair Cap**:
     - `MaxBoostedFavoursPerPairIn30Days = 2` completed non-capped favours between the same unordered user pair `{A, B}` within the last 30 days.
@@ -222,10 +222,10 @@ All endpoints require `[Authorize]`. `FavourResponse` includes `baseAiPoints`, `
 ## 5. Next Steps Hook Guide
 
 ### Hooking Up Real LLM Calls (`backend/Services/AiService.cs`)
-Replace the 3 stub methods in `Services/AiService.cs` (no changes needed in `ExchangeService` or `FavourService` unless switching to `async`):
-1. `EvaluateExchange(string title, string offerorDescription, List<ExchangeItem> offeredItems, string offereeDescription, List<ExchangeItem> requestedItems)` → Return `AiExchangeValuationResult` with per-item points (`OfferedItemPoints`, `RequestedItemPoints`) and description bonus points.
-2. `EvaluateFavour(string title, string description, List<ExchangeItem> requestedItems)` → Return `AiFavourValuationResult` with `RequestedItemPoints` and `BonusPoints`.
-3. `EvaluateProof(string taskDescription, List<ExchangeItem> items, List<IFormFile>? files, List<string>? links, string? note)` → Read `IFormFile` streams in memory (e.g. Base64 encode for multimodal prompts), evaluate against the task description/items, and return `AiProofEvaluationResult` (`Score` `0.0`–`100.0`, `Summary`). Scores `< 50.0` automatically reject proof submission before persistence.
+All 3 methods in `Services/AiService.cs` are already `public async Task<...>` with `CancellationToken` propagated from the controllers, so you only need to replace the stub bodies (`await Task.CompletedTask;`) with your real `await` LLM HTTP/SDK calls — zero changes needed in `ExchangeService`, `FavourService`, or controllers:
+1. `EvaluateExchangeAsync(string title, string offerorDescription, List<ExchangeItem> offeredItems, string offereeDescription, List<ExchangeItem> requestedItems, CancellationToken cancellationToken = default)` → Return `AiExchangeValuationResult` with per-item points (`OfferedItemPoints`, `RequestedItemPoints`) and description bonus points.
+2. `EvaluateFavourAsync(string title, string description, List<ExchangeItem> requestedItems, CancellationToken cancellationToken = default)` → Return `AiFavourValuationResult` with `RequestedItemPoints` and `BonusPoints`.
+3. `EvaluateProofAsync(string taskDescription, List<ExchangeItem> items, List<IFormFile>? files, List<string>? links, string? note, CancellationToken cancellationToken = default)` → Read `IFormFile` streams in memory (e.g. Base64 encode for multimodal prompts), evaluate against the task description/items, and return `AiProofEvaluationResult` (`Score` `0.0`–`100.0`, `Summary`). Scores `< 50.0` automatically reject proof submission before persistence.
 
 ### Hooking Up Email Notifications Later (`IEmailService`)
 `IEmailService` is already registered in `Program.cs`. Suggested injection points when email work resumes:

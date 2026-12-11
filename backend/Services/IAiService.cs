@@ -5,22 +5,25 @@ namespace SkillSwap.Services;
 
 public interface IAiService
 {
-    AiExchangeValuationResult EvaluateExchange(
+    Task<AiExchangeValuationResult> EvaluateExchangeAsync(
         string title,
         string offerorDescription,
         List<ExchangeItem> offeredItems,
         string offereeDescription,
-        List<ExchangeItem> requestedItems);
+        List<ExchangeItem> requestedItems,
+        CancellationToken cancellationToken = default);
 
-    AiFavourValuationResult EvaluateFavour(
+    Task<AiFavourValuationResult> EvaluateFavourAsync(
         string title,
         string description,
-        List<ExchangeItem> requestedItems);
+        List<ExchangeItem> requestedItems,
+        CancellationToken cancellationToken = default);
 
-    AiProofEvaluationResult EvaluateProof(
+    Task<AiProofEvaluationResult> EvaluateProofAsync(
         string taskDescription,
         List<ExchangeItem> items,
         List<IFormFile>? files,
         List<string>? links,
-        string? note);
+        string? note,
+        CancellationToken cancellationToken = default);
 }

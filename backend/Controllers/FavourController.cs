@@ -42,12 +42,12 @@ public class FavourController(IFavourService service) : ControllerBase
 
     [HttpPost("create")]
     [Authorize]
-    public IActionResult CreateFavourDraft([FromBody] CreateFavourDraftRequest request)
+    public async Task<IActionResult> CreateFavourDraft([FromBody] CreateFavourDraftRequest request, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var favour = service.CreateFavourDraft(userId, request.ProviderId, request.Title, request.Description, request.RequestedItems);
+            var favour = await service.CreateFavourDraftAsync(userId, request.ProviderId, request.Title, request.Description, request.RequestedItems, cancellationToken);
             return Ok(new SuccessResponse<FavourResponse>("Favour draft created successfully", favour));
         }
         catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
@@ -198,12 +198,12 @@ public class FavourController(IFavourService service) : ControllerBase
 
     [HttpPost("{favourId}/complete")]
     [Authorize]
-    public IActionResult CompleteFavour(int favourId, [FromForm] CompleteFavourRequest request)
+    public async Task<IActionResult> CompleteFavour(int favourId, [FromForm] CompleteFavourRequest request, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var favour = service.CompleteFavour(favourId, userId, request.Files, request.Links, request.Note);
+            var favour = await service.CompleteFavourAsync(favourId, userId, request.Files, request.Links, request.Note, cancellationToken);
             return Ok(new SuccessResponse<FavourResponse>("Favour proof submitted successfully", favour));
         }
         catch (UnauthorizedAccessException)

@@ -46,7 +46,7 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
         return ToResponse(favour);
     }
 
-    public FavourResponse CreateFavourDraft(int requesterId, int providerId, string title, string description, List<ExchangeItemRequest> requestedItems)
+    public async Task<FavourResponse> CreateFavourDraftAsync(int requesterId, int providerId, string title, string description, List<ExchangeItemRequest> requestedItems, CancellationToken cancellationToken = default)
     {
         if (requesterId == providerId)
             throw new InvalidOperationException("Requester and Provider cannot be the same user.");
@@ -86,7 +86,7 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
             });
         }
 
-        AiFavourValuationResult valuation = ai.EvaluateFavour(title.Trim(), description ?? string.Empty, hydratedItems);
+        AiFavourValuationResult valuation = await ai.EvaluateFavourAsync(title.Trim(), description ?? string.Empty, hydratedItems, cancellationToken);
         for (int i = 0; i < hydratedItems.Count; i++)
         {
             int pts = i < valuation.RequestedItemPoints.Count ? valuation.RequestedItemPoints[i] : 10;
@@ -270,7 +270,7 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
         return ToResponse(favour);
     }
 
-    public FavourResponse CompleteFavour(int favourId, int userId, List<IFormFile>? files, List<string>? links, string? note)
+    public async Task<FavourResponse> CompleteFavourAsync(int favourId, int userId, List<IFormFile>? files, List<string>? links, string? note, CancellationToken cancellationToken = default)
     {
         Favour favour = db.GetFavourById(favourId) ?? throw new InvalidOperationException($"No favour found with ID {favourId}.");
         if (!favour.IsUserProvider(userId))
@@ -281,11 +281,15 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
             throw new InvalidOperationException("All requested items must be completed before submitting proof.");
 
         List<string> cleanLinks = ProofValidator.ValidateAndNormalize(files, links);
-        AiProofEvaluationResult aiResult = ai.EvaluateProof(favour.Description, favour.RequestedItems, files, cleanLinks, note);
+        AiProofEvaluationResult aiResult = await ai.EvaluateProofAsync(favour.Description, favour.RequestedItems, files, cleanLinks, note, cancellationToken);
 
         // Threshold gate BEFORE persisting
         if (aiResult.Score < MinAiCompletionScore)
             throw new InvalidOperationException($"Proof rejected by AI (score: {aiResult.Score:F1}%). Minimum required is 50%. Feedback: {aiResult.Summary}");
+
+        // Re-check state after awaiting async AI call to guard against concurrent updates
+        if (favour.FavourStatus is not (FavourStatus.Accepted or FavourStatus.Refuted) || favour.IsProviderCompleted)
+            throw new InvalidOperationException("Completion proof can only be submitted while the favour is Accepted or Refuted.");
 
         favour.ProofLinks = cleanLinks;
         favour.ProofNote = (note ?? string.Empty).Trim();

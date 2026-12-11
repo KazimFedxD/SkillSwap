@@ -42,7 +42,7 @@ public class ExchangeController(IExchangeService service) : ControllerBase
 
     [HttpPost("create")]
     [Authorize]
-    public IActionResult CreateExchange([FromBody] CreateExchangeRequest request)
+    public async Task<IActionResult> CreateExchange([FromBody] CreateExchangeRequest request, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         if (userId != request.OfferorId)
@@ -50,7 +50,7 @@ public class ExchangeController(IExchangeService service) : ControllerBase
 
         try
         {
-            var exchange = service.CreateExchange(request.Title, request.OfferorId, request.OffereeId, request.OfferedItems, request.RequestedItems, request.OfferorDescription, request.OffereeDescription);
+            var exchange = await service.CreateExchangeAsync(request.Title, request.OfferorId, request.OffereeId, request.OfferedItems, request.RequestedItems, request.OfferorDescription, request.OffereeDescription, cancellationToken);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange created successfully", exchange));
         }
         catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
@@ -61,12 +61,12 @@ public class ExchangeController(IExchangeService service) : ControllerBase
 
     [HttpPost("{exchangeId}/counter")]
     [Authorize]
-    public IActionResult CounterExchange(int exchangeId, [FromBody] CounterExchangeRequest request)
+    public async Task<IActionResult> CounterExchange(int exchangeId, [FromBody] CounterExchangeRequest request, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var exchange = service.CounterExchange(exchangeId, userId, request.Title, request.OfferedItems, request.RequestedItems, request.OfferorDescription, request.OffereeDescription);
+            var exchange = await service.CounterExchangeAsync(exchangeId, userId, request.Title, request.OfferedItems, request.RequestedItems, request.OfferorDescription, request.OffereeDescription, cancellationToken);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange countered successfully", exchange));
         }
         catch (UnauthorizedAccessException)
@@ -121,12 +121,12 @@ public class ExchangeController(IExchangeService service) : ControllerBase
 
     [HttpPost("{exchangeId}/complete")]
     [Authorize]
-    public IActionResult CompleteExchange(int exchangeId, [FromForm] CompleteExchangeRequest request)
+    public async Task<IActionResult> CompleteExchange(int exchangeId, [FromForm] CompleteExchangeRequest request, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var exchange = service.CompleteExchange(exchangeId, userId, request.Files, request.Links, request.Note);
+            var exchange = await service.CompleteExchangeAsync(exchangeId, userId, request.Files, request.Links, request.Note, cancellationToken);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange proof submitted successfully", exchange));
         }
         catch (UnauthorizedAccessException)

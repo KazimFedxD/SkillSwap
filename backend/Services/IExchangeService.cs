@@ -6,11 +6,11 @@ public interface IExchangeService
 {
     public IEnumerable<ExchangeResponse> GetUserExchanges(int userId);
     public ExchangeResponse GetExchangeById(int exchangeId, int userId);
-    public ExchangeResponse CreateExchange(string Title, int offerorId, int offereeId, List<ExchangeItemRequest> offeredItems, List<ExchangeItemRequest> requestedItems, string offerorDescription, string offereeDescription);
-    public ExchangeResponse CounterExchange(int exchangeId, int userId, string Title, List<ExchangeItemRequest> offeredItems, List<ExchangeItemRequest> requestedItems, string offerorDescription, string offereeDescription);
+    public Task<ExchangeResponse> CreateExchangeAsync(string Title, int offerorId, int offereeId, List<ExchangeItemRequest> offeredItems, List<ExchangeItemRequest> requestedItems, string offerorDescription, string offereeDescription, CancellationToken cancellationToken = default);
+    public Task<ExchangeResponse> CounterExchangeAsync(int exchangeId, int userId, string Title, List<ExchangeItemRequest> offeredItems, List<ExchangeItemRequest> requestedItems, string offerorDescription, string offereeDescription, CancellationToken cancellationToken = default);
     public ExchangeResponse AcceptExchange(int exchangeId, int userId);
     public ExchangeResponse RejectExchange(int exchangeId, int userId);
-    public ExchangeResponse CompleteExchange(int exchangeId, int userId, List<IFormFile>? files, List<string>? links, string? note);
+    public Task<ExchangeResponse> CompleteExchangeAsync(int exchangeId, int userId, List<IFormFile>? files, List<string>? links, string? note, CancellationToken cancellationToken = default);
     public ExchangeResponse CancelExchange(int exchangeId, int userId);
 
     public ExchangeResponse CompleteExchangeItem(int exchangeId, int exchangeItemId, int userId);

@@ -45,7 +45,7 @@ public class ExchangeService(DataManager db, IAiService ai) : IExchangeService
         return new ExchangeResponse(exchange);
     }
 
-    public ExchangeResponse CompleteExchange(int exchangeId, int userId, List<IFormFile>? files, List<string>? links, string? note)
+    public async Task<ExchangeResponse> CompleteExchangeAsync(int exchangeId, int userId, List<IFormFile>? files, List<string>? links, string? note, CancellationToken cancellationToken = default)
     {
         Exchange exchange = db.GetExchangeById(exchangeId) ?? throw new InvalidOperationException($"No exchange found with ID {exchangeId}.");
         if (!exchange.IsUserInvolved(userId))
@@ -69,11 +69,17 @@ public class ExchangeService(DataManager db, IAiService ai) : IExchangeService
         string taskDescription = isOfferor ? exchange.OfferorDescription : exchange.OffereeDescription;
         List<ExchangeItem> items = isOfferor ? exchange.OfferedItems : exchange.RequestedItems;
 
-        AiProofEvaluationResult aiResult = ai.EvaluateProof(taskDescription, items, files, cleanLinks, note);
+        AiProofEvaluationResult aiResult = await ai.EvaluateProofAsync(taskDescription, items, files, cleanLinks, note, cancellationToken);
 
         // Threshold gate BEFORE mutating state or persisting
         if (aiResult.Score < MinAiCompletionScore)
             throw new InvalidOperationException($"Proof rejected by AI (score: {aiResult.Score:F1}%). Minimum required is 50%. Feedback: {aiResult.Summary}");
+
+        // Re-check state after awaiting async AI call to guard against concurrent updates
+        if (exchange.ExchangeStatus is not (Status.Accepted or Status.Refuted))
+            throw new InvalidOperationException("This exchange cannot receive completion proof in its current status.");
+        if ((isOfferor && exchange.IsOfferedCompleted) || (!isOfferor && exchange.IsRequestedCompleted))
+            throw new InvalidOperationException("You have already submitted completion proof for your side of this exchange.");
 
         if (isOfferor)
         {
@@ -104,14 +110,15 @@ public class ExchangeService(DataManager db, IAiService ai) : IExchangeService
         return new ExchangeResponse(exchange);
     }
 
-    public ExchangeResponse CounterExchange(
+    public async Task<ExchangeResponse> CounterExchangeAsync(
         int exchangeId,
         int userId,
         string Title,
         List<ExchangeItemRequest> offeredItems,
         List<ExchangeItemRequest> requestedItems,
         string offerorDescription,
-        string offereeDescription)
+        string offereeDescription,
+        CancellationToken cancellationToken = default)
     {
         Exchange exchange = db.GetExchangeById(exchangeId) ?? throw new InvalidOperationException($"No exchange found with ID {exchangeId}.");
         if (!exchange.IsUserOfferee(userId))
@@ -124,12 +131,17 @@ public class ExchangeService(DataManager db, IAiService ai) : IExchangeService
         List<ExchangeItem> hydratedRequested = BuildHydratedItems(requestedItems, exchange.Offeror);
 
         string resolvedTitle = string.IsNullOrWhiteSpace(Title) ? exchange.Title : Title.Trim();
-        AiExchangeValuationResult valuation = ai.EvaluateExchange(
+        AiExchangeValuationResult valuation = await ai.EvaluateExchangeAsync(
             resolvedTitle,
             offerorDescription ?? string.Empty,
             hydratedOffered,
             offereeDescription ?? string.Empty,
-            hydratedRequested);
+            hydratedRequested,
+            cancellationToken);
+
+        // Re-check status after awaiting async AI call to guard against concurrent counter/cancel/accept
+        if (exchange.ExchangeStatus != Status.Offered)
+            throw new InvalidOperationException("This exchange cannot be countered because it is no longer in the 'Offered' status.");
 
         ApplyExchangeValuation(hydratedOffered, hydratedRequested, valuation);
 
@@ -205,14 +217,15 @@ public class ExchangeService(DataManager db, IAiService ai) : IExchangeService
         return items;
     }
 
-    public ExchangeResponse CreateExchange(
+    public async Task<ExchangeResponse> CreateExchangeAsync(
         string Title,
         int offerorId,
         int offereeId,
         List<ExchangeItemRequest> offeredItems,
         List<ExchangeItemRequest> requestedItems,
         string offerorDescription,
-        string offereeDescription)
+        string offereeDescription,
+        CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(Title))
             throw new ArgumentException("Exchange title is required.", nameof(Title));
@@ -226,12 +239,13 @@ public class ExchangeService(DataManager db, IAiService ai) : IExchangeService
         List<ExchangeItem> hydratedRequested = BuildHydratedItems(requestedItems, offeree);
         Exchange.RenumberExchangeItems(hydratedOffered, hydratedRequested);
 
-        AiExchangeValuationResult valuation = ai.EvaluateExchange(
+        AiExchangeValuationResult valuation = await ai.EvaluateExchangeAsync(
             Title.Trim(),
             offerorDescription ?? string.Empty,
             hydratedOffered,
             offereeDescription ?? string.Empty,
-            hydratedRequested);
+            hydratedRequested,
+            cancellationToken);
 
         ApplyExchangeValuation(hydratedOffered, hydratedRequested, valuation);
 
