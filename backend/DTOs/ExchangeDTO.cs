@@ -2,6 +2,14 @@ using SkillSwap.Models;
 
 namespace SkillSwap.DTOs;
 
+
+public class CompleteExchangeRequest
+{
+    public List<IFormFile> Files { get; set; } = new List<IFormFile>(); 
+    public List<string>? Links { get; set; } = new List<string>();
+    public string? Note { get; set; } = string.Empty;
+}
+
 public class ExchangeItemRequest
 {
     public string Title { get; set; } = string.Empty;
@@ -43,6 +51,14 @@ public class ExchangeResponse
     public int ParentExchangeId { get; set; }
     public bool OfferorAcceptance { get; set; }
     public bool OffereeAcceptance { get; set; }
+    public bool IsOfferedCompleted { get; set; }
+    public bool IsRequestedCompleted { get; set; }
+    public double OfferorCompletionScore { get; set; }
+    public double OffereeCompletionScore { get; set; }
+    public string OfferorCompletionScoreNote { get; set; } = string.Empty;
+    public string OffereeCompletionScoreNote { get; set; } = string.Empty;
+    public bool OfferorsOk { get; set; }
+    public bool OffereesOk { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
 
@@ -68,6 +84,14 @@ public class ExchangeResponse
         ParentExchangeId = exchange.ParentExchangeId;
         OfferorAcceptance = exchange.OfferorAcceptance;
         OffereeAcceptance = exchange.OffereeAcceptance;
+        IsOfferedCompleted = exchange.IsOfferedCompleted;
+        IsRequestedCompleted = exchange.IsRequestedCompleted;
+        OfferorCompletionScore = exchange.OfferorCompletionScore;
+        OffereeCompletionScore = exchange.OffereeCompletionScore;
+        OfferorCompletionScoreNote = exchange.OfferorCompletionScoreNote;
+        OffereeCompletionScoreNote = exchange.OffereeCompletionScoreNote;
+        OfferorsOk = exchange.OfferorsOk;
+        OffereesOk = exchange.OffereesOk;
         CreatedAt = exchange.CreatedAt;
         UpdatedAt = exchange.UpdatedAt;
     }
@@ -85,6 +109,9 @@ public class ExchangeItemResponse
     public int Points { get; set; }
     public DateTime Deadline { get; set; }
     public bool IsCompleted { get; set; }
+    public bool Active { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public DateTime? UpdatedAt { get; set; }
 
     public ExchangeItemResponse(ExchangeItem item)
     {
@@ -98,6 +125,9 @@ public class ExchangeItemResponse
         Points = item.Points;
         Deadline = item.Deadline;
         IsCompleted = item.IsCompleted;
+        Active = item.Active;
+        CreatedAt = item.CreatedAt;
+        UpdatedAt = item.UpdatedAt;
     }
 }
 

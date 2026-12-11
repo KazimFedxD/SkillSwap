@@ -43,10 +43,55 @@ public class ExchangeService(DataManager db) : IExchangeService
         return new ExchangeResponse(exchange);
     }
 
-    public ExchangeResponse CompleteExchange(int exchangeId, int userId)
+
+    public ExchangeResponse CompleteExchange(int exchangeId, int userId, List<IFormFile> files, List<string>? links, string? note)
     {
-        throw new NotImplementedException();
+        Exchange exchange = db.Exchanges.FirstOrDefault(e => e.Id == exchangeId) ?? throw new InvalidOperationException($"No exchange found with ID {exchangeId}.");
+        if (!exchange.IsUserInvolved(userId))
+            throw new UnauthorizedAccessException("You are not authorized to complete this exchange.");
+        if (exchange.ExchangeStatus != Status.Accepted)
+            throw new InvalidOperationException("This exchange cannot be completed because it is not in the 'Accepted' status.");
+        if (exchange.IsUserOfferor(userId) && exchange.AllOfferedItemsCompleted == false)
+            throw new InvalidOperationException("You cannot complete the exchange because not all offered items have been completed.");
+        if (exchange.IsUserOfferee(userId) && exchange.AllRequestedItemsCompleted == false)
+            throw new InvalidOperationException("You cannot complete the exchange because not all requested items have been completed.");
+
+        // Here you send the files and links to AI to get scoring and summary
+
+        int score = 85; // Example score from AI
+        string summary = "The Frontend didn't have Proper 3d Designs";
+
+        exchange.ExchangeStatus = Status.Completed;
+        exchange.UpdatedAt = DateTime.UtcNow;
+        if (exchange.IsUserOfferor(userId))
+        {
+            exchange.OfferorCompletionScore = score;
+            exchange.OfferorCompletionScoreNote = summary;
+        }
+        else
+        {
+            exchange.OffereeCompletionScore = score;
+            exchange.OffereeCompletionScoreNote = summary;
+        }
+       
+        
+        db.Exchanges.Update(exchange);
+        db.SaveChanges();
+
+        if (score < 50)
+            throw new InvalidOperationException("The exchange could not be completed because the completion score was below the acceptable threshold.");
+        if (exchange.IsUserOfferor(userId))
+        {
+            exchange.IsOfferedCompleted = true;
+        }
+        else
+        {
+            exchange.IsRequestedCompleted = true;
+        }
+        
+        return new ExchangeResponse(exchange);        
     }
+
 
     public ExchangeResponse CounterExchange(int exchangeId,
                                                         int userId, string Title,
@@ -163,9 +208,47 @@ public class ExchangeService(DataManager db) : IExchangeService
             throw new InvalidOperationException("This exchange cannot be rejected because it is not in the 'Offered' status.");
         exchange.ExchangeStatus = Status.Rejected;
         exchange.UpdatedAt = DateTime.UtcNow;
-        db.Exchanges.Update(exchange);
         db.SaveChanges();
         return new ExchangeResponse(exchange);
+    }
+
+    public ExchangeResponse CompleteExchangeItem(int exchangeId, int exchangeItemId, int userId)
+    {
+        Exchange exchange = db.Exchanges.FirstOrDefault(e => e.Id == exchangeId) ?? throw new InvalidOperationException($"No exchange found with ID {exchangeId}.");
+        if (!exchange.IsUserInvolved(userId))
+            throw new UnauthorizedAccessException("You are not authorized to complete an item in this exchange.");
+        ExchangeItem item = exchange.OfferedItems.Concat(exchange.RequestedItems).FirstOrDefault(i => i.Id == exchangeItemId) ?? throw new InvalidOperationException($"No exchange item found with ID {exchangeItemId} in this exchange.");
+        if (item.ProviderId != userId)
+            throw new UnauthorizedAccessException("You are not authorized to complete this item as you are not the provider.");
+        if (!item.Active)
+            throw new InvalidOperationException("This item has already been completed or is inactive.");
+        item.Active = false;
+        db.SaveChanges();
+        return new ExchangeResponse(exchange);
+    }
+
+    public ExchangeResponse UncompleteExchangeItem(int exchangeId, int exchangeItemId, int userId)
+    {
+        Exchange exchange = db.Exchanges.FirstOrDefault(e => e.Id == exchangeId) ?? throw new InvalidOperationException($"No exchange found with ID {exchangeId}.");
+        if (!exchange.IsUserInvolved(userId))
+            throw new UnauthorizedAccessException("You are not authorized to uncomplete an item in this exchange.");
+        ExchangeItem item = exchange.OfferedItems.Concat(exchange.RequestedItems).FirstOrDefault(i => i.Id == exchangeItemId) ?? throw new InvalidOperationException($"No exchange item found with ID {exchangeItemId} in this exchange.");
+        if (item.ProviderId != userId)
+            throw new UnauthorizedAccessException("You are not authorized to uncomplete this item as you are not the provider.");
+        if (item.Active)
+            throw new InvalidOperationException("This item is already active and cannot be uncompleted.");
+        item.Active = true;
+        db.SaveChanges();
+        return new ExchangeResponse(exchange);
+    }
+
+    public ExchangeResponse VerifyExchangeCompletion(int exchangeId, int userId, bool isOfferor)
+    {
+       throw new NotImplementedException("This method is not yet implemented.");
+    }
+    public ExchangeResponse RefuteExchangeCompletion(int exchangeId, int userId, bool isOfferor)
+    {
+        throw new NotImplementedException("This method is not yet implemented.");
     }
 
 }

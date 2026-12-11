@@ -9,6 +9,8 @@ public enum Status
     Countered,
     Accepted,
     Rejected,
+    PendingVerification,
+    Refuted,
     Completed,
     Canceled
 }
@@ -30,8 +32,10 @@ public class ExchangeItem : IEntity
     public int Points { get; set; }
     public DateTime Deadline { get; set; }
 
-    public bool IsCompleted { get; set; }
+    public bool IsCompleted { get; set; }    
     public bool Active { get; set; }
+
+    
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; set; }
@@ -60,6 +64,10 @@ public class Exchange : IEntity
 
     public List<ExchangeItem> OfferedItems { get; set; } = new List<ExchangeItem>();
     public List<ExchangeItem> RequestedItems { get; set; } = new List<ExchangeItem>();
+    [JsonIgnore]
+    public bool AllOfferedItemsCompleted => OfferedItems.All(i => i.IsCompleted);
+    [JsonIgnore]
+    public bool AllRequestedItemsCompleted => RequestedItems.All(i => i.IsCompleted);
 
     public string OfferorDescription { get; set; } = string.Empty; // Description of what offeror is offering
     public string OffereeDescription { get; set; } = string.Empty; // Description of what offeror is requesting from offeree
@@ -76,6 +84,17 @@ public class Exchange : IEntity
     public Status ExchangeStatus { get; set; } = Status.Offered;
 
     [JsonIgnore]
+    public bool IsCompleted => ExchangeStatus == Status.Completed;
+    
+    public bool IsOfferedCompleted {get; set;} = false;
+    public bool IsRequestedCompleted {get; set;} = false;
+
+    public double OfferorCompletionScore {get; set;} = 0.0;
+    public double OffereeCompletionScore {get; set;} = 0.0;
+    public string OfferorCompletionScoreNote {get; set;} = string.Empty;
+    public string OffereeCompletionScoreNote {get; set;} = string.Empty;
+
+    [JsonIgnore]
     public bool Active => ExchangeStatus is Status.Offered or Status.Accepted;
 
     public bool Counter { get; set; } = false;
@@ -84,6 +103,9 @@ public class Exchange : IEntity
 
     public bool OfferorAcceptance { get; set; } = true;
     public bool OffereeAcceptance { get; set; } = false;
+
+    public bool OfferorsOk { get; set; } = false;
+    public bool OffereesOk { get; set; } = false;
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; set; }
@@ -152,6 +174,19 @@ public class Exchange : IEntity
             item.Validate();
         foreach (var item in RequestedItems)
             item.Validate();
+    }
+
+    public void CompleteExchange()
+    {
+        if (ExchangeStatus != Status.Accepted)
+            throw new InvalidOperationException("Exchange can only be completed if it is in the Accepted status.");
+        foreach (var item in OfferedItems)
+            if (!item.IsCompleted)
+                throw new InvalidOperationException("All offered items must be completed before the exchange can be completed.");
+        foreach (var item in RequestedItems)
+            if (!item.IsCompleted)
+                throw new InvalidOperationException("All requested items must be completed before the exchange can be completed.");
+        ExchangeStatus = Status.Completed;
     }
 
     public bool IsUserInvolved(int userId) => userId == OfferorId || userId == OffereeId;

@@ -117,12 +117,12 @@ public class ExchangeController(IExchangeService service) : ControllerBase
     }
     [HttpPost("{exchangeId}/complete")]
     [Authorize]
-    public IActionResult CompleteExchange(int exchangeId)
+    public IActionResult CompleteExchange(int exchangeId, [FromForm] CompleteExchangeRequest request)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var exchange = service.CompleteExchange(exchangeId, userId);
+            var exchange = service.CompleteExchange(exchangeId, userId, request.Files, request.Links, request.Note);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange completed successfully", exchange));
         }
         catch (UnauthorizedAccessException)
@@ -148,6 +148,26 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         catch (InvalidOperationException e)
         {
             return BadRequest(new ErrorResponse<object>("Exchange could not be canceled.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
+        }
+    }
+
+    [HttpPost("{exchangeId}/items/{exchangeItemId}/complete")]
+    [Authorize]
+    public IActionResult CompleteExchangeItem(int exchangeId, int exchangeItemId)
+    {
+        int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        try
+        {
+            var exchange = service.CompleteExchangeItem(exchangeId, exchangeItemId, userId);
+            return Ok(new SuccessResponse<ExchangeResponse>("Exchange item completed successfully", exchange));
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to complete its items." } }, statusCode: 404));
+        }
+        catch (InvalidOperationException e)
+        {
+            return BadRequest(new ErrorResponse<object>("Exchange item could not be completed.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
         }
     }
 
