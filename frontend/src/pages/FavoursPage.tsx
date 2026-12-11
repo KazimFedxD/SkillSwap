@@ -248,7 +248,7 @@ export function FavoursPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-ink">Favours &amp; Escrow</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-ink">Favours &amp; Escrow</h2>
           <p className="mt-1 text-sm text-ink-secondary">
             Draft point-funded requests with free AI valuation, escrow FavourPoints, or earn 1.5&times; FP &amp; 2.0&times; REP providing favours.
           </p>

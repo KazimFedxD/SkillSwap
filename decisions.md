@@ -35,3 +35,11 @@
 2. Live wallet balance comparison against `AuthContext.user.favourPoints` (backed by `['users', 'me']`) catches insufficient-wallet cases cleanly before round-tripping a `400` error.
 **Rejected:**
 - Forcing users to disable Submit until they separately click Save Draft (adds unnecessary friction during Step 2).
+
+## 2026-12-11 18:05 — Restore "Barter Ledger" Theme via Tailwind Palette Remap
+**Decision:** Kept the SaaS layout and brought back the original ledger look (paper `#f6f2ea`, ink `#161513`, terracotta `#d94e28`, forest, ochre, Fraunces headings, 1.5px ink borders, hard `Npx Npx 0` offset shadows, paper grain). The main mechanism is **overriding Tailwind's default palette scales** in `tailwind.config.js` (`indigo/orange→terracotta`, `emerald/green→forest`, `amber/yellow→ochre`, `rose/red→brick`, `slate/gray→warm stone`, `purple/violet→plum`, `blue/sky→ink-blue`), plus remapped `boxShadow`/`borderRadius` scales and CSS-var tokens. Primitives (`Button`, `Card`, `Modal`, `Badge`, `Input`/`Select`/`Textarea`) got styling-only tweaks. `canvas`/`surface`/`subtle`/`line-strong` are now defined as `rgb(var(--x-rgb) / <alpha-value>)` so opacity modifiers like `bg-surface/90` actually generate.
+**Why:** The new UI hardcodes ~800 palette classes across 34 files. Remapping the scales re-themes all of them in one place, with no layout risk and no churn in page files. Static hex scales keep `dark:` variants and `/15`-style alpha modifiers working.
+**Rejected:**
+- Restoring the old 2,000-line hand-written CSS: it targets the old class names and old layout.
+- Find/replace of every palette class in page files: huge diff, easy to miss spots, and later changes would drift back to indigo.
+- Semantic token rename (`bg-accent` etc.) across all pages: right long-term, but well beyond "only change the theme".

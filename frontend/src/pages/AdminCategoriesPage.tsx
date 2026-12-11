@@ -128,7 +128,7 @@ export function AdminCategoriesPage() {
               Admin Console
             </Badge>
           </div>
-          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-ink">Category Manager</h2>
+          <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink">Category Manager</h2>
           <p className="mt-1 text-sm text-ink-secondary">
             Manage platform skill taxonomy. Live skill counts reflect active catalog listings.
           </p>

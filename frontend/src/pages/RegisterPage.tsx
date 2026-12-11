@@ -90,19 +90,15 @@ export function RegisterPage() {
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-canvas text-ink">
       {/* Left Brand Showcase */}
       <aside className="hidden lg:flex lg:col-span-5 flex-col justify-between bg-slate-950 text-white p-10 relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-indigo-500/25 blur-3xl"
-        />
         <Link to="/" className="relative z-10 inline-flex items-center gap-2.5 w-fit">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500 text-white">
+          <div className="flex h-9 w-9 items-center justify-center relative rounded-md bg-[#f6f2ea] text-slate-950 after:absolute after:-top-1 after:-right-1 after:h-2.5 after:w-2.5 after:rounded-full after:bg-indigo-600 after:border-2 after:border-slate-950">
             <ArrowLeftRight className="h-4 w-4" />
           </div>
-          <span className="text-lg font-bold tracking-tight">SkillSwap</span>
+          <span className="font-display text-xl font-semibold tracking-tight">SkillSwap</span>
         </Link>
 
         <div className="relative z-10 space-y-6">
-          <h1 className="text-3xl font-extrabold tracking-tight leading-tight">
+          <h1 className="text-3xl font-semibold tracking-tight leading-tight">
             Start building an AI-verified craft portfolio.
           </h1>
           <ul className="space-y-3 text-sm text-slate-300">
@@ -128,8 +124,8 @@ export function RegisterPage() {
       <main className="lg:col-span-7 flex flex-col justify-center items-center px-4 sm:px-8 py-12">
         <div className="w-full max-w-md space-y-6">
           <div className="lg:hidden flex items-center justify-between">
-            <Link to="/" className="inline-flex items-center gap-2 font-bold text-ink">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
+            <Link to="/" className="inline-flex items-center gap-2 font-display font-semibold text-lg text-ink">
+              <div className="flex h-8 w-8 items-center justify-center relative rounded-md bg-slate-950 text-[#f6f2ea] dark:bg-[#f3ede2] dark:text-slate-950 after:absolute after:-top-1 after:-right-1 after:h-2.5 after:w-2.5 after:rounded-full after:bg-indigo-600 after:border-2 after:border-canvas">
                 <ArrowLeftRight className="h-4 w-4" />
               </div>
               SkillSwap
@@ -140,7 +136,7 @@ export function RegisterPage() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-ink">Create your account</h2>
+            <h2 className="text-2xl font-semibold tracking-tight text-ink">Create your account</h2>
             <p className="mt-1.5 text-sm text-ink-secondary">
               Already have an account?{' '}
               <Link

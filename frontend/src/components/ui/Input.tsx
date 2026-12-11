@@ -35,10 +35,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           ref={ref}
           id={inputId}
           aria-invalid={Boolean(error)}
-          className={`w-full h-9 rounded-lg border bg-surface text-sm text-ink placeholder:text-ink-muted transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed ${
+          className={`w-full h-9 rounded-md border-[1.5px] bg-subtle/70 focus:bg-[var(--bg-input-focus)] text-sm text-ink placeholder:text-ink-muted transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-600/25 focus:border-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed ${
             leftIcon ? 'pl-9' : 'px-3'
           } ${rightElement ? 'pr-10' : 'pr-3'} ${
-            error ? 'border-rose-400 focus:ring-rose-500/30 focus:border-rose-500' : 'border-line'
+            error ? 'border-rose-400 focus:ring-rose-500/30 focus:border-rose-500' : 'border-line-strong/40 dark:border-line-strong'
           } ${className}`}
           {...props}
         />

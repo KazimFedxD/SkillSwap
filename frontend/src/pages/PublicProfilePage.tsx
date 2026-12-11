@@ -176,7 +176,7 @@ export function PublicProfilePage() {
             <Avatar name={profile.username} size="xl" />
             <div className="min-w-0 space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-bold tracking-tight text-ink">@{profile.username}</h1>
+                <h1 className="text-2xl font-semibold tracking-tight text-ink">@{profile.username}</h1>
                 {isMe && <Badge variant="indigo">You</Badge>}
               </div>
               <div className="flex flex-wrap items-center gap-3">

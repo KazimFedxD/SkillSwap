@@ -201,7 +201,7 @@ export function MarketplacePage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-ink">Skill Marketplace</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-ink">Skill Marketplace</h2>
           <p className="mt-1 text-sm text-ink-secondary">
             Discover offered crafts to barter, wanted skills to teach, or multi-skill partners.
           </p>

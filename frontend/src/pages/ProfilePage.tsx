@@ -228,7 +228,7 @@ export function ProfilePage() {
             <Avatar name={user.username} size="xl" />
             <div className="min-w-0 space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-bold tracking-tight text-ink">@{user.username}</h1>
+                <h1 className="text-2xl font-semibold tracking-tight text-ink">@{user.username}</h1>
                 {isAdmin && (
                   <Badge variant="indigo" icon={<Shield className="h-3 w-3" />}>
                     Admin

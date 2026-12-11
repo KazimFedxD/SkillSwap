@@ -54,11 +54,11 @@ export function Badge({
   children,
   ...props
 }: BadgeProps) {
-  const sizeClass = size === 'sm' ? 'px-2 py-0.5 text-[11px] gap-1' : 'px-2.5 py-1 text-xs gap-1.5';
+  const sizeClass = size === 'sm' ? 'px-2 py-0.5 text-[10px] gap-1' : 'px-2.5 py-1 text-[11px] gap-1.5';
 
   return (
     <span
-      className={`inline-flex items-center font-medium rounded-full border leading-tight whitespace-nowrap ${variantStyles[variant]} ${sizeClass} ${className}`}
+      className={`inline-flex items-center font-mono font-semibold uppercase tracking-wider rounded-md border leading-tight whitespace-nowrap ${variantStyles[variant]} ${sizeClass} ${className}`}
       {...props}
     >
       {dot && <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotColors[variant]}`} />}

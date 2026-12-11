@@ -246,7 +246,7 @@ export function ExchangesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-ink">Direct Exchanges</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-ink">Direct Exchanges</h2>
           <p className="mt-1 text-sm text-ink-secondary">
             Negotiate two-sided skill barters, track deliverables, submit AI-scored proof, and verify outcomes.
           </p>

@@ -47,8 +47,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
         value={value}
         maxLength={maxLength}
         aria-invalid={Boolean(error)}
-        className={`w-full rounded-lg border bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-muted transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed resize-y ${
-          error ? 'border-rose-400 focus:ring-rose-500/30 focus:border-rose-500' : 'border-line'
+        className={`w-full rounded-md border-[1.5px] bg-subtle/70 focus:bg-[var(--bg-input-focus)] px-3 py-2 text-sm text-ink placeholder:text-ink-muted transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-600/25 focus:border-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed resize-y ${
+          error ? 'border-rose-400 focus:ring-rose-500/30 focus:border-rose-500' : 'border-line-strong/40 dark:border-line-strong'
         } ${className}`}
         {...props}
       />

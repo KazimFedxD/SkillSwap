@@ -142,7 +142,7 @@ export function SkillDetailPage() {
                   Listed {formatDate(skill.createdAt)}
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
                 {skill.name}
               </h1>
             </div>

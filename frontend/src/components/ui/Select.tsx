@@ -37,8 +37,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           ref={ref}
           id={selectId}
           aria-invalid={Boolean(error)}
-          className={`w-full h-9 appearance-none rounded-lg border bg-surface pl-3 pr-9 text-sm text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed ${
-            error ? 'border-rose-400 focus:ring-rose-500/30 focus:border-rose-500' : 'border-line'
+          className={`w-full h-9 appearance-none rounded-md border-[1.5px] bg-subtle/70 focus:bg-[var(--bg-input-focus)] pl-3 pr-9 text-sm text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-600/25 focus:border-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed ${
+            error ? 'border-rose-400 focus:ring-rose-500/30 focus:border-rose-500' : 'border-line-strong/40 dark:border-line-strong'
           } ${className}`}
           {...props}
         >

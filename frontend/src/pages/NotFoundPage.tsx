@@ -13,7 +13,7 @@ export function NotFoundPage() {
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
             Error 404
           </p>
-          <h1 className="mt-1 text-xl font-bold tracking-tight text-ink">Page not found</h1>
+          <h1 className="mt-1 text-xl font-semibold tracking-tight text-ink">Page not found</h1>
           <p className="mt-1.5 text-sm text-ink-secondary leading-relaxed">
             The route or resource you requested does not exist or is no longer available.
           </p>

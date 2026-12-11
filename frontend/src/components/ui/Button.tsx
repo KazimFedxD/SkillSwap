@@ -21,19 +21,19 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-indigo-600 text-white hover:bg-indigo-700 active:bg-indigo-800 shadow-sm border border-indigo-600/80 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:border-indigo-400/40',
+    'bg-indigo-600 text-[#fffaf5] hover:bg-indigo-700 border-[1.5px] border-line-strong shadow-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-card active:translate-x-px active:translate-y-px active:shadow-none',
   secondary:
-    'bg-subtle text-ink hover:bg-slate-200/80 dark:hover:bg-slate-700/70 border border-line',
+    'bg-subtle text-ink hover:bg-slate-200/80 dark:hover:bg-slate-800 border-[1.5px] border-line-strong/60 dark:border-line-strong',
   outline:
-    'bg-surface text-ink hover:bg-subtle border border-line shadow-card',
+    'bg-surface text-ink hover:bg-subtle border-[1.5px] border-line-strong shadow-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-card active:translate-x-px active:translate-y-px active:shadow-none',
   ghost:
     'bg-transparent text-ink-secondary hover:text-ink hover:bg-subtle border border-transparent',
   danger:
-    'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 shadow-sm border border-rose-600/80',
+    'bg-rose-700 text-white hover:bg-rose-800 dark:bg-rose-600 dark:hover:bg-rose-500 border-[1.5px] border-line-strong shadow-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-card active:translate-x-px active:translate-y-px active:shadow-none',
   amber:
-    'bg-amber-500 text-slate-950 hover:bg-amber-600 active:bg-amber-700 shadow-sm border border-amber-500/80 font-semibold',
+    'bg-amber-600 text-[#fffaf5] hover:bg-amber-700 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300 font-semibold border-[1.5px] border-line-strong shadow-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-card active:translate-x-px active:translate-y-px active:shadow-none',
   emerald:
-    'bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 shadow-sm border border-emerald-600/80',
+    'bg-emerald-700 text-white hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 border-[1.5px] border-line-strong shadow-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-card active:translate-x-px active:translate-y-px active:shadow-none',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -63,7 +63,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       type={type}
       disabled={disabled || isLoading}
-      className={`inline-flex items-center justify-center font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-50 disabled:pointer-events-none select-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none disabled:translate-x-0 disabled:translate-y-0 select-none ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...props}
     >
       {isLoading ? (

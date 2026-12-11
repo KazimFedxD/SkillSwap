@@ -538,7 +538,7 @@ export function ExchangeDetailPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-ink">{exchange.title}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-ink">{exchange.title}</h1>
             <StatusBadge status={exchange.exchangeStatus} size="md" />
           </div>
 
@@ -642,7 +642,7 @@ export function ExchangeDetailPage() {
         <Card padding="lg" className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-ink flex items-center gap-2">
+              <h2 className="text-base font-semibold text-ink flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                 {exchange.exchangeStatus === 'Completed'
                   ? 'Settled Payouts & Verification Record'
@@ -747,7 +747,7 @@ export function ExchangeDetailPage() {
         <Card padding="lg" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-ink flex items-center gap-2">
+              <h2 className="text-base font-semibold text-ink flex items-center gap-2">
                 <MessageSquareQuote className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                 Exchange Reviews
               </h2>

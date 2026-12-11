@@ -2,38 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+/* "Barter Ledger" theme tokens — paper, ink, terracotta. */
 :root {
-  --bg-canvas: #f8fafc;
-  --bg-card: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --border-subtle: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --brand-primary: #4f46e5;
-  --brand-primary-hover: #4338ca;
-  --wallet-amber: #d97706;
-  --rep-emerald: #059669;
-  --danger-rose: #e11d48;
-  --skeleton-from: #f1f5f9;
-  --skeleton-mid: #e2e8f0;
+  --bg-canvas: #f6f2ea;
+  --bg-card: #fcfaf5;
+  --bg-subtle: #ece5d7;
+  --bg-canvas-rgb: 246 242 234;
+  --bg-card-rgb: 252 250 245;
+  --bg-subtle-rgb: 236 229 215;
+  --bg-input-focus: #ffffff;
+  --border-subtle: rgba(22, 21, 19, 0.14);
+  --border-strong: #161513;
+  --border-strong-rgb: 22 21 19;
+  --shadow-color: #161513;
+  --text-primary: #161513;
+  --text-secondary: #4e4941;
+  --text-muted: #766f64;
+  --brand-primary: #d94e28;
+  --brand-primary-hover: #bf3e1b;
+  --wallet-amber: #a86d14;
+  --rep-emerald: #1e5e45;
+  --danger-rose: #b42318;
+  --skeleton-from: #ece5d7;
+  --skeleton-mid: #e3dccd;
+  --grain-opacity: 0.032;
+  --grid-line: rgba(22, 21, 19, 0.055);
 }
 
 :root[data-theme='dark'] {
-  --bg-canvas: #090d16;
-  --bg-card: #111827;
-  --bg-subtle: #1e293b;
-  --border-subtle: #1f2937;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --brand-primary: #6366f1;
-  --brand-primary-hover: #818cf8;
-  --wallet-amber: #f59e0b;
-  --rep-emerald: #10b981;
-  --danger-rose: #fb7185;
-  --skeleton-from: #1e293b;
-  --skeleton-mid: #334155;
+  --bg-canvas: #131210;
+  --bg-card: #1c1a17;
+  --bg-subtle: #26231f;
+  --bg-canvas-rgb: 19 18 16;
+  --bg-card-rgb: 28 26 23;
+  --bg-subtle-rgb: 38 35 31;
+  --bg-input-focus: #24211d;
+  --border-subtle: rgba(243, 237, 226, 0.12);
+  --border-strong: #4a443c;
+  --border-strong-rgb: 74 68 60;
+  --shadow-color: #050504;
+  --text-primary: #f3ede2;
+  --text-secondary: #bdb5a7;
+  --text-muted: #8f877a;
+  --brand-primary: #f0744f;
+  --brand-primary-hover: #f58a6a;
+  --wallet-amber: #e6aa3e;
+  --rep-emerald: #52b788;
+  --danger-rose: #f97066;
+  --skeleton-from: #26231f;
+  --skeleton-mid: #2e2b27;
+  --grain-opacity: 0.045;
+  --grid-line: rgba(243, 237, 226, 0.045);
 }
 
 @layer base {
@@ -46,6 +65,30 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     min-height: 100vh;
+    line-height: 1.55;
+  }
+
+  /* Tactile archival paper grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: Fraunces, Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(217, 78, 40, 0.22);
+    color: inherit;
   }
 
   *:focus-visible {
@@ -59,9 +102,12 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Faint ledger drafting lines */
   .bg-grid-pattern {
-    background-image: radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.18) 1px, transparent 0);
-    background-size: 24px 24px;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
 
   .skeleton-shimmer {

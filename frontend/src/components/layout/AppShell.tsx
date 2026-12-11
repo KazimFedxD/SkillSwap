@@ -167,12 +167,12 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
           to={isAuthenticated ? '/marketplace' : '/'}
           className="flex items-center gap-2.5 min-w-0 group"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm group-hover:bg-indigo-700 transition-colors">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center relative rounded-md bg-slate-950 text-[#f6f2ea] dark:bg-[#f3ede2] dark:text-slate-950 after:absolute after:-top-1 after:-right-1 after:h-2.5 after:w-2.5 after:rounded-full after:bg-indigo-600 after:border-2 after:border-canvas">
             <ArrowLeftRight className="h-4 w-4" />
           </div>
           {(!collapsed || isMobile) && (
             <div className="min-w-0">
-              <span className="block text-sm font-bold tracking-tight text-ink leading-none">
+              <span className="block font-display text-base font-semibold tracking-tight text-ink leading-none">
                 SkillSwap
               </span>
               <span className="block text-[10px] font-medium text-ink-muted mt-0.5">
@@ -223,7 +223,7 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
                           collapsed && !isMobile ? 'justify-center' : ''
                         } ${
                           isActive
-                            ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+                            ? 'bg-slate-950 text-[#f6f2ea] shadow-sm dark:bg-[#f3ede2] dark:text-slate-950'
                             : 'text-ink-secondary hover:text-ink hover:bg-subtle'
                         }`
                       }
@@ -300,7 +300,7 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
       </a>
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 z-30 border-r border-line bg-surface transition-all duration-200 ${
+        className={`hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 z-30 border-r-[1.5px] border-line-strong bg-canvas transition-all duration-200 ${
           collapsed ? 'lg:w-[68px]' : 'lg:w-60'
         }`}
       >
@@ -311,11 +311,11 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-slate-950/60"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-surface border-r border-line shadow-modal">
+          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-canvas border-r-[1.5px] border-line-strong shadow-modal">
             {renderSidebarNav(true)}
           </aside>
         </div>
@@ -328,7 +328,7 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
         }`}
       >
         {/* Sticky Topbar */}
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-line bg-surface/90 backdrop-blur-md px-4 sm:px-6">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b-[1.5px] border-line-strong bg-canvas/90 backdrop-blur-md px-4 sm:px-6">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"

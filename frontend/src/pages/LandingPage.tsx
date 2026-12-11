@@ -43,10 +43,10 @@ export function LandingPage() {
       <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm group-hover:bg-indigo-700 transition-colors">
+            <div className="flex h-8 w-8 items-center justify-center relative rounded-md bg-slate-950 text-[#f6f2ea] dark:bg-[#f3ede2] dark:text-slate-950 after:absolute after:-top-1 after:-right-1 after:h-2.5 after:w-2.5 after:rounded-full after:bg-indigo-600 after:border-2 after:border-canvas">
               <ArrowLeftRight className="h-4 w-4" />
             </div>
-            <span className="text-base font-bold tracking-tight text-ink">SkillSwap</span>
+            <span className="font-display text-lg font-semibold tracking-tight text-ink">SkillSwap</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-ink-secondary">
@@ -95,10 +95,6 @@ export function LandingPage() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-line bg-grid-pattern">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-72 max-w-3xl rounded-full bg-indigo-500/10 blur-3xl"
-        />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
@@ -107,7 +103,7 @@ export function LandingPage() {
                 AI-Valued Skill Barter &amp; Dual-Balance Economy
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-ink leading-[1.08]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight text-ink leading-[1.08]">
                 Trade real craft.
                 <span className="block text-indigo-600 dark:text-indigo-400">
                   Prove every outcome.
@@ -270,7 +266,7 @@ export function LandingPage() {
           <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
             How SkillSwap Works
           </p>
-          <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+          <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
             Built for accountable peer-to-peer delivery
           </h2>
         </div>
@@ -326,7 +322,7 @@ export function LandingPage() {
               <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                 Live Community Pulse
               </p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink">
+              <h2 className="mt-1 text-2xl font-semibold tracking-tight text-ink">
                 Top Ranked Contributors
               </h2>
             </div>

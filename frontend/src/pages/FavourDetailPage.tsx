@@ -379,7 +379,7 @@ export function FavourDetailPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-ink">{favour.title}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-ink">{favour.title}</h1>
             <StatusBadge status={favour.favourStatus} size="md" />
             {favour.antiFarmingCapped && (
               <Tooltip content="This pair has already completed 2 boosted favours in the last 30 days. Provider earns 1.0× FavourPoints and 1.0× ReputationScore instead of 1.5× / 2.0×.">
@@ -479,7 +479,7 @@ export function FavourDetailPage() {
               <Badge variant="amber" icon={<Zap className="h-3 w-3" />}>
                 Step 2 &middot; Draft-First Escrow Builder
               </Badge>
-              <h2 className="mt-2 text-lg font-bold text-ink">
+              <h2 className="mt-2 text-lg font-semibold text-ink">
                 AI Valuation &amp; Optional Bonus Calculator
               </h2>
               <p className="text-xs text-ink-secondary mt-0.5">
@@ -704,7 +704,7 @@ export function FavourDetailPage() {
         <Card padding="lg" className="lg:col-span-7 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-ink">Requested Deliverables</h2>
+              <h2 className="text-base font-semibold text-ink">Requested Deliverables</h2>
               <p className="text-xs text-ink-secondary mt-0.5">
                 Delivered by{' '}
                 <Link
@@ -979,7 +979,7 @@ export function FavourDetailPage() {
         <Card padding="lg" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-ink flex items-center gap-2">
+              <h2 className="text-base font-semibold text-ink flex items-center gap-2">
                 <MessageSquareQuote className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
                 Favour Reviews
               </h2>

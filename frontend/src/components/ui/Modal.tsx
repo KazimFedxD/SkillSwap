@@ -57,18 +57,18 @@ export function Modal({
       aria-labelledby={title ? 'modal-title' : undefined}
     >
       <div
-        className="fixed inset-0 bg-slate-950/55 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 bg-slate-950/60 transition-opacity"
         onClick={closeOnBackdrop ? onClose : undefined}
         aria-hidden="true"
       />
       <div
-        className={`relative z-10 flex w-full flex-col max-h-[90vh] rounded-2xl border border-line bg-surface shadow-modal ${sizeClasses[size]}`}
+        className={`relative z-10 flex w-full flex-col max-h-[90vh] rounded-xl border-[1.5px] border-line-strong bg-surface shadow-modal ${sizeClasses[size]}`}
       >
         {(title || description) && (
           <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
             <div className="min-w-0">
               {title && (
-                <h2 id="modal-title" className="text-base font-semibold text-ink tracking-tight">
+                <h2 id="modal-title" className="font-display text-lg font-semibold text-ink tracking-tight">
                   {title}
                 </h2>
               )}
@@ -86,7 +86,7 @@ export function Modal({
         )}
         <div className="overflow-y-auto px-6 py-5 flex-1">{children}</div>
         {footer && (
-          <div className="flex items-center justify-end gap-2.5 border-t border-line px-6 py-3.5 bg-subtle/40 rounded-b-2xl">
+          <div className="flex items-center justify-end gap-2.5 border-t border-line px-6 py-3.5 bg-subtle/40 rounded-b-xl">
             {footer}
           </div>
         )}
