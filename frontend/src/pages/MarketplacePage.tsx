@@ -14,6 +14,8 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { DraftFavourModal } from '../components/modals/DraftFavourModal';
+import { ProposeExchangeModal } from '../components/modals/ProposeExchangeModal';
 import { SkillFormModal } from '../components/modals/SkillFormModal';
 import { ProficiencyMeter } from '../components/skills/ProficiencyMeter';
 import {
@@ -64,6 +66,14 @@ export function MarketplacePage() {
   // Skill Create/Edit Modal
   const [skillModalOpen, setSkillModalOpen] = useState(false);
   const [editingSkill, setEditingSkill] = useState<SkillResponse | null>(null);
+
+  // Direct In-Page Collaboration Modals
+  const [collabModal, setCollabModal] = useState<{
+    type: 'exchange' | 'favour';
+    partnerId: number;
+    partnerUsername: string;
+    skillId?: number;
+  } | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedQuery(searchInput.trim()), 300);
@@ -173,16 +183,17 @@ export function MarketplacePage() {
     setSkillModalOpen(true);
   };
 
-  const handleCollaborate = (target: 'exchange' | 'favour', skill: SkillResponse) => {
+  const handleCollaborate = (
+    target: 'exchange' | 'favour',
+    partnerId: number,
+    partnerUsername: string,
+    skillId?: number
+  ) => {
     if (!isAuthenticated) {
       navigate('/login', { state: { from: location } });
       return;
     }
-    if (target === 'exchange') {
-      navigate(`/exchanges?proposePartnerId=${skill.userId}&skillId=${skill.id}`);
-    } else {
-      navigate(`/favours?draftProviderId=${skill.userId}&skillId=${skill.id}`);
-    }
+    setCollabModal({ type: target, partnerId, partnerUsername, skillId });
   };
 
   return (
@@ -225,8 +236,8 @@ export function MarketplacePage() {
         <>
           {/* Sticky Filter Toolbar */}
           <Card padding="md" className="sticky top-[68px] z-10 space-y-4 backdrop-blur-md bg-surface/95">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-              <div className="md:col-span-5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+              <div className="lg:col-span-5">
                 <Input
                   placeholder="Search skills by name or description..."
                   value={searchInput}
@@ -247,70 +258,76 @@ export function MarketplacePage() {
                 />
               </div>
 
-              {/* ListingType Segmented Control */}
-              <div className="md:col-span-4">
-                <div
-                  role="group"
-                  aria-label="Filter by listing type"
-                  className="grid grid-cols-3 rounded-lg border border-line bg-subtle p-0.5 h-9"
-                >
-                  {(['Offered', 'Wanted', 'All'] as const).map((type) => {
-                    const active = listingType === type;
-                    return (
-                      <button
-                        key={type}
-                        type="button"
-                        onClick={() => setListingType(type)}
-                        className={`rounded-md text-xs font-medium transition-all ${
-                          active
-                            ? 'bg-surface text-ink shadow-card font-semibold'
-                            : 'text-ink-secondary hover:text-ink'
-                        }`}
-                      >
-                        {type}
-                      </button>
-                    );
-                  })}
+              {/* ListingType + Proficiency Row */}
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                <div className="sm:col-span-6">
+                  <div
+                    role="group"
+                    aria-label="Filter by listing type"
+                    className="grid grid-cols-3 rounded-lg border border-line bg-subtle p-0.5 h-9"
+                  >
+                    {(['Offered', 'Wanted', 'All'] as const).map((type) => {
+                      const active = listingType === type;
+                      return (
+                        <button
+                          key={type}
+                          type="button"
+                          onClick={() => setListingType(type)}
+                          className={`rounded-md text-xs font-medium transition-all ${
+                            active
+                              ? 'bg-surface text-ink shadow-card font-semibold'
+                              : 'text-ink-secondary hover:text-ink'
+                          }`}
+                        >
+                          {type}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
 
-              {/* Proficiency Range */}
-              <div className="md:col-span-3 flex items-center gap-2">
-                <Select
-                  aria-label="Minimum proficiency"
-                  value={String(minProficiency)}
-                  onChange={(e) => {
-                    const nextMin = Number(e.target.value);
-                    setMinProficiency(nextMin);
-                    if (nextMin > maxProficiency) setMaxProficiency(nextMin);
-                  }}
-                  options={[1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map((v) => ({
-                    value: String(v),
-                    label: `Min ${v.toFixed(1)}`,
-                  }))}
-                  className="text-xs font-mono"
-                />
-                <span className="text-xs text-ink-muted shrink-0">to</span>
-                <Select
-                  aria-label="Maximum proficiency"
-                  value={String(maxProficiency)}
-                  onChange={(e) => {
-                    const nextMax = Number(e.target.value);
-                    setMaxProficiency(nextMax);
-                    if (nextMax < minProficiency) setMinProficiency(nextMax);
-                  }}
-                  options={[1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map((v) => ({
-                    value: String(v),
-                    label: `Max ${v.toFixed(1)}`,
-                  }))}
-                  className="text-xs font-mono"
-                />
+                {/* Proficiency Range */}
+                <div className="sm:col-span-6 flex items-center gap-2">
+                  <div className="flex-1 min-w-0">
+                    <Select
+                      aria-label="Minimum proficiency"
+                      value={String(minProficiency)}
+                      onChange={(e) => {
+                        const nextMin = Number(e.target.value);
+                        setMinProficiency(nextMin);
+                        if (nextMin > maxProficiency) setMaxProficiency(nextMin);
+                      }}
+                      options={[1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map((v) => ({
+                        value: String(v),
+                        label: `Min ${v.toFixed(1)}`,
+                      }))}
+                      className="text-xs font-mono"
+                    />
+                  </div>
+                  <span className="text-xs text-ink-muted shrink-0">to</span>
+                  <div className="flex-1 min-w-0">
+                    <Select
+                      aria-label="Maximum proficiency"
+                      value={String(maxProficiency)}
+                      onChange={(e) => {
+                        const nextMax = Number(e.target.value);
+                        setMaxProficiency(nextMax);
+                        if (nextMax < minProficiency) setMinProficiency(nextMax);
+                      }}
+                      options={[1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map((v) => ({
+                        value: String(v),
+                        label: `Max ${v.toFixed(1)}`,
+                      }))}
+                      className="text-xs font-mono"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 
             {/* Category Pills + Owner Email Filter */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1 border-t border-line">
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 <button
                   type="button"
                   onClick={() => setCategoryName('')}
@@ -513,7 +530,9 @@ export function MarketplacePage() {
                               size="xs"
                               variant="primary"
                               leftIcon={<ArrowLeftRight className="h-3 w-3" />}
-                              onClick={() => handleCollaborate('exchange', skill)}
+                              onClick={() =>
+                                handleCollaborate('exchange', skill.userId, skill.username, skill.id)
+                              }
                             >
                               Swap
                             </Button>
@@ -522,7 +541,9 @@ export function MarketplacePage() {
                                 size="xs"
                                 variant="amber"
                                 leftIcon={<HandCoins className="h-3 w-3" />}
-                                onClick={() => handleCollaborate('favour', skill)}
+                                onClick={() =>
+                                  handleCollaborate('favour', skill.userId, skill.username, skill.id)
+                                }
                               >
                                 Favour
                               </Button>
@@ -750,7 +771,7 @@ export function MarketplacePage() {
                           <Button
                             size="xs"
                             variant="primary"
-                            onClick={() => navigate(`/exchanges?proposePartnerId=${member.id}`)}
+                            onClick={() => handleCollaborate('exchange', member.id, member.username)}
                           >
                             Swap
                           </Button>
@@ -773,6 +794,25 @@ export function MarketplacePage() {
         }}
         editingSkill={editingSkill}
       />
+
+      {isAuthenticated && (
+        <>
+          <ProposeExchangeModal
+            open={collabModal?.type === 'exchange'}
+            onClose={() => setCollabModal(null)}
+            initialPartnerId={collabModal?.partnerId}
+            initialPartnerUsername={collabModal?.partnerUsername}
+            initialSkillId={collabModal?.skillId}
+          />
+          <DraftFavourModal
+            open={collabModal?.type === 'favour'}
+            onClose={() => setCollabModal(null)}
+            initialProviderId={collabModal?.partnerId}
+            initialProviderUsername={collabModal?.partnerUsername}
+            initialSkillId={collabModal?.skillId}
+          />
+        </>
+      )}
     </div>
   );
 }

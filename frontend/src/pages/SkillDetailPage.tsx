@@ -12,6 +12,8 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { DraftFavourModal } from '../components/modals/DraftFavourModal';
+import { ProposeExchangeModal } from '../components/modals/ProposeExchangeModal';
 import { SkillFormModal } from '../components/modals/SkillFormModal';
 import { ProficiencyMeter } from '../components/skills/ProficiencyMeter';
 import {
@@ -48,6 +50,8 @@ export function SkillDetailPage() {
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [proposeOpen, setProposeOpen] = useState(false);
+  const [favourOpen, setFavourOpen] = useState(false);
 
   if (skillQuery.isLoading) {
     return (
@@ -201,9 +205,7 @@ export function SkillDetailPage() {
                   <Button
                     variant="primary"
                     leftIcon={<ArrowLeftRight className="h-4 w-4" />}
-                    onClick={() =>
-                      navigate(`/exchanges?proposePartnerId=${skill.userId}&skillId=${skill.id}`)
-                    }
+                    onClick={() => setProposeOpen(true)}
                   >
                     Propose Exchange with @{skill.username}
                   </Button>
@@ -211,9 +213,7 @@ export function SkillDetailPage() {
                     <Button
                       variant="amber"
                       leftIcon={<HandCoins className="h-4 w-4" />}
-                      onClick={() =>
-                        navigate(`/favours?draftProviderId=${skill.userId}&skillId=${skill.id}`)
-                      }
+                      onClick={() => setFavourOpen(true)}
                     >
                       Request Favour (Draft)
                     </Button>
@@ -312,6 +312,25 @@ export function SkillDetailPage() {
         confirmVariant="danger"
         errorMessage={deleteError}
       />
+
+      {isAuthenticated && !isOwner && (
+        <>
+          <ProposeExchangeModal
+            open={proposeOpen}
+            onClose={() => setProposeOpen(false)}
+            initialPartnerId={skill.userId}
+            initialPartnerUsername={skill.username}
+            initialSkillId={skill.id}
+          />
+          <DraftFavourModal
+            open={favourOpen}
+            onClose={() => setFavourOpen(false)}
+            initialProviderId={skill.userId}
+            initialProviderUsername={skill.username}
+            initialSkillId={skill.id}
+          />
+        </>
+      )}
     </div>
   );
 }

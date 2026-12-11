@@ -291,7 +291,13 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
   );
 
   return (
-    <div className="min-h-screen bg-canvas text-ink flex">
+    <div className="min-h-screen bg-canvas text-ink flex overflow-x-hidden">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-3.5 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 z-30 border-r border-line bg-surface transition-all duration-200 ${
@@ -332,14 +338,14 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="flex items-center gap-1.5 min-w-0 text-sm">
+            <div className="flex items-center gap-1.5 min-w-0 text-xs sm:text-sm">
               <span className="hidden sm:inline text-ink-muted">{breadcrumb.section}</span>
               <span className="hidden sm:inline text-ink-muted/60">/</span>
               <h1 className="font-semibold text-ink tracking-tight truncate">{breadcrumb.title}</h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {isAuthenticated && user && (
               <div className="hidden md:block">
                 <DualBalanceHud
@@ -476,7 +482,7 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
         )}
 
         {/* Page Outlet */}
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <main id="main-content" tabIndex={-1} className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 focus:outline-none">
           <Outlet />
         </main>
       </div>

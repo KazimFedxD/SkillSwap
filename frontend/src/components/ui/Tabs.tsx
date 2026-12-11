@@ -66,7 +66,7 @@ export function Tabs<T extends string = string>({
   return (
     <div
       role="tablist"
-      className={`flex items-center gap-1 overflow-x-auto border-b border-line ${className}`}
+      className={`flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-line ${className}`}
     >
       {items.map((item) => {
         const active = item.id === activeId;
