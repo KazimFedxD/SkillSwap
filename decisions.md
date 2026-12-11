@@ -27,3 +27,11 @@
 2. Backend partial refutation stores `offerorRefuteReason` on the Offeror side (set by Offeree) and `offereeRefuteReason` on the Offeree side (set by Offeror), while `offerorsOk` reflects Offeror verifying Offeree; centralizing this in `permissions.ts` keeps split-pane UI banners and button gating 100% consistent with `ExchangeService`.
 **Rejected:**
 - Asking users to type raw numeric User IDs manually in Propose Exchange / Draft Favour modals.
+
+## 2026-12-11 16:21 — Draft-First Favour Auto-Save Before Escrow Submission
+**Decision:** In `FavourDetailPage`, clicking **Submit & Escrow** while local draft inputs (`title`, `description`, `extraBonusPoints`) differ from the saved server draft automatically dispatches `PUT /api/Favour/{id}/draft` first and then `POST /api/Favour/{id}/submit`, while strictly clamping `extraBonusPoints` to `Math.min(baseAiPoints * 2, 100)` and disabling submission when `previewTotalCost > user.favourPoints`.
+**Why:**
+1. Prevents requesters from adjusting the `ExtraBonusPoints` slider, clicking **Submit & Escrow** directly, and accidentally escrowing the older unsaved `totalFavourPoints` value.
+2. Live wallet balance comparison against `AuthContext.user.favourPoints` (backed by `['users', 'me']`) catches insufficient-wallet cases cleanly before round-tripping a `400` error.
+**Rejected:**
+- Forcing users to disable Submit until they separately click Save Draft (adds unnecessary friction during Step 2).

@@ -10,6 +10,8 @@ import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ExchangeDetailPage } from './pages/ExchangeDetailPage';
 import { ExchangesPage } from './pages/ExchangesPage';
+import { FavourDetailPage } from './pages/FavourDetailPage';
+import { FavoursPage } from './pages/FavoursPage';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { MarketplacePage } from './pages/MarketplacePage';
@@ -69,14 +71,8 @@ function AppRoutes() {
           <Route element={<ProtectedRoute />}>
             <Route path="/exchanges" element={<ExchangesPage />} />
             <Route path="/exchanges/:id" element={<ExchangeDetailPage />} />
-            <Route
-              path="/favours"
-              element={<RouteShellPlaceholder title="Favours Dashboard" />}
-            />
-            <Route
-              path="/favours/:id"
-              element={<RouteShellPlaceholder title="Favour Workspace" />}
-            />
+            <Route path="/favours" element={<FavoursPage />} />
+            <Route path="/favours/:id" element={<FavourDetailPage />} />
             <Route
               path="/profile"
               element={<RouteShellPlaceholder title="My Profile & Portfolio" />}
