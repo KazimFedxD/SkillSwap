@@ -14,6 +14,8 @@ public class User : IEntity
     public string Email { get; set; } = string.Empty;
     [Required]
     public string PasswordHash { get; set; } = string.Empty;
+    [MaxLength(500)]
+    public string Bio { get; set; } = string.Empty;
 
     public int ReputationScore { get; set; } = 0;
     public int FavourPoints { get; set; } = 0;
@@ -32,10 +34,14 @@ public class User : IEntity
     {
         if (string.IsNullOrWhiteSpace(Username))
             throw new ValidationException("Username is required.");
+        if (Username.Length > 50)
+            throw new ValidationException("Username cannot exceed 50 characters.");
         if (string.IsNullOrWhiteSpace(Email))
             throw new ValidationException("Email is required.");
         if (string.IsNullOrWhiteSpace(PasswordHash))
             throw new ValidationException("PasswordHash is required.");
+        if (Bio != null && Bio.Length > 500)
+            throw new ValidationException("Bio cannot exceed 500 characters.");
         if (ReputationScore < 0)
             throw new ValidationException("ReputationScore cannot be negative.");
         if (FavourPoints < 0)
