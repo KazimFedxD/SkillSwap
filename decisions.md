@@ -11,3 +11,11 @@
 - `@tailwindcss/vite` v4 inside the `tmpdir()` symlink workspace (Oxide skips directory symlinks by default).
 - Incremental patching of legacy `frontend/` CSS/Fetch code (full clean-slate SaaS replacement requested).
 - Adding a Vite `/api` proxy instead of direct `VITE_API_BASE_URL` (backend `FrontendCors` explicitly authorizes `http://localhost:5173`).
+
+## 2026-12-11 16:12 — TanStack Query-Backed AuthContext & Reactive Dual-Balance HUD
+**Decision:** Bound `AuthContext` directly to TanStack Query's `['users', 'me']` query (`GET /api/User/me`), synced with `localStorage` (`skillswap.auth`) subscription events across tabs and Axios token refresh rotation, and wired `AppShell`'s sticky topbar Dual-Balance HUD (`FavourPoints` Amber wallet pill + `ReputationScore` Emerald lifetime pill) directly to `AuthContext.user`.
+**Why:**
+1. Eliminates state duplication between auth state and server cache: any mutation invalidating `['users', 'me']` (Favour escrow deduction, cancel/reject refund, Exchange/Favour verification payout, skill CRUD, profile update) updates the topbar wallet & reputation HUD instantaneously.
+2. Auto-calling `POST /api/Auth/login` right after `POST /api/Auth/register` (with graceful fallback to `/login`) bridges the backend quirk where `/register` returns `UserResponse` without tokens.
+**Rejected:**
+- Storing a separate `useState<MyProfileResponse>` copy inside `AuthContext` that requires manual `refreshProfile()` calls in every mutation handler (prone to stale wallet balances).
