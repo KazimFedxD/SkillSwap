@@ -9,7 +9,7 @@ public class DataSet<T> : IEnumerable<T> where T : IEntity
 {
     private readonly string _filePath;
     private readonly List<T> _items;
-    private static int _nextId = 1; // Static field to keep track of the next available Id
+    private int _nextId = 1; // Instance field to keep track of the next available Id
     public int Count => _items.Count;
 
     private static readonly JsonSerializerOptions _jsonOptions = new()
@@ -60,13 +60,14 @@ public class DataSet<T> : IEnumerable<T> where T : IEntity
     {
         if (item.Id <= 0)
             item.Id = _nextId++;
+        else if (item.Id >= _nextId)
+            _nextId = item.Id + 1;
 
         if (_items.Any(i => i.Id == item.Id))
             throw new InvalidOperationException($"An item with Id {item.Id} already exists.");
-        
+
         item.Validate();
         _items.Add(item);
-        Save();
     }
 
     public void Update(T item)
@@ -75,7 +76,6 @@ public class DataSet<T> : IEnumerable<T> where T : IEntity
         item.Validate();
         int index = _items.IndexOf(existingItem);
         _items[index] = item;
-        Save();
     }
 
     public bool Remove(int id)
@@ -85,7 +85,6 @@ public class DataSet<T> : IEnumerable<T> where T : IEntity
             return false;
 
         _items.Remove(item);
-        Save();
         return true;
     }
 

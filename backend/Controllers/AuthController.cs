@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 
 using SkillSwap.DTOs;
 using SkillSwap.Services;
@@ -21,7 +22,7 @@ public class AuthController(IAuthService service): ControllerBase
             var user = service.CreateAccount(request.Username, request.Email, request.Password);
             return Ok(new SuccessResponse<UserResponse>("Account created successfully", user));
         }
-        catch (InvalidOperationException e)
+        catch (Exception e) when (e is InvalidOperationException or ValidationException or ArgumentException)
         {
             return BadRequest(new ErrorResponse<UserResponse>("Registration failed", new List<Error> { new Error { Type = "InvalidInput", Message = e.Message } }));
         }
@@ -34,6 +35,10 @@ public class AuthController(IAuthService service): ControllerBase
         {
             var user = service.Authenticate(request.Email, request.Password);
             return Ok(new SuccessResponse<TokenResponse>("Login successful", user));
+        }
+        catch (ArgumentException e)
+        {
+            return BadRequest(new ErrorResponse<TokenResponse>("Login failed", new List<Error> { new Error { Type = "InvalidInput", Message = e.Message } }));
         }
         catch (InvalidOperationException e)
         {
@@ -49,6 +54,10 @@ public class AuthController(IAuthService service): ControllerBase
         {
             var user = service.RefreshToken(request.Email, request.RefreshToken);
             return Ok(new SuccessResponse<TokenResponse>("Token refreshed successfully", user));
+        }
+        catch (ArgumentException e)
+        {
+            return BadRequest(new ErrorResponse<TokenResponse>("Token refresh failed", new List<Error> { new Error { Type = "InvalidInput", Message = e.Message } }));
         }
         catch (InvalidOperationException e)
         {

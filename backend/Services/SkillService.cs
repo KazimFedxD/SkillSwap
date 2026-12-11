@@ -18,6 +18,8 @@ public class SkillService(DataManager db) : ISkillService
 
         Skill newSkill = new Skill(Name, Description, ProficiencyLevel, ListingType, category, user);
         db.Skills.Add(newSkill);
+        category.SkillCount++;
+        db.Categories.Update(category);
         db.SaveChanges();
         return new SkillResponse(newSkill);
     }
@@ -25,9 +27,18 @@ public class SkillService(DataManager db) : ISkillService
     public bool DeleteSkill(int id, int userId)
     {
         Skill? skill = db.GetSkillById(id) ?? throw new InvalidOperationException($"Skill with ID '{id}' does not exist.");
-        if (skill.User.Id != userId)
+        if (skill.UserId != userId)
             throw new UnauthorizedAccessException("You are not authorized to delete this skill.");
+        if (db.Exchanges.Any(e => e.IsSkillInvolved(id)))
+            throw new InvalidOperationException("Cannot delete skill because it is referenced by an existing exchange.");
+
         db.Skills.Remove(skill.Id);
+        Category? category = db.GetCategoryById(skill.CategoryId);
+        if (category != null && category.SkillCount > 0)
+        {
+            category.SkillCount--;
+            db.Categories.Update(category);
+        }
         db.SaveChanges();
         return true;
     }
@@ -42,7 +53,9 @@ public class SkillService(DataManager db) : ISkillService
 
     public IEnumerable<SkillResponse> GetSkills(string? query = null, string? category = null, float? minProficiency = null, float? maxProficiency = null, ListingType? listingType = ListingType.Offered, string? userEmail = null)
     {
-        IEnumerable<Skill> skills = db.Skills.AsEnumerable().Where(s => s.ListingType == listingType);
+        IEnumerable<Skill> skills = db.Skills.AsEnumerable();
+        if (listingType.HasValue)
+            skills = skills.Where(s => s.ListingType == listingType.Value);
         if (!string.IsNullOrWhiteSpace(category))
             skills = skills.Where(s => s.Category != null && s.Category.Name.Equals(category, StringComparison.OrdinalIgnoreCase));
         if (!string.IsNullOrWhiteSpace(userEmail))
@@ -67,14 +80,14 @@ public class SkillService(DataManager db) : ISkillService
         if (matchMode == MatchMode.Any)
         {
             users = skills.Where(s => skillNames.Contains(s.Name, StringComparer.OrdinalIgnoreCase))
-                          .Select(s => s.User)
-                          .Distinct();
+                          .GroupBy(s => s.UserId)
+                          .Select(g => g.First().User);
         }
         else // MatchMode.All
         {
-            users = skills.GroupBy(s => s.User)
+            users = skills.GroupBy(s => s.UserId)
                           .Where(g => skillNames.All(skillName => g.Any(s => s.Name.Equals(skillName, StringComparison.OrdinalIgnoreCase))))
-                          .Select(g => g.Key);
+                          .Select(g => g.First().User);
         }
 
         return users.Select(u => new UserNameResponse(u));
@@ -96,12 +109,25 @@ public class SkillService(DataManager db) : ISkillService
             skill.ProficiencyLevel = ProficiencyLevel.Value;
         if (!string.IsNullOrWhiteSpace(CategoryName))
         {
-            Category category = db.GetCategoryByName(CategoryName) ?? throw new InvalidOperationException($"Category '{CategoryName}' does not exist.");
-            skill.Category = category;
+            Category newCategory = db.GetCategoryByName(CategoryName) ?? throw new InvalidOperationException($"Category '{CategoryName}' does not exist.");
+            if (skill.CategoryId != newCategory.Id)
+            {
+                Category? oldCategory = db.GetCategoryById(skill.CategoryId);
+                if (oldCategory != null && oldCategory.SkillCount > 0)
+                {
+                    oldCategory.SkillCount--;
+                    db.Categories.Update(oldCategory);
+                }
+                newCategory.SkillCount++;
+                db.Categories.Update(newCategory);
+                skill.Category = newCategory;
+                skill.CategoryId = newCategory.Id;
+            }
         }
         if (ListingType.HasValue)
             skill.ListingType = ListingType.Value;
 
+        skill.UpdatedAt = DateTime.UtcNow;
         db.Skills.Update(skill);
         db.SaveChanges();
         return new SkillResponse(skill);

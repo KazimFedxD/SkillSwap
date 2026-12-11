@@ -1,5 +1,7 @@
 using SkillSwap.Models;
 
+namespace SkillSwap.DTOs;
+
 public class CategoryResponse
 {
     public int Id { get; set; }

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using System.ComponentModel.DataAnnotations;
 
 using SkillSwap.DTOs;
 using SkillSwap.Services;
@@ -36,10 +37,15 @@ public class SkillController(ISkillService service): ControllerBase
     [HttpGet("{id}")]
     public IActionResult GetSkillById(int id)
     {
-        var skill = service.GetSkillById(id);
-        if (skill == null)
-            return NotFound(new ErrorResponse<object>("Skill not found", new List<Error> { new Error { Type = "NotFound", Message = $"No skill found with ID {id}." } }, statusCode: 404));
-        return Ok(new SuccessResponse<SkillResponse>("Skill retrieved successfully", skill));
+        try
+        {
+            var skill = service.GetSkillById(id);
+            return Ok(new SuccessResponse<SkillResponse>("Skill retrieved successfully", skill));
+        }
+        catch (InvalidOperationException e)
+        {
+            return NotFound(new ErrorResponse<object>("Skill not found", new List<Error> { new Error { Type = "NotFound", Message = e.Message } }, statusCode: 404));
+        }
     }
 
     [HttpPost("create")]
@@ -53,7 +59,7 @@ public class SkillController(ISkillService service): ControllerBase
             var skill = service.CreateSkill(request.Name, request.Description, request.ProficiencyLevel, request.CategoryName, request.ListingType, userId);
             return Ok(new SuccessResponse<SkillResponse>("Skill created successfully", skill));
         }
-        catch (InvalidOperationException e) {
+        catch (Exception e) when (e is InvalidOperationException or ValidationException or ArgumentException) {
             return BadRequest(new ErrorResponse<object>("Skill creation failed", new List<Error> { new Error { Type = "InvalidInput", Message = e.Message } }));
         } 
     }
@@ -81,16 +87,18 @@ public class SkillController(ISkillService service): ControllerBase
             var skill = service.UpdateSkill(id, userId, request.Name, request.Description, request.ProficiencyLevel, request.CategoryName, request.ListingType);
             return Ok(new SuccessResponse<SkillResponse>("Skill updated successfully", skill));
         }
-        catch (InvalidOperationException e)
-        {
-            return NotFound(new ErrorResponse<object>("Skill not found", new List<Error> { new Error { Type = "NotFound", Message = e.Message } }, statusCode: 404));
-        }
         catch (UnauthorizedAccessException e)
         {
             return StatusCode(403, new ErrorResponse<object>("You are not authorized to update this skill.", new List<Error> { new Error { Type = "Forbidden", Message = e.Message } }, statusCode: 403));
         }
-        catch (Exception e)
+        catch (Exception e) when (e is ValidationException or ArgumentException)
         {
+            return BadRequest(new ErrorResponse<object>("Skill update failed", new List<Error> { new Error { Type = "InvalidInput", Message = e.Message } }));
+        }
+        catch (InvalidOperationException e)
+        {
+            if (e.Message.StartsWith("Skill "))
+                return NotFound(new ErrorResponse<object>("Skill not found", new List<Error> { new Error { Type = "NotFound", Message = e.Message } }, statusCode: 404));
             return BadRequest(new ErrorResponse<object>("Skill update failed", new List<Error> { new Error { Type = "InvalidInput", Message = e.Message } }));
         }
     }   
@@ -113,7 +121,9 @@ public class SkillController(ISkillService service): ControllerBase
         }
         catch (InvalidOperationException e)
         {
-            return NotFound(new ErrorResponse<object>("Skill not found", new List<Error> { new Error { Type = "NotFound", Message = e.Message } }, statusCode: 404));
+            if (e.Message.StartsWith("Skill "))
+                return NotFound(new ErrorResponse<object>("Skill not found", new List<Error> { new Error { Type = "NotFound", Message = e.Message } }, statusCode: 404));
+            return BadRequest(new ErrorResponse<object>("Skill deletion failed", new List<Error> { new Error { Type = "InvalidOperation", Message = e.Message } }));
         }
     }
 }

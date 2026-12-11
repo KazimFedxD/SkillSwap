@@ -46,11 +46,15 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
 
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha512);
 
+        int expireDays = configuration.GetValue<int?>("Jwt:ExpireDays") ?? 1;
+        if (expireDays <= 0)
+            expireDays = 1;
+
         var tokenDescriptor = new JwtSecurityToken(
             issuer: configuration.GetValue<string>("Jwt:Issuer"),
             audience: configuration.GetValue<string>("Jwt:Audience"),
             claims: claims,
-            expires: DateTime.Now.AddDays(1),
+            expires: DateTime.UtcNow.AddDays(expireDays),
             signingCredentials: creds
         );
 
@@ -71,7 +75,8 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
     {
         var refreshToken = CreateRefreshToken();
         user.RefreshToken = refreshToken;
-        user.RefreshTokenExpiryTime = DateTime.Now.AddDays(7); // Set refresh token
+        user.RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(7);
+        user.UpdatedAt = DateTime.UtcNow;
         db.Users.Update(user);
         db.SaveChanges();
         return refreshToken;
@@ -80,7 +85,7 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
     private User? ValidateRefreshToken(string email, string refreshToken)
     {
         var user = db.GetUserByEmail(email);
-        if (user == null || user.RefreshToken != refreshToken || user.RefreshTokenExpiryTime <= DateTime.Now)
+        if (user == null || user.RefreshToken != refreshToken || !user.RefreshTokenExpiryTime.HasValue || user.RefreshTokenExpiryTime.Value.ToUniversalTime() <= DateTime.UtcNow)
             return null;
         
         return user;
@@ -89,17 +94,22 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
 
     public UserResponse? CreateAccount(string username, string email, string password)
     {
+        if (string.IsNullOrWhiteSpace(password))
+            throw new ArgumentException("Password is required.", nameof(password));
 
         if (db.GetUserByEmail(email) != null)
             throw new InvalidOperationException("User with this email already exists.");
-        
 
         User user = new User
         {
             Username = username,
-            Email = email
+            Email = email,
+            FavourPoints = 0,
+            ReputationScore = 0,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
-        string hashedPassword = passwordHasher.HashPassword(new User(), password);
+        string hashedPassword = passwordHasher.HashPassword(user, password);
         user.PasswordHash = hashedPassword;
         db.Users.Add(user);
         db.SaveChanges();
@@ -109,8 +119,10 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
 
     public TokenResponse? Authenticate(string email, string password)
     {
-        if (email == null || password == null)
-            throw new ArgumentNullException("Email and password must be provided.");
+        if (email == null)
+            throw new ArgumentNullException(nameof(email), "Email must be provided.");
+        if (password == null)
+            throw new ArgumentNullException(nameof(password), "Password must be provided.");
         
         if (db.GetUserByEmail(email) is not User user)
             throw new InvalidOperationException("Invalid credentials.");
@@ -127,8 +139,10 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
 
     public TokenResponse? RefreshToken(string email, string refreshToken)
     {
-        if (email == null || refreshToken == null)
-            throw new ArgumentNullException("Email and refresh token must be provided.");
+        if (email == null)
+            throw new ArgumentNullException(nameof(email), "Email must be provided.");
+        if (refreshToken == null)
+            throw new ArgumentNullException(nameof(refreshToken), "Refresh token must be provided.");
         
         var user = ValidateRefreshToken(email, refreshToken);
         if (user == null)

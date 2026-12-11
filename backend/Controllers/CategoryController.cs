@@ -1,8 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using System.ComponentModel.DataAnnotations;
 
 using SkillSwap.DTOs;
 using SkillSwap.Services;
+
+namespace SkillSwap.Controllers;
+
 [ApiController]
 [Route("api/[controller]")]
 public class CategoryController(ICategoryService service) : ControllerBase
@@ -28,7 +32,7 @@ public class CategoryController(ICategoryService service) : ControllerBase
             var category = service.CreateCategory(request.Name, request.Description);
             return Ok(new SuccessResponse<CategoryResponse>("Category created successfully", category));
         }
-        catch (InvalidOperationException e) {
+        catch (Exception e) when (e is InvalidOperationException or ValidationException or ArgumentException) {
             return BadRequest(new ErrorResponse<object>("Category creation failed", new List<Error> { new Error { Type = "InvalidInput", Message = e.Message } }));
         } 
     }
@@ -52,7 +56,7 @@ public class CategoryController(ICategoryService service) : ControllerBase
         return Ok(new SuccessResponse<CategoryResponse>("Category retrieved successfully", category));
         }
         catch (InvalidOperationException e) {
-            return BadRequest(new ErrorResponse<object>("Category not found", new List<Error> { new Error { Type = "NotFound", Message = e.Message } }, statusCode: 404));
+            return NotFound(new ErrorResponse<object>("Category not found", new List<Error> { new Error { Type = "NotFound", Message = e.Message } }, statusCode: 404));
         }
     
     }  
@@ -67,7 +71,12 @@ public class CategoryController(ICategoryService service) : ControllerBase
             CategoryResponse category = service.UpdateCategory(id, request.Name, request.Description);
             return Ok(new SuccessResponse<CategoryResponse>("Category updated successfully", category));
         }
+        catch (Exception e) when (e is ValidationException or ArgumentException) {
+            return BadRequest(new ErrorResponse<object>("Category update failed", new List<Error> { new Error { Type = "InvalidInput", Message = e.Message } }));
+        }
         catch (InvalidOperationException e) {
+            if (e.Message.Contains("does not exist"))
+                return NotFound(new ErrorResponse<object>("Category not found", new List<Error> { new Error { Type = "NotFound", Message = e.Message } }, statusCode: 404));
             return BadRequest(new ErrorResponse<object>("Category update failed", new List<Error> { new Error { Type = "InvalidInput", Message = e.Message } }));
         }
     }
@@ -76,9 +85,16 @@ public class CategoryController(ICategoryService service) : ControllerBase
     [Authorize(Roles = "Admin")]
     public IActionResult DeleteCategory(int id)
     {
-        var result = service.DeleteCategory(id);
-        if (!result)
-            return NotFound(new ErrorResponse<object>("Category deletion failed", new List<Error> { new Error { Type = "NotFound", Message = $"No category found with ID {id}." } }, statusCode: 404));
-        return Ok(new SuccessResponse<object>("Category deleted successfully"));
+        try
+        {
+            var result = service.DeleteCategory(id);
+            if (!result)
+                return NotFound(new ErrorResponse<object>("Category deletion failed", new List<Error> { new Error { Type = "NotFound", Message = $"No category found with ID {id}." } }, statusCode: 404));
+            return Ok(new SuccessResponse<object>("Category deleted successfully"));
+        }
+        catch (InvalidOperationException e)
+        {
+            return BadRequest(new ErrorResponse<object>("Category deletion failed", new List<Error> { new Error { Type = "InvalidOperation", Message = e.Message } }));
+        }
     }
 }

@@ -1,8 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using SkillSwap.DTOs;
 using SkillSwap.Services;
+
+namespace SkillSwap.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

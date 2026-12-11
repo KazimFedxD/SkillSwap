@@ -24,20 +24,9 @@ public class DataManager
 
         SeedCategories();
         FillSkillFromId();
-        //FillExchangeItemsFromIds();
+        SyncCategorySkillCounts();
         FillExchangeFromIds();
     }
-
-    // private void FillExchangeItemsFromIds()
-    // {
-    //     // This method is no longer needed since we're not using ExchangeItems
-    //     foreach (var exchangeItem in ExchangeItems)
-    //     {
-    //         exchangeItem.Exchange = Exchanges.FirstOrDefault(e => e.Id == exchangeItem.ExchangeId) ?? throw new InvalidOperationException($"Exchange with ID '{exchangeItem.ExchangeId}' does not exist.");
-    //         exchangeItem.Skill = Skills.FirstOrDefault(s => s.Id == exchangeItem.SkillId) ?? throw new InvalidOperationException($"Skill with ID '{exchangeItem.SkillId}' does not exist.");
-    //         exchangeItem.Provider = Users.FirstOrDefault(u => u.Id == exchangeItem.ProviderId) ?? throw new InvalidOperationException($"User with ID '{exchangeItem.ProviderId}' does not exist.");
-    //     }
-    // }
 
     private void FillExchangeFromIds()
     {
@@ -65,6 +54,22 @@ public class DataManager
             skill.User = Users.FirstOrDefault(u => u.Id == skill.UserId) ?? throw new InvalidOperationException($"User with ID '{skill.UserId}' does not exist.");
             skill.Category = Categories.FirstOrDefault(c => c.Id == skill.CategoryId) ?? throw new InvalidOperationException($"Category with ID '{skill.CategoryId}' does not exist.");
         }
+    }
+
+    public void SyncCategorySkillCounts()
+    {
+        bool changed = false;
+        foreach (var category in Categories)
+        {
+            int actualCount = Skills.Count(s => s.CategoryId == category.Id);
+            if (category.SkillCount != actualCount)
+            {
+                category.SkillCount = actualCount;
+                changed = true;
+            }
+        }
+        if (changed)
+            Categories.Save();
     }
 
     private void SeedCategories()
@@ -102,5 +107,6 @@ public class DataManager
     public Category? GetCategoryByName(string name) => Categories.FirstOrDefault(c => c.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
 
     public Skill? GetSkillById(int id) => Skills.FirstOrDefault(s => s.Id == id);
+    public Exchange? GetExchangeById(int id) => Exchanges.FirstOrDefault(e => e.Id == id);
 
 }
