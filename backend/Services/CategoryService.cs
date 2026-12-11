@@ -34,6 +34,8 @@ public class CategoryService(DataManager db) : ICategoryService
         int[] skillIds = skillsInCategory.Select(s => s.Id).ToArray();
         if (skillIds.Length > 0 && db.Exchanges.Any(e => skillIds.Any(sid => e.IsSkillInvolved(sid))))
             throw new InvalidOperationException("Cannot delete category because one or more of its skills are referenced by existing exchanges.");
+        if (skillIds.Length > 0 && db.Favours.Any(f => skillIds.Any(sid => f.IsSkillInvolved(sid))))
+            throw new InvalidOperationException("Cannot delete category because one or more of its skills are referenced by existing favours.");
 
         foreach (Skill skill in skillsInCategory)
             db.Skills.Remove(skill.Id);

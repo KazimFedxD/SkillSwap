@@ -31,6 +31,8 @@ public class SkillService(DataManager db) : ISkillService
             throw new UnauthorizedAccessException("You are not authorized to delete this skill.");
         if (db.Exchanges.Any(e => e.IsSkillInvolved(id)))
             throw new InvalidOperationException("Cannot delete skill because it is referenced by an existing exchange.");
+        if (db.Favours.Any(f => f.IsSkillInvolved(id)))
+            throw new InvalidOperationException("Cannot delete skill because it is referenced by an existing favour.");
 
         db.Skills.Remove(skill.Id);
         Category? category = db.GetCategoryById(skill.CategoryId);

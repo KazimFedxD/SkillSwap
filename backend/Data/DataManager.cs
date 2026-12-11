@@ -10,6 +10,7 @@ public class DataManager
     public DataSet<Category> Categories { get; private set; }
     public DataSet<Skill> Skills { get; private set; }
     public DataSet<Exchange> Exchanges { get; private set; }
+    public DataSet<Favour> Favours { get; private set; }
 
     public DataManager(IWebHostEnvironment env)
     {
@@ -21,11 +22,27 @@ public class DataManager
         Categories = new DataSet<Category>(Path.Combine(folder, "categories.json"));
         Skills = new DataSet<Skill>(Path.Combine(folder, "skills.json"));
         Exchanges = new DataSet<Exchange>(Path.Combine(folder, "exchanges.json"));
+        Favours = new DataSet<Favour>(Path.Combine(folder, "favours.json"));
 
         SeedCategories();
         FillSkillFromId();
         SyncCategorySkillCounts();
         FillExchangeFromIds();
+        FillFavourFromIds();
+    }
+
+    private void FillFavourFromIds()
+    {
+        foreach (var favour in Favours)
+        {
+            favour.Requester = Users.FirstOrDefault(u => u.Id == favour.RequesterId) ?? throw new InvalidOperationException($"User with ID '{favour.RequesterId}' does not exist.");
+            favour.Provider = Users.FirstOrDefault(u => u.Id == favour.ProviderId) ?? throw new InvalidOperationException($"User with ID '{favour.ProviderId}' does not exist.");
+            foreach (var item in favour.RequestedItems)
+            {
+                item.Skill = Skills.FirstOrDefault(s => s.Id == item.SkillId) ?? throw new InvalidOperationException($"Skill with ID '{item.SkillId}' does not exist.");
+                item.Provider = Users.FirstOrDefault(u => u.Id == item.ProviderId) ?? throw new InvalidOperationException($"User with ID '{item.ProviderId}' does not exist.");
+            }
+        }
     }
 
     private void FillExchangeFromIds()
@@ -97,6 +114,7 @@ public class DataManager
             Categories.Save();
             Skills.Save();
             Exchanges.Save();
+            Favours.Save();
         }
     }
 
@@ -108,5 +126,6 @@ public class DataManager
 
     public Skill? GetSkillById(int id) => Skills.FirstOrDefault(s => s.Id == id);
     public Exchange? GetExchangeById(int id) => Exchanges.FirstOrDefault(e => e.Id == id);
+    public Favour? GetFavourById(int id) => Favours.FirstOrDefault(f => f.Id == id);
 
 }
