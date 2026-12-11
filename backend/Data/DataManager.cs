@@ -11,6 +11,7 @@ public class DataManager
     public DataSet<Skill> Skills { get; private set; }
     public DataSet<Exchange> Exchanges { get; private set; }
     public DataSet<Favour> Favours { get; private set; }
+    public DataSet<Review> Reviews { get; private set; }
 
     public DataManager(IWebHostEnvironment env)
     {
@@ -23,12 +24,23 @@ public class DataManager
         Skills = new DataSet<Skill>(Path.Combine(folder, "skills.json"));
         Exchanges = new DataSet<Exchange>(Path.Combine(folder, "exchanges.json"));
         Favours = new DataSet<Favour>(Path.Combine(folder, "favours.json"));
+        Reviews = new DataSet<Review>(Path.Combine(folder, "reviews.json"));
 
         SeedCategories();
         FillSkillFromId();
         SyncCategorySkillCounts();
         FillExchangeFromIds();
         FillFavourFromIds();
+        FillReviewFromIds();
+    }
+
+    private void FillReviewFromIds()
+    {
+        foreach (var review in Reviews)
+        {
+            review.Reviewer = Users.FirstOrDefault(u => u.Id == review.ReviewerId) ?? throw new InvalidOperationException($"User with ID '{review.ReviewerId}' does not exist.");
+            review.Reviewee = Users.FirstOrDefault(u => u.Id == review.RevieweeId) ?? throw new InvalidOperationException($"User with ID '{review.RevieweeId}' does not exist.");
+        }
     }
 
     private void FillFavourFromIds()
@@ -115,6 +127,7 @@ public class DataManager
             Skills.Save();
             Exchanges.Save();
             Favours.Save();
+            Reviews.Save();
         }
     }
 
@@ -127,5 +140,6 @@ public class DataManager
     public Skill? GetSkillById(int id) => Skills.FirstOrDefault(s => s.Id == id);
     public Exchange? GetExchangeById(int id) => Exchanges.FirstOrDefault(e => e.Id == id);
     public Favour? GetFavourById(int id) => Favours.FirstOrDefault(f => f.Id == id);
+    public Review? GetReviewById(int id) => Reviews.FirstOrDefault(r => r.Id == id);
 
 }
