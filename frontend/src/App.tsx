@@ -5,17 +5,20 @@ import { Toaster } from 'sonner';
 import { AppShell } from './components/layout/AppShell';
 import { AdminRoute, GuestOnlyRoute, ProtectedRoute } from './components/layout/RouteGuards';
 import { SkillFormModal } from './components/modals/SkillFormModal';
-import { Card } from './components/ui';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { AdminCategoriesPage } from './pages/AdminCategoriesPage';
 import { ExchangeDetailPage } from './pages/ExchangeDetailPage';
 import { ExchangesPage } from './pages/ExchangesPage';
 import { FavourDetailPage } from './pages/FavourDetailPage';
 import { FavoursPage } from './pages/FavoursPage';
 import { LandingPage } from './pages/LandingPage';
+import { LeaderboardPage } from './pages/LeaderboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { MarketplacePage } from './pages/MarketplacePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { PublicProfilePage } from './pages/PublicProfilePage';
 import { RegisterPage } from './pages/RegisterPage';
 import { SkillDetailPage } from './pages/SkillDetailPage';
 
@@ -28,15 +31,6 @@ const queryClient = new QueryClient({
     },
   },
 });
-
-function RouteShellPlaceholder({ title }: { title: string }) {
-  return (
-    <Card>
-      <h2 className="text-base font-semibold text-ink">{title}</h2>
-      <p className="mt-1 text-sm text-ink-secondary">Loading module in upcoming phase...</p>
-    </Card>
-  );
-}
 
 function AppRoutes() {
   const [quickSkillModalOpen, setQuickSkillModalOpen] = useState(false);
@@ -58,14 +52,8 @@ function AppRoutes() {
           {/* Public App Routes */}
           <Route path="/marketplace" element={<MarketplacePage />} />
           <Route path="/skills/:id" element={<SkillDetailPage />} />
-          <Route
-            path="/users/:userId"
-            element={<RouteShellPlaceholder title="Public Member Profile" />}
-          />
-          <Route
-            path="/leaderboard"
-            element={<RouteShellPlaceholder title="Community Leaderboard" />}
-          />
+          <Route path="/users/:userId" element={<PublicProfilePage />} />
+          <Route path="/leaderboard" element={<LeaderboardPage />} />
 
           {/* Protected User Routes */}
           <Route element={<ProtectedRoute />}>
@@ -73,18 +61,12 @@ function AppRoutes() {
             <Route path="/exchanges/:id" element={<ExchangeDetailPage />} />
             <Route path="/favours" element={<FavoursPage />} />
             <Route path="/favours/:id" element={<FavourDetailPage />} />
-            <Route
-              path="/profile"
-              element={<RouteShellPlaceholder title="My Profile & Portfolio" />}
-            />
+            <Route path="/profile" element={<ProfilePage />} />
           </Route>
 
           {/* Admin-Only Routes */}
           <Route element={<AdminRoute />}>
-            <Route
-              path="/admin/categories"
-              element={<RouteShellPlaceholder title="Admin Category Manager" />}
-            />
+            <Route path="/admin/categories" element={<AdminCategoriesPage />} />
           </Route>
         </Route>
 
