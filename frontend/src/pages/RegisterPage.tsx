@@ -1,19 +1,20 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, ArrowRight, AlertCircle } from 'lucide-react';
-import { AuthLayout } from '../components/AuthLayout';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  AlertCircle,
+  ArrowLeftRight,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  User,
+} from 'lucide-react';
+import { toast } from 'sonner';
+import { Button, Input } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
-import { ApiRequestError } from '../lib/api';
-
-function computePasswordScore(pw: string): number {
-  if (!pw) return 0;
-  let score = 0;
-  if (pw.length >= 6) score += 1;
-  if (pw.length >= 10) score += 1;
-  if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score += 1;
-  if (/\d|[^A-Za-z0-9]/.test(pw)) score += 1;
-  return score;
-}
+import { extractErrorMessage } from '../utils/errors';
+import { validateEmail } from '../utils/validation';
 
 export function RegisterPage() {
   const { register } = useAuth();
@@ -24,200 +25,221 @@ export function RegisterPage() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const pwScore = computePasswordScore(password);
-  const strengthLabel =
-    pwScore === 0
-      ? 'Min 6 chars'
-      : pwScore <= 1
-        ? 'Weak'
-        : pwScore === 2
-          ? 'Fair'
-          : pwScore === 3
-            ? 'Good'
-            : 'Strong';
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setError(null);
+    setSubmitError(null);
 
-    const cleanUsername = username.trim();
-    const cleanEmail = email.trim();
-
-    if (cleanUsername.length < 2 || cleanUsername.length > 50) {
-      setError('Username must be between 2 and 50 characters.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters long.');
-      return;
-    }
-    if (password !== confirmPassword) {
-      setError('Passwords do not match.');
-      return;
+    const errors: Record<string, string> = {};
+    const trimmedName = username.trim();
+    if (!trimmedName) {
+      errors.username = 'Username is required.';
+    } else if (trimmedName.length > 50) {
+      errors.username = 'Username must be 50 characters or fewer.';
     }
 
-    setSubmitting(true);
+    if (!email.trim()) {
+      errors.email = 'Email address is required.';
+    } else if (!validateEmail(email)) {
+      errors.email = 'Enter a valid email address.';
+    }
+
+    if (!password.trim()) {
+      errors.password = 'Password cannot be empty or whitespace.';
+    } else if (password.length < 6) {
+      errors.password = 'Use at least 6 characters for security.';
+    }
+
+    if (confirmPassword !== password) {
+      errors.confirmPassword = 'Passwords do not match.';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+
+    setFieldErrors({});
+    setIsSubmitting(true);
+
     try {
-      const outcome = await register({
-        username: cleanUsername,
-        email: cleanEmail,
+      const result = await register({
+        username: trimmedName,
+        email: email.trim(),
         password,
       });
 
-      if (outcome.autoLoggedIn) {
-        navigate('/app', { replace: true });
+      if (result.autoLoggedIn) {
+        toast.success(`Account created! Welcome to SkillSwap, @${trimmedName}.`);
+        navigate('/marketplace', { replace: true });
       } else {
-        navigate('/login', {
-          replace: true,
-          state: {
-            registeredEmail: outcome.email,
-            notice: 'Account created! Sign in with your password to continue.',
-          },
-        });
+        toast.success('Account created! Please sign in with your credentials.');
+        navigate('/login', { replace: true });
       }
     } catch (err) {
-      if (err instanceof ApiRequestError || err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError('Registration failed. Please check your details and try again.');
-      }
+      setSubmitError(extractErrorMessage(err, 'Could not create your account.'));
     } finally {
-      setSubmitting(false);
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <AuthLayout
-      eyebrow="New Member Registration"
-      title="Join the SkillSwap Guild"
-      subtitle="Mint your dual-balance profile to offer skills and request favors."
-      footerText="Already registered?"
-      footerLinkLabel="Sign in instead"
-      footerLinkTo="/login"
-    >
-      {error && (
-        <div className="alert alert-error" role="alert">
-          <AlertCircle size={17} style={{ flexShrink: 0, marginTop: 2 }} />
-          <span>{error}</span>
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="form-stack" noValidate>
-        <div className="field">
-          <div className="field-label-row">
-            <label htmlFor="register-username">Username</label>
-            <span className="field-hint">{username.trim().length}/50</span>
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-canvas text-ink">
+      {/* Left Brand Showcase */}
+      <aside className="hidden lg:flex lg:col-span-5 flex-col justify-between bg-slate-950 text-white p-10 relative overflow-hidden">
+        <Link to="/" className="relative z-10 inline-flex items-center gap-2.5 w-fit">
+          <div className="flex h-9 w-9 items-center justify-center relative rounded-md bg-[#f6f2ea] text-slate-950 after:absolute after:-top-1 after:-right-1 after:h-2.5 after:w-2.5 after:rounded-full after:bg-indigo-600 after:border-2 after:border-slate-950">
+            <ArrowLeftRight className="h-4 w-4" />
           </div>
-          <input
-            id="register-username"
-            type="text"
-            className="input"
-            placeholder="e.g. kazim_builds"
-            autoComplete="username"
-            maxLength={50}
-            required
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            disabled={submitting}
-          />
+          <span className="font-display text-xl font-semibold tracking-tight">SkillSwap</span>
+        </Link>
+
+        <div className="relative z-10 space-y-6">
+          <h1 className="text-3xl font-semibold tracking-tight leading-tight">
+            Start building an AI-verified craft portfolio.
+          </h1>
+          <ul className="space-y-3 text-sm text-slate-300">
+            {[
+              'List skills you offer and skills you want to learn',
+              'Swap deliverables directly or earn 1.5× FP & 2.0× REP providing Favours',
+              'Every completed engagement adds verified proof & AI scores to your public profile',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="field">
-          <div className="field-label-row">
-            <label htmlFor="register-email">Email address</label>
-          </div>
-          <input
-            id="register-email"
-            type="email"
-            className="input"
-            placeholder="you@university.edu"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={submitting}
-          />
-        </div>
+        <p className="relative z-10 text-xs text-slate-500">
+          Starts at 0 FP &amp; 0 REP &middot; Complete your first swap to unlock Favour funding
+        </p>
+      </aside>
 
-        <div className="field">
-          <div className="field-label-row">
-            <label htmlFor="register-password">Password</label>
-            <span className="field-hint">{strengthLabel}</span>
+      {/* Right Auth Form */}
+      <main className="lg:col-span-7 flex flex-col justify-center items-center px-4 sm:px-8 py-12">
+        <div className="w-full max-w-md space-y-6">
+          <div className="lg:hidden flex items-center justify-between">
+            <Link to="/" className="inline-flex items-center gap-2 font-display font-semibold text-lg text-ink">
+              <div className="flex h-8 w-8 items-center justify-center relative rounded-md bg-slate-950 text-[#f6f2ea] dark:bg-[#f3ede2] dark:text-slate-950 after:absolute after:-top-1 after:-right-1 after:h-2.5 after:w-2.5 after:rounded-full after:bg-indigo-600 after:border-2 after:border-canvas">
+                <ArrowLeftRight className="h-4 w-4" />
+              </div>
+              SkillSwap
+            </Link>
+            <Link to="/marketplace" className="text-xs font-medium text-indigo-600 hover:underline">
+              Browse Marketplace
+            </Link>
           </div>
-          <div className="input-wrap">
-            <input
-              id="register-password"
-              type={showPassword ? 'text' : 'password'}
-              className="input input-with-toggle"
-              placeholder="Create a strong password"
-              autoComplete="new-password"
+
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-ink">Create your account</h2>
+            <p className="mt-1.5 text-sm text-ink-secondary">
+              Already have an account?{' '}
+              <Link
+                to="/login"
+                className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+              >
+                Sign in
+              </Link>
+            </p>
+          </div>
+
+          {submitError && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+            >
+              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+              <span>{submitError}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <Input
+              label="Username"
+              type="text"
+              autoComplete="username"
+              placeholder="alice_dev"
+              maxLength={50}
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              error={fieldErrors.username}
+              hint={`${username.trim().length} / 50 characters`}
+              leftIcon={<User className="h-4 w-4" />}
               required
+            />
+
+            <Input
+              label="Email Address"
+              type="email"
+              autoComplete="email"
+              placeholder="alice@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              error={fieldErrors.email}
+              leftIcon={<Mail className="h-4 w-4" />}
+              required
+            />
+
+            <Input
+              label="Password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="new-password"
+              placeholder="Create a strong password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              disabled={submitting}
+              error={fieldErrors.password}
+              leftIcon={<Lock className="h-4 w-4" />}
+              rightElement={
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="p-1 text-ink-muted hover:text-ink"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              }
+              required
             />
-            <button
-              type="button"
-              className="input-toggle"
-              onClick={() => setShowPassword((v) => !v)}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+
+            <Input
+              label="Confirm Password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="new-password"
+              placeholder="Repeat your password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              error={fieldErrors.confirmPassword}
+              leftIcon={<Lock className="h-4 w-4" />}
+              required
+            />
+
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              isLoading={isSubmitting}
+              className="w-full mt-2"
             >
-              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-            </button>
-          </div>
-          <div className="strength-meter" aria-hidden="true">
-            {[1, 2, 3, 4].map((step) => {
-              const active = pwScore >= step;
-              const tone =
-                pwScore <= 1
-                  ? 'active-weak'
-                  : pwScore <= 2
-                    ? 'active-mid'
-                    : 'active-strong';
-              return (
-                <span
-                  key={step}
-                  className={`strength-bar ${active ? tone : ''}`}
-                />
-              );
-            })}
+              Create Account
+            </Button>
+          </form>
+
+          <div className="pt-4 border-t border-line flex items-center justify-between text-xs text-ink-muted">
+            <Link to="/" className="hover:text-ink transition-colors">
+              &larr; Back to Home
+            </Link>
+            <Link to="/leaderboard" className="hover:text-ink transition-colors">
+              View Community Leaderboard
+            </Link>
           </div>
         </div>
-
-        <div className="field">
-          <div className="field-label-row">
-            <label htmlFor="register-confirm">Confirm password</label>
-          </div>
-          <input
-            id="register-confirm"
-            type={showPassword ? 'text' : 'password'}
-            className="input"
-            placeholder="Repeat your password"
-            autoComplete="new-password"
-            required
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            disabled={submitting}
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="btn btn-primary btn-block"
-          disabled={submitting}
-          style={{ marginTop: '0.35rem' }}
-        >
-          {submitting ? 'Creating member pass…' : 'Create Account & Enter'}
-          {!submitting && <ArrowRight size={16} />}
-        </button>
-      </form>
-    </AuthLayout>
+      </main>
+    </div>
   );
 }

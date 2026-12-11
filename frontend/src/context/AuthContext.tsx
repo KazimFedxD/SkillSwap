@@ -7,182 +7,143 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { authApi, refreshStoredSession } from '../lib/api';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { authApi } from '../api/auth';
 import {
-  clearSession,
-  decodeJwtUser,
-  isTokenExpired,
-  loadSession,
-  saveSession,
-  subscribeSession,
-} from '../lib/auth-storage';
-import type { AuthUser, LoginPayload, RegisterPayload } from '../lib/types';
-
-export type AuthStatus = 'loading' | 'authenticated' | 'unauthenticated';
-
-export interface RegisterOutcome {
-  autoLoggedIn: boolean;
-  email: string;
-}
+  AUTH_STORAGE_KEY,
+  clearStoredAuth,
+  getStoredAuth,
+  setStoredAuth,
+  subscribeAuthStorage,
+  type StoredAuth,
+} from '../api/client';
+import { usersApi } from '../api/users';
+import { queryKeys } from '../hooks/queryKeys';
+import type { LoginRequest, MyProfileResponse, RegisterRequest } from '../types/api';
 
 interface AuthContextValue {
-  user: AuthUser | null;
-  status: AuthStatus;
-  serverVerifiedMessage: string | null;
-  login: (payload: LoginPayload) => Promise<void>;
-  register: (payload: RegisterPayload) => Promise<RegisterOutcome>;
+  tokens: StoredAuth | null;
+  user: MyProfileResponse | null;
+  isAuthenticated: boolean;
+  isAdmin: boolean;
+  isBootstrapping: boolean;
+  login: (req: LoginRequest) => Promise<MyProfileResponse>;
+  register: (req: RegisterRequest) => Promise<{ autoLoggedIn: boolean }>;
   logout: () => void;
-  refreshSession: () => Promise<boolean>;
-  verifyServerSession: () => Promise<string>;
+  refreshProfile: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(null);
-  const [status, setStatus] = useState<AuthStatus>('loading');
-  const [serverVerifiedMessage, setServerVerifiedMessage] = useState<string | null>(null);
+  const queryClient = useQueryClient();
+  const [tokens, setTokens] = useState<StoredAuth | null>(getStoredAuth);
 
   useEffect(() => {
-    const unsubscribe = subscribeSession((session) => {
-      if (!session) {
-        setUser(null);
-        setStatus('unauthenticated');
-        setServerVerifiedMessage(null);
-        return;
-      }
-      const decoded = decodeJwtUser(session.accessToken, session.email);
-      if (decoded) {
-        setUser(decoded);
-        setStatus('authenticated');
+    const unsubscribe = subscribeAuthStorage((next) => {
+      setTokens(next);
+      if (!next) {
+        queryClient.setQueryData(queryKeys.users.me, null);
+        queryClient.removeQueries({ queryKey: queryKeys.exchanges.all });
+        queryClient.removeQueries({ queryKey: queryKeys.favours.all });
       }
     });
-    return unsubscribe;
-  }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    const bootstrap = async () => {
-      const existing = loadSession();
-      if (!existing) {
-        if (!cancelled) setStatus('unauthenticated');
-        return;
-      }
-
-      let activeSession = existing;
-      const decoded = decodeJwtUser(existing.accessToken, existing.email);
-
-      if (!decoded || isTokenExpired(decoded.exp)) {
-        const refreshed = await refreshStoredSession();
-        if (!refreshed) {
-          if (!cancelled) {
-            setUser(null);
-            setStatus('unauthenticated');
-          }
-          return;
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === AUTH_STORAGE_KEY) {
+        const latest = getStoredAuth();
+        setTokens(latest);
+        if (!latest) {
+          queryClient.setQueryData(queryKeys.users.me, null);
         }
-        activeSession = refreshed;
-      }
-
-      const activeUser = decodeJwtUser(activeSession.accessToken, activeSession.email);
-      if (!activeUser) {
-        clearSession();
-        if (!cancelled) setStatus('unauthenticated');
-        return;
-      }
-
-      if (!cancelled) {
-        setUser(activeUser);
-        setStatus('authenticated');
-      }
-
-      try {
-        const res = await authApi.checkAuthorized();
-        if (!cancelled && res.data) {
-          setServerVerifiedMessage(res.data);
-        }
-      } catch {
-        // If backend rejects token and refresh also failed, subscribeSession already cleared state
       }
     };
 
-    void bootstrap();
+    window.addEventListener('storage', onStorage);
     return () => {
-      cancelled = true;
+      unsubscribe();
+      window.removeEventListener('storage', onStorage);
     };
-  }, []);
+  }, [queryClient]);
 
-  const login = useCallback(async (payload: LoginPayload) => {
-    const res = await authApi.login({
-      email: payload.email.trim(),
-      password: payload.password,
-    });
-    if (!res.data) {
-      throw new Error('Authentication response did not include tokens.');
+  const meQuery = useQuery({
+    queryKey: queryKeys.users.me,
+    queryFn: usersApi.getMe,
+    enabled: Boolean(tokens?.accessToken),
+    retry: false,
+    staleTime: 30_000,
+  });
+
+  useEffect(() => {
+    if (meQuery.isError && tokens?.accessToken) {
+      // If hydration fails after refresh rotation attempt, clear stale tokens
+      clearStoredAuth();
     }
+  }, [meQuery.isError, tokens?.accessToken]);
 
-    saveSession({
-      email: res.data.email,
-      accessToken: res.data.accessToken,
-      refreshToken: res.data.refreshToken,
-    });
-
-    try {
-      const verified = await authApi.checkAuthorized();
-      setServerVerifiedMessage(verified.data ?? null);
-    } catch {
-      // Non-fatal: JWT claims already hydrated session
-    }
-  }, []);
+  const login = useCallback(
+    async (req: LoginRequest): Promise<MyProfileResponse> => {
+      const tokenData = await authApi.login({
+        email: req.email.trim(),
+        password: req.password,
+      });
+      setStoredAuth(tokenData);
+      const profile = await queryClient.fetchQuery({
+        queryKey: queryKeys.users.me,
+        queryFn: usersApi.getMe,
+      });
+      return profile;
+    },
+    [queryClient]
+  );
 
   const register = useCallback(
-    async (payload: RegisterPayload): Promise<RegisterOutcome> => {
-      const trimmedEmail = payload.email.trim();
+    async (req: RegisterRequest): Promise<{ autoLoggedIn: boolean }> => {
       await authApi.register({
-        username: payload.username.trim(),
-        email: trimmedEmail,
-        password: payload.password,
+        username: req.username.trim(),
+        email: req.email.trim(),
+        password: req.password,
       });
-
       try {
-        await login({ email: trimmedEmail, password: payload.password });
-        return { autoLoggedIn: true, email: trimmedEmail };
+        await login({ email: req.email.trim(), password: req.password });
+        return { autoLoggedIn: true };
       } catch {
-        return { autoLoggedIn: false, email: trimmedEmail };
+        return { autoLoggedIn: false };
       }
     },
     [login]
   );
 
   const logout = useCallback(() => {
-    clearSession();
-  }, []);
+    clearStoredAuth();
+    queryClient.setQueryData(queryKeys.users.me, null);
+    queryClient.removeQueries({ queryKey: queryKeys.exchanges.all });
+    queryClient.removeQueries({ queryKey: queryKeys.favours.all });
+  }, [queryClient]);
 
-  const refreshSession = useCallback(async (): Promise<boolean> => {
-    const updated = await refreshStoredSession();
-    return Boolean(updated);
-  }, []);
+  const refreshProfile = useCallback(async () => {
+    if (!tokens?.accessToken) return;
+    await queryClient.invalidateQueries({ queryKey: queryKeys.users.me });
+  }, [queryClient, tokens?.accessToken]);
 
-  const verifyServerSession = useCallback(async (): Promise<string> => {
-    const res = await authApi.checkAuthorized();
-    const detail = res.data ?? res.message;
-    setServerVerifiedMessage(detail);
-    return detail;
-  }, []);
+  const user = tokens?.accessToken ? (meQuery.data ?? null) : null;
+  const isBootstrapping = Boolean(tokens?.accessToken) && meQuery.isLoading && !meQuery.data;
+  const isAuthenticated = Boolean(tokens?.accessToken && user);
+  const isAdmin = Boolean(user?.isAdmin);
 
   const value = useMemo<AuthContextValue>(
     () => ({
+      tokens,
       user,
-      status,
-      serverVerifiedMessage,
+      isAuthenticated,
+      isAdmin,
+      isBootstrapping,
       login,
       register,
       logout,
-      refreshSession,
-      verifyServerSession,
+      refreshProfile,
     }),
-    [user, status, serverVerifiedMessage, login, register, logout, refreshSession, verifyServerSession]
+    [tokens, user, isAuthenticated, isAdmin, isBootstrapping, login, register, logout, refreshProfile]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -190,8 +151,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth(): AuthContextValue {
   const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error('useAuth must be used inside <AuthProvider>');
-  }
+  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
   return ctx;
 }

@@ -1,28 +1,30 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react';
-import {
-  THEME_STORAGE_KEY,
-  applyResolvedTheme,
-  getNextThemePreference,
-  getSystemPrefersDark,
-  parseThemePreference,
-  readStoredThemePreference,
-  resolveTheme,
-  writeStoredThemePreference,
-  type ResolvedTheme,
-  type ThemePreference,
-} from '../lib/theme-storage';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+
+export type ThemePreference = 'light' | 'dark' | 'system';
+export type ResolvedTheme = 'light' | 'dark';
+
+const THEME_STORAGE_KEY = 'skillswap.theme';
+
+function readStoredTheme(): ThemePreference {
+  try {
+    const val = localStorage.getItem(THEME_STORAGE_KEY);
+    if (val === 'light' || val === 'dark' || val === 'system') return val;
+  } catch {
+    // ignore storage errors
+  }
+  return 'light';
+}
+
+function getSystemTheme(): ResolvedTheme {
+  if (typeof window !== 'undefined' && window.matchMedia) {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  return 'light';
+}
 
 interface ThemeContextValue {
   preference: ThemePreference;
-  resolvedTheme: ResolvedTheme;
+  resolved: ResolvedTheme;
   setPreference: (next: ThemePreference) => void;
   cycleTheme: () => void;
 }
@@ -30,72 +32,48 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [preference, setPreferenceState] = useState<ThemePreference>(() =>
-    readStoredThemePreference()
-  );
-  const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(() =>
-    getSystemPrefersDark()
-  );
+  const [preference, setPreferenceState] = useState<ThemePreference>(readStoredTheme);
+  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme);
 
-  const resolvedTheme = useMemo(
-    () => resolveTheme(preference, systemPrefersDark),
-    [preference, systemPrefersDark]
-  );
+  const resolved: ResolvedTheme = preference === 'system' ? systemTheme : preference;
 
   useEffect(() => {
-    applyResolvedTheme(resolvedTheme);
-  }, [resolvedTheme]);
+    document.documentElement.dataset.theme = resolved;
+    document.documentElement.style.colorScheme = resolved;
+  }, [resolved]);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-      return;
-    }
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleMediaChange = (event: MediaQueryListEvent) => {
-      setSystemPrefersDark(event.matches);
-    };
-
-    media.addEventListener('change', handleMediaChange);
-    return () => media.removeEventListener('change', handleMediaChange);
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => setSystemTheme(e.matches ? 'dark' : 'light');
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key === THEME_STORAGE_KEY) {
-        setPreferenceState(parseThemePreference(event.newValue));
-      }
-    };
-
-    window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
-  }, []);
-
-  const setPreference = useCallback((next: ThemePreference) => {
+  const setPreference = (next: ThemePreference) => {
     setPreferenceState(next);
-    writeStoredThemePreference(next);
-  }, []);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // ignore
+    }
+  };
 
-  const cycleTheme = useCallback(() => {
-    setPreferenceState((current) => {
-      const next = getNextThemePreference(current);
-      writeStoredThemePreference(next);
-      return next;
-    });
-  }, []);
+  const cycleTheme = () => {
+    const order: ThemePreference[] = ['light', 'dark', 'system'];
+    const idx = order.indexOf(preference);
+    setPreference(order[(idx + 1) % order.length]);
+  };
 
-  const value = useMemo<ThemeContextValue>(
-    () => ({ preference, resolvedTheme, setPreference, cycleTheme }),
-    [preference, resolvedTheme, setPreference, cycleTheme]
+  return (
+    <ThemeContext.Provider value={{ preference, resolved, setPreference, cycleTheme }}>
+      {children}
+    </ThemeContext.Provider>
   );
-
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme(): ThemeContextValue {
   const ctx = useContext(ThemeContext);
-  if (!ctx) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
+  if (!ctx) throw new Error('useTheme must be used within ThemeProvider');
   return ctx;
 }

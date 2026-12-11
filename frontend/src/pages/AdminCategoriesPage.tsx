@@ -1,605 +1,378 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
-  AlertTriangle,
-  ArrowLeft,
-  ArrowLeftRight,
-  Check,
-  CheckCircle2,
-  Compass,
   FolderKanban,
-  LogOut,
   Pencil,
   Plus,
   RefreshCw,
   Search,
   Shield,
   Trash2,
-  X,
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import { ThemeToggle } from '../components/ThemeToggle';
-import { categoriesApi, skillsApi } from '../lib/api';
-import { validateCategoryPayload } from '../lib/skills-utils';
-import type { CategoryItem, CategoryPayload } from '../lib/types';
+import { toast } from 'sonner';
+import {
+  Badge,
+  Button,
+  Card,
+  ConfirmDialog,
+  EmptyState,
+  Input,
+  Modal,
+  TableRowSkeleton,
+  Textarea,
+} from '../components/ui';
+import {
+  useCategories,
+  useCreateCategory,
+  useDeleteCategory,
+  useUpdateCategory,
+} from '../hooks/useCategories';
+import type { CategoryResponse } from '../types/api';
+import { extractErrorMessage } from '../utils/errors';
 
-function CategoryFormModal({
-  open,
-  initialCategory,
-  onClose,
-  onSaved,
-}: {
-  open: boolean;
-  initialCategory: CategoryItem | null;
-  onClose: () => void;
-  onSaved: (category: CategoryItem, mode: 'create' | 'edit') => void;
-}) {
-  const isEdit = initialCategory !== null;
+export function AdminCategoriesPage() {
+  const [search, setSearch] = useState('');
+  const categoriesQuery = useCategories();
+  const createMutation = useCreateCategory();
+  const updateMutation = useUpdateCategory();
+  const deleteMutation = useDeleteCategory();
+
+  const [formOpen, setFormOpen] = useState(false);
+  const [editing, setEditing] = useState<CategoryResponse | null>(null);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const [deleting, setDeleting] = useState<CategoryResponse | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  const categories = categoriesQuery.data ?? [];
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return categories;
+    return categories.filter(
+      (c) => c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q)
+    );
+  }, [categories, search]);
+
+  const totalSkills = useMemo(
+    () => categories.reduce((sum, c) => sum + c.skillCount, 0),
+    [categories]
+  );
 
   useEffect(() => {
-    if (!open) return;
-    if (initialCategory) {
-      setName(initialCategory.name);
-      setDescription(initialCategory.description);
+    if (!formOpen) return;
+    setFormError(null);
+    if (editing) {
+      setName(editing.name);
+      setDescription(editing.description);
     } else {
       setName('');
       setDescription('');
     }
-    setError(null);
-  }, [open, initialCategory]);
+  }, [formOpen, editing]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !submitting) onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, submitting, onClose]);
+  const isSaving = createMutation.isPending || updateMutation.isPending;
 
-  if (!open) return null;
-
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSave = async (e: FormEvent) => {
     e.preventDefault();
-    const payload: CategoryPayload = {
-      name: name.trim(),
-      description: description.trim(),
-    };
-    const validationError = validateCategoryPayload(payload);
-    if (validationError) {
-      setError(validationError);
+    setFormError(null);
+
+    if (!name.trim()) {
+      setFormError('Category name is required.');
+      return;
+    }
+    if (!description.trim()) {
+      setFormError('Category description is required.');
       return;
     }
 
-    setSubmitting(true);
-    setError(null);
+    const req = { name: name.trim(), description: description.trim() };
     try {
-      const saved = isEdit
-        ? await categoriesApi.update(initialCategory.id, payload)
-        : await categoriesApi.create(payload);
-      onSaved(saved, isEdit ? 'edit' : 'create');
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Unable to save category.'
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  return (
-    <div
-      className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="category-modal-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget && !submitting) onClose();
-      }}
-    >
-      <div className="ledger-card modal-dialog reveal">
-        <div className="modal-header">
-          <div>
-            <span className="eyebrow">
-              <Shield size={13} />
-              {isEdit ? `Edit Category #${initialCategory.id}` : 'Admin Category Ledger'}
-            </span>
-            <h2 id="category-modal-title" className="panel-title" style={{ marginBottom: 0 }}>
-              {isEdit ? 'Update Category' : 'Create Category'}
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            onClick={onClose}
-            disabled={submitting}
-            aria-label="Close modal"
-            style={{ padding: '0.4rem' }}
-          >
-            <X size={16} />
-          </button>
-        </div>
-
-        <form onSubmit={handleSubmit} className="modal-body form-stack" noValidate>
-          {error && (
-            <div className="alert alert-error" role="alert" style={{ marginBottom: 0 }}>
-              <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <div className="field">
-            <div className="field-label-row">
-              <label htmlFor="cat-name">Category Name</label>
-              <span className="field-hint">Required</span>
-            </div>
-            <input
-              id="cat-name"
-              type="text"
-              className="input"
-              placeholder="e.g., Programming, Design, Writing, Tutoring"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={60}
-              autoFocus
-              required
-            />
-          </div>
-
-          <div className="field">
-            <div className="field-label-row">
-              <label htmlFor="cat-description">Description</label>
-              <span className="field-hint">Required</span>
-            </div>
-            <textarea
-              id="cat-description"
-              className="input textarea"
-              rows={3}
-              placeholder="Briefly describe the crafts and skills that belong in this category…"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              maxLength={300}
-              required
-            />
-          </div>
-
-          <div className="modal-footer">
-            <button
-              type="button"
-              className="btn btn-ghost"
-              onClick={onClose}
-              disabled={submitting}
-            >
-              Cancel
-            </button>
-            <button type="submit" className="btn btn-primary" disabled={submitting}>
-              <Check size={16} />
-              {submitting
-                ? isEdit
-                  ? 'Saving…'
-                  : 'Creating…'
-                : isEdit
-                  ? 'Save Category'
-                  : 'Create Category'}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-}
-
-export function AdminCategoriesPage() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-
-  const [categories, setCategories] = useState<CategoryItem[]>([]);
-  const [skillCountsByCat, setSkillCountsByCat] = useState<Record<string, number>>({});
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [banner, setBanner] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
-
-  const [searchInput, setSearchInput] = useState('');
-  const [appliedQuery, setAppliedQuery] = useState('');
-
-  const [modalOpen, setModalOpen] = useState(false);
-  const [editingCategory, setEditingCategory] = useState<CategoryItem | null>(null);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
-  const [deletingId, setDeletingId] = useState<number | null>(null);
-
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setLoadError(null);
-    try {
-      const [catList, skillList] = await Promise.all([
-        categoriesApi.list(appliedQuery || undefined),
-        skillsApi.listAll().catch(() => []),
-      ]);
-      setCategories(catList);
-
-      const counts: Record<string, number> = {};
-      for (const s of skillList) {
-        const key = (s.category || '').trim().toLowerCase();
-        if (key) counts[key] = (counts[key] ?? 0) + 1;
+      if (editing) {
+        await updateMutation.mutateAsync({ id: editing.id, req });
+        toast.success(`Updated category "${req.name}"`);
+      } else {
+        await createMutation.mutateAsync(req);
+        toast.success(`Created category "${req.name}"`);
       }
-      setSkillCountsByCat(counts);
+      setFormOpen(false);
+      setEditing(null);
     } catch (err) {
-      setLoadError(
-        err instanceof Error ? err.message : 'Unable to load categories.'
-      );
-      setCategories([]);
-    } finally {
-      setLoading(false);
+      setFormError(extractErrorMessage(err));
     }
-  }, [appliedQuery]);
-
-  useEffect(() => {
-    void loadData();
-  }, [loadData]);
-
-  const totalLinkedSkills = useMemo(() => {
-    return Object.values(skillCountsByCat).reduce((sum, n) => sum + n, 0);
-  }, [skillCountsByCat]);
-
-  const handleSearch = (e: FormEvent) => {
-    e.preventDefault();
-    setAppliedQuery(searchInput.trim());
   };
 
-  const handleSaved = (saved: CategoryItem, mode: 'create' | 'edit') => {
-    setModalOpen(false);
-    setEditingCategory(null);
-    setBanner({
-      tone: 'ok',
-      text:
-        mode === 'create'
-          ? `Created category "${saved.name}" (#${saved.id}).`
-          : `Updated category "${saved.name}" (#${saved.id}).`,
-    });
-    void loadData();
-  };
-
-  const handleDelete = async (category: CategoryItem) => {
-    setDeletingId(category.id);
-    setBanner(null);
+  const handleConfirmDelete = async () => {
+    if (!deleting) return;
+    setDeleteError(null);
     try {
-      await categoriesApi.remove(category.id);
-      setCategories((prev) => prev.filter((c) => c.id !== category.id));
-      setConfirmDeleteId(null);
-      setBanner({
-        tone: 'ok',
-        text: `Deleted category "${category.name}" and its associated skills.`,
-      });
-      void loadData();
+      await deleteMutation.mutateAsync(deleting.id);
+      toast.success(`Deleted category "${deleting.name}"`);
+      setDeleting(null);
     } catch (err) {
-      setBanner({
-        tone: 'err',
-        text: err instanceof Error ? err.message : 'Unable to delete category.',
-      });
-    } finally {
-      setDeletingId(null);
+      const msg = extractErrorMessage(err);
+      setDeleteError(msg);
+      toast.error(msg);
     }
   };
-
-  const handleLogout = () => {
-    navigate('/login', { replace: true });
-    logout();
-  };
-
-  const initial = (user?.username?.[0] || user?.email?.[0] || 'A').toUpperCase();
 
   return (
-    <div className="app-layout">
-      <header className="app-header">
-        <div className="container app-header-top">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
-            <Link to="/app" className="brand-mark">
-              <span className="brand-glyph" aria-hidden="true">
-                <ArrowLeftRight size={16} />
-              </span>
-              SkillSwap
-            </Link>
-            <span className="stamp stamp-ochre">
-              <Shield size={12} />
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <Badge variant="indigo" icon={<Shield className="h-3 w-3" />}>
               Admin Console
-            </span>
+            </Badge>
           </div>
+          <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink">Category Manager</h2>
+          <p className="mt-1 text-sm text-ink-secondary">
+            Manage platform skill taxonomy. Live skill counts reflect active catalog listings.
+          </p>
+        </div>
 
-          <div className="user-cluster">
-            <ThemeToggle />
-            <Link to="/app" className="btn btn-ghost btn-sm">
-              <ArrowLeft size={14} />
-              Workspace
-            </Link>
-            <Link to="/app/skills" className="btn btn-ghost btn-sm">
-              <Compass size={14} />
-              Marketplace
-            </Link>
-            <div className="user-pill">
-              <span className="user-avatar" aria-hidden="true">
-                {initial}
-              </span>
-              <div style={{ lineHeight: 1.2 }}>
-                <div style={{ fontSize: '0.84rem', fontWeight: 700 }}>{user?.username}</div>
-                <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--ink-muted)' }}>
-                  {user?.role} • {user?.email}
-                </div>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="btn btn-ghost btn-sm"
-              title="Sign out"
-            >
-              <LogOut size={15} />
-              Sign out
-            </button>
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            leftIcon={
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${categoriesQuery.isFetching ? 'animate-spin' : ''}`}
+              />
+            }
+            onClick={() => categoriesQuery.refetch()}
+          >
+            Sync
+          </Button>
+          <Button
+            size="sm"
+            variant="primary"
+            leftIcon={<Plus className="h-4 w-4" />}
+            onClick={() => {
+              setEditing(null);
+              setFormOpen(true);
+            }}
+          >
+            New Category
+          </Button>
+        </div>
+      </div>
+
+      {/* Stats + Search */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="rounded-xl border border-line bg-surface px-4 py-2 text-xs">
+            <span className="text-ink-muted">Categories:</span>{' '}
+            <strong className="font-mono tabular-nums text-ink">{categories.length}</strong>
+          </div>
+          <div className="rounded-xl border border-line bg-surface px-4 py-2 text-xs">
+            <span className="text-ink-muted">Categorized Skills:</span>{' '}
+            <strong className="font-mono tabular-nums text-ink">{totalSkills}</strong>
           </div>
         </div>
-      </header>
 
-      <main className="dashboard-main">
-        <div className="container">
-          <div className="welcome-banner reveal">
-            <div>
-              <span className="eyebrow">
-                <FolderKanban size={14} />
-                Admin-Only Endpoint • /api/category
-              </span>
-              <h1 className="welcome-title">Category Management</h1>
-              <p style={{ margin: 0, color: 'var(--ink-secondary)', maxWidth: '62ch' }}>
-                Create, rename, and retire skill categories across SkillSwap. Changes appear
-                immediately in the Skill Marketplace filters and listing forms.
-              </p>
-            </div>
+        <div className="w-full sm:w-72">
+          <Input
+            placeholder="Filter categories..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            leftIcon={<Search className="h-4 w-4" />}
+          />
+        </div>
+      </div>
 
-            <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                onClick={() => void loadData()}
-                disabled={loading}
-              >
-                <RefreshCw size={15} className={loading ? 'spin' : ''} />
-                Refresh
-              </button>
-              <button
-                type="button"
-                className="btn btn-primary"
+      {/* Table */}
+      {categoriesQuery.isError ? (
+        <EmptyState
+          icon={<FolderKanban className="h-5 w-5" />}
+          title="Could not load categories"
+          description={extractErrorMessage(categoriesQuery.error)}
+          action={
+            <Button size="sm" variant="outline" onClick={() => categoriesQuery.refetch()}>
+              Retry
+            </Button>
+          }
+        />
+      ) : !categoriesQuery.isLoading && filtered.length === 0 ? (
+        <EmptyState
+          icon={<FolderKanban className="h-5 w-5" />}
+          title={categories.length === 0 ? 'No categories defined yet' : 'No matching categories'}
+          description={
+            categories.length === 0
+              ? 'Create your first category so members can organize their skills.'
+              : 'Clear your search query to view all categories.'
+          }
+          action={
+            categories.length === 0 ? (
+              <Button
+                size="sm"
+                variant="primary"
+                leftIcon={<Plus className="h-3.5 w-3.5" />}
                 onClick={() => {
-                  setEditingCategory(null);
-                  setModalOpen(true);
+                  setEditing(null);
+                  setFormOpen(true);
                 }}
               >
-                <Plus size={16} />
-                New Category
-              </button>
-            </div>
-          </div>
-
-          <section
-            className="metrics-strip metrics-strip-2 reveal"
-            style={{ '--delay': '60ms' } as React.CSSProperties}
-          >
-            <div className="metric-pill">
-              <span className="metric-label font-mono">Active Categories</span>
-              <strong className="metric-num font-display">{categories.length}</strong>
-            </div>
-            <div className="metric-pill">
-              <span className="metric-label font-mono">Indexed Skill Listings</span>
-              <strong className="metric-num font-display">{totalLinkedSkills}</strong>
-            </div>
-          </section>
-
-          <section
-            className="subtle-card filter-bar reveal"
-            style={{ '--delay': '100ms' } as React.CSSProperties}
-          >
-            <form onSubmit={handleSearch} className="filter-row">
-              <div className="input-wrap" style={{ flex: '1 1 280px' }}>
-                <Search size={16} className="input-leading-icon" aria-hidden="true" />
-                <input
-                  type="search"
-                  className="input input-with-leading"
-                  placeholder="Filter categories by name or description…"
-                  value={searchInput}
-                  onChange={(e) => {
-                    const next = e.target.value;
-                    setSearchInput(next);
-                    if (next === '') setAppliedQuery('');
-                  }}
-                />
-              </div>
-              <button type="submit" className="btn btn-ink btn-sm">
-                Search
-              </button>
-              {appliedQuery && (
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  onClick={() => {
-                    setSearchInput('');
-                    setAppliedQuery('');
-                  }}
-                >
-                  Clear
-                </button>
-              )}
-            </form>
-          </section>
-
-          {banner && (
-            <div
-              className={`alert ${banner.tone === 'ok' ? 'alert-success' : 'alert-error'}`}
-              role="status"
-              style={{ justifyContent: 'space-between', alignItems: 'center' }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                {banner.tone === 'ok' ? (
-                  <CheckCircle2 size={16} style={{ flexShrink: 0 }} />
-                ) : (
-                  <AlertCircle size={16} style={{ flexShrink: 0 }} />
-                )}
-                <span>{banner.text}</span>
-              </div>
-              <button
-                type="button"
-                className="icon-dismiss"
-                onClick={() => setBanner(null)}
-                aria-label="Dismiss notification"
-              >
-                <X size={14} />
-              </button>
-            </div>
-          )}
-
-          {loadError && (
-            <div className="alert alert-error" role="alert">
-              <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
-              <span>{loadError}</span>
-            </div>
-          )}
-
-          {loading ? (
-            <div className="category-ledger-list">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="subtle-card category-row skeleton-card" aria-hidden="true">
-                  <div className="skeleton-line" style={{ width: '30%', height: '1.2rem' }} />
-                  <div className="skeleton-line" style={{ width: '65%' }} />
-                </div>
-              ))}
-            </div>
-          ) : categories.length === 0 ? (
-            <div className="ledger-card empty-state reveal">
-              <span className="stamp stamp-ochre">No Categories Found</span>
-              <h2 className="panel-title" style={{ marginTop: '0.85rem' }}>
-                {appliedQuery
-                  ? `No category matches "${appliedQuery}"`
-                  : 'Create the first skill category'}
-              </h2>
-              <p style={{ color: 'var(--ink-secondary)', margin: '0 auto 1.25rem', maxWidth: '48ch' }}>
-                Members pick from these categories when publishing Offered or Wanted skills.
-              </p>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => {
-                  setEditingCategory(null);
-                  setModalOpen(true);
-                }}
-              >
-                <Plus size={16} />
                 Create Category
-              </button>
+              </Button>
+            ) : (
+              <Button size="sm" variant="outline" onClick={() => setSearch('')}>
+                Clear Search
+              </Button>
+            )
+          }
+        />
+      ) : (
+        <Card padding="none" className="overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-line bg-subtle/60 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  <th className="px-4 py-3 w-16">ID</th>
+                  <th className="px-4 py-3">Category</th>
+                  <th className="px-4 py-3">Description</th>
+                  <th className="px-4 py-3 text-right">Skill Count</th>
+                  <th className="px-4 py-3 text-right w-40">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line text-sm">
+                {categoriesQuery.isLoading
+                  ? Array.from({ length: 4 }).map((_, idx) => <TableRowSkeleton key={idx} cols={5} />)
+                  : filtered.map((cat) => (
+                      <tr key={cat.id} className="hover:bg-subtle/50 transition-colors">
+                        <td className="px-4 py-3.5 font-mono text-xs text-ink-muted">#{cat.id}</td>
+                        <td className="px-4 py-3.5 font-semibold text-ink whitespace-nowrap">
+                          {cat.name}
+                        </td>
+                        <td className="px-4 py-3.5 text-xs text-ink-secondary max-w-md">
+                          {cat.description}
+                        </td>
+                        <td className="px-4 py-3.5 text-right">
+                          <Badge variant={cat.skillCount > 0 ? 'indigo' : 'slate'}>
+                            <span className="font-mono tabular-nums">
+                              {cat.skillCount} {cat.skillCount === 1 ? 'skill' : 'skills'}
+                            </span>
+                          </Badge>
+                        </td>
+                        <td className="px-4 py-3.5 text-right">
+                          <div className="inline-flex items-center gap-1.5">
+                            <Button
+                              size="xs"
+                              variant="outline"
+                              leftIcon={<Pencil className="h-3 w-3" />}
+                              onClick={() => {
+                                setEditing(cat);
+                                setFormOpen(true);
+                              }}
+                            >
+                              Edit
+                            </Button>
+                            <Button
+                              size="xs"
+                              variant="ghost"
+                              className="text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10"
+                              leftIcon={<Trash2 className="h-3 w-3" />}
+                              onClick={() => {
+                                setDeleteError(null);
+                                setDeleting(cat);
+                              }}
+                            >
+                              Delete
+                            </Button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      {/* Create / Edit Category Modal */}
+      <Modal
+        open={formOpen}
+        onClose={isSaving ? () => undefined : () => setFormOpen(false)}
+        title={editing ? `Edit Category #${editing.id}` : 'Create New Category'}
+        description="Category names must be unique (case-insensitive)."
+        size="md"
+        footer={
+          <>
+            <Button variant="outline" size="sm" onClick={() => setFormOpen(false)} disabled={isSaving}>
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              form="admin-category-form"
+              variant="primary"
+              size="sm"
+              isLoading={isSaving}
+            >
+              {editing ? 'Save Changes' : 'Create Category'}
+            </Button>
+          </>
+        }
+      >
+        <form id="admin-category-form" onSubmit={handleSave} className="space-y-4">
+          {formError && (
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+            >
+              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+              <span>{formError}</span>
+            </div>
+          )}
+
+          <Input
+            label="Category Name"
+            placeholder="e.g., Data Engineering"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+
+          <Textarea
+            label="Description"
+            rows={3}
+            placeholder="Briefly describe the skills that belong in this category..."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            required
+          />
+        </form>
+      </Modal>
+
+      {/* Safe Delete Confirmation Dialog */}
+      <ConfirmDialog
+        open={deleting !== null}
+        onClose={() => setDeleting(null)}
+        onConfirm={handleConfirmDelete}
+        isLoading={deleteMutation.isPending}
+        title={deleting ? `Delete "${deleting.name}"?` : 'Delete Category'}
+        description={
+          deleting ? (
+            <div className="space-y-2">
+              <p>
+                Deleting <strong>{deleting.name}</strong> will also cascade-delete its{' '}
+                <strong className="font-mono">{deleting.skillCount}</strong> unreferenced{' '}
+                {deleting.skillCount === 1 ? 'skill' : 'skills'}.
+              </p>
+              <p className="text-xs text-ink-muted">
+                Safety protection: Deletion will be blocked by the server if any skill in this
+                category is currently referenced by an Exchange or Favour.
+              </p>
             </div>
           ) : (
-            <div className="category-ledger-list">
-              {categories.map((cat, idx) => {
-                const liveCount = Math.max(
-                  cat.skillCount,
-                  skillCountsByCat[cat.name.trim().toLowerCase()] ?? 0
-                );
-                const confirming = confirmDeleteId === cat.id;
-                const deleting = deletingId === cat.id;
-
-                return (
-                  <article
-                    key={cat.id}
-                    className="ledger-card category-row reveal"
-                    style={{ '--delay': `${Math.min(idx * 45, 240)}ms` } as React.CSSProperties}
-                  >
-                    <div className="category-row-main">
-                      <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
-                          <span className="font-mono" style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
-                            #{cat.id}
-                          </span>
-                          <h2 className="category-row-title">{cat.name}</h2>
-                          <span className="stamp stamp-ink">
-                            {liveCount} {liveCount === 1 ? 'skill' : 'skills'}
-                          </span>
-                        </div>
-                        <p className="category-row-desc">{cat.description}</p>
-                      </div>
-
-                      {!confirming && (
-                        <div className="category-row-actions">
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-sm"
-                            onClick={() => {
-                              setEditingCategory(cat);
-                              setModalOpen(true);
-                            }}
-                          >
-                            <Pencil size={14} />
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-danger-outline btn-sm"
-                            onClick={() => setConfirmDeleteId(cat.id)}
-                          >
-                            <Trash2 size={14} />
-                            Delete
-                          </button>
-                        </div>
-                      )}
-                    </div>
-
-                    {confirming && (
-                      <div className="confirm-strip confirm-strip-danger">
-                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem' }}>
-                          <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
-                          <span style={{ fontSize: '0.84rem' }}>
-                            Deleting <strong>{cat.name}</strong> permanently removes this category{' '}
-                            <strong>and all skills assigned to it</strong>
-                            {liveCount > 0 ? ` (${liveCount} currently linked)` : ''}. Continue?
-                          </span>
-                        </div>
-                        <div style={{ display: 'flex', gap: '0.45rem', flexShrink: 0 }}>
-                          <button
-                            type="button"
-                            className="btn btn-danger btn-sm"
-                            disabled={deleting}
-                            onClick={() => void handleDelete(cat)}
-                          >
-                            {deleting ? 'Deleting…' : 'Delete Category'}
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-sm"
-                            disabled={deleting}
-                            onClick={() => setConfirmDeleteId(null)}
-                          >
-                            Cancel
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </main>
-
-      <CategoryFormModal
-        open={modalOpen}
-        initialCategory={editingCategory}
-        onClose={() => {
-          setModalOpen(false);
-          setEditingCategory(null);
-        }}
-        onSaved={handleSaved}
+            ''
+          )
+        }
+        confirmLabel="Delete Category"
+        confirmVariant="danger"
+        errorMessage={deleteError}
       />
     </div>
   );

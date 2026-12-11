@@ -1,849 +1,416 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
-  AlertCircle,
   ArrowLeftRight,
-  Check,
+  ArrowRight,
   CheckCircle2,
   Compass,
-  Eye,
   Plus,
   RefreshCw,
   Repeat,
   Search,
   Sparkles,
-  X,
-  XCircle,
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import { exchangesApi, skillsApi } from '../lib/api';
+import { ProposeExchangeModal } from '../components/modals/ProposeExchangeModal';
 import {
-  exchangeStatusMeta,
-  getAvailableExchangeActions,
-  getExchangeViewerRole,
-} from '../lib/exchanges-utils';
-import type { ExchangeRecord, ExchangeStatusCode, SkillItem } from '../lib/types';
-import { ExchangeFormModal } from '../components/ExchangeFormModal';
-import { ExchangeDetailModal } from '../components/ExchangeDetailModal';
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  CardSkeleton,
+  EmptyState,
+  Input,
+  StatusBadge,
+  Tabs,
+} from '../components/ui';
+import { useAuth } from '../context/AuthContext';
+import { useExchanges } from '../hooks/useExchanges';
+import type { ExchangeResponse } from '../types/api';
+import { extractErrorMessage } from '../utils/errors';
+import { formatPoints, formatRelativeTime } from '../utils/format';
+import { isExchangeActionNeeded } from '../utils/permissions';
 
-type ExchangeTab = 'all' | 'incoming' | 'sent' | 'accepted' | 'history';
-
-const STATUS_CHIPS: Array<{ label: string; value: 'all' | ExchangeStatusCode }> = [
-  { label: 'All Statuses', value: 'all' },
-  { label: 'Offered', value: 0 },
-  { label: 'Accepted', value: 2 },
-  { label: 'Countered', value: 1 },
-  { label: 'Rejected', value: 3 },
-  { label: 'Canceled', value: 5 },
-  { label: 'Completed', value: 4 },
-];
-
-interface LocationPrefillState {
-  prefillSkill?: SkillItem;
-}
+type RoleFilter = 'all' | 'sent' | 'received';
+type StatusTab =
+  | 'all'
+  | 'action'
+  | 'Offered'
+  | 'Accepted'
+  | 'PendingVerification'
+  | 'Refuted'
+  | 'Completed'
+  | 'closed';
 
 export function ExchangesPage() {
   const { user } = useAuth();
-  const location = useLocation();
-  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const exchangesQuery = useExchanges();
 
-  const [exchanges, setExchanges] = useState<ExchangeRecord[]>([]);
-  const [skills, setSkills] = useState<SkillItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [banner, setBanner] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
+  const [roleFilter, setRoleFilter] = useState<RoleFilter>('all');
+  const [statusTab, setStatusTab] = useState<StatusTab>('all');
+  const [search, setSearch] = useState('');
 
-  // View & filter controls
-  const [tab, setTab] = useState<ExchangeTab>('all');
-  const [searchInput, setSearchInput] = useState('');
-  const [appliedQuery, setAppliedQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<'all' | ExchangeStatusCode>('all');
-
-  // Create / Counter modal state
-  const [formState, setFormState] = useState<{
-    open: boolean;
-    mode: 'create' | 'counter';
-    prefillSkill: SkillItem | null;
-    sourceExchange: ExchangeRecord | null;
-  }>({
-    open: false,
-    mode: 'create',
-    prefillSkill: null,
-    sourceExchange: null,
-  });
-
-  // Detail modal state
-  const [detailState, setDetailState] = useState<{
-    open: boolean;
-    exchange: ExchangeRecord | null;
-    loading: boolean;
-    error: string | null;
-  }>({
-    open: false,
-    exchange: null,
-    loading: false,
-    error: null,
-  });
-
-  // Inline card action state
-  const [busyAction, setBusyAction] = useState<string | null>(null);
-  const [confirmCardAction, setConfirmCardAction] = useState<{
-    id: number;
-    kind: 'reject' | 'cancel';
-  } | null>(null);
-
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setLoadError(null);
-    try {
-      const [exchangeList, skillList] = await Promise.all([
-        exchangesApi.list(),
-        skillsApi.listAll().catch(() => [] as SkillItem[]),
-      ]);
-      setExchanges(exchangeList);
-      setSkills(skillList);
-    } catch (err) {
-      setLoadError(
-        err instanceof Error ? err.message : 'Unable to load exchanges from backend.'
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [proposeOpen, setProposeOpen] = useState(false);
+  const [prefillPartnerId, setPrefillPartnerId] = useState<number | undefined>(undefined);
+  const [prefillSkillId, setPrefillSkillId] = useState<number | undefined>(undefined);
 
   useEffect(() => {
-    void loadData();
-  }, [loadData]);
-
-  // Handle incoming "Propose Swap" navigation state from Skill Marketplace
-  useEffect(() => {
-    const state = location.state as LocationPrefillState | null;
-    if (state?.prefillSkill) {
-      const incomingSkill = state.prefillSkill;
-      setFormState({
-        open: true,
-        mode: 'create',
-        prefillSkill: incomingSkill,
-        sourceExchange: null,
-      });
-      navigate(location.pathname, { replace: true, state: null });
+    const partnerParam = searchParams.get('proposePartnerId');
+    if (partnerParam) {
+      const pid = Number(partnerParam);
+      const sid = searchParams.get('skillId') ? Number(searchParams.get('skillId')) : undefined;
+      if (Number.isInteger(pid) && pid > 0) {
+        setPrefillPartnerId(pid);
+        setPrefillSkillId(sid && sid > 0 ? sid : undefined);
+        setProposeOpen(true);
+      }
+      const next = new URLSearchParams(searchParams);
+      next.delete('proposePartnerId');
+      next.delete('skillId');
+      setSearchParams(next, { replace: true });
     }
-  }, [location.pathname, location.state, navigate]);
+  }, [searchParams, setSearchParams]);
+
+  const exchanges = exchangesQuery.data ?? [];
+
+  const sortedExchanges = useMemo(
+    () =>
+      [...exchanges].sort(
+        (a, b) =>
+          new Date(b.updatedAt ?? b.createdAt).getTime() -
+          new Date(a.updatedAt ?? a.createdAt).getTime()
+      ),
+    [exchanges]
+  );
 
   const counts = useMemo(() => {
-    let incoming = 0;
-    let sent = 0;
-    let accepted = 0;
-    let history = 0;
-
-    for (const ex of exchanges) {
-      const role = getExchangeViewerRole(ex, user);
-      if (ex.exchangeStatus === 0) {
-        if (role === 'offeree') incoming++;
-        else if (role === 'offeror') sent++;
-      } else if (ex.exchangeStatus === 2) {
-        accepted++;
-      } else {
-        history++;
-      }
-    }
-
-    return {
-      total: exchanges.length,
-      incoming,
-      sent,
-      accepted,
-      history,
+    const c = {
+      all: sortedExchanges.length,
+      action: 0,
+      Offered: 0,
+      Accepted: 0,
+      PendingVerification: 0,
+      Refuted: 0,
+      Completed: 0,
+      closed: 0,
     };
-  }, [exchanges, user]);
+    for (const ex of sortedExchanges) {
+      if (isExchangeActionNeeded(ex, user?.id)) c.action++;
+      if (ex.exchangeStatus === 'Offered') c.Offered++;
+      else if (ex.exchangeStatus === 'Accepted') c.Accepted++;
+      else if (ex.exchangeStatus === 'PendingVerification') c.PendingVerification++;
+      else if (ex.exchangeStatus === 'Refuted') c.Refuted++;
+      else if (ex.exchangeStatus === 'Completed') c.Completed++;
+      else c.closed++;
+    }
+    return c;
+  }, [sortedExchanges, user?.id]);
 
-  const visibleExchanges = useMemo(() => {
-    const q = appliedQuery.trim().toLowerCase();
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return sortedExchanges.filter((ex) => {
+      if (roleFilter === 'sent' && ex.offerorId !== user?.id) return false;
+      if (roleFilter === 'received' && ex.offereeId !== user?.id) return false;
 
-    return exchanges.filter((ex) => {
-      const role = getExchangeViewerRole(ex, user);
-
-      if (tab === 'incoming' && !(ex.exchangeStatus === 0 && role === 'offeree')) {
+      if (statusTab === 'action' && !isExchangeActionNeeded(ex, user?.id)) return false;
+      else if (
+        statusTab === 'closed' &&
+        !['Countered', 'Rejected', 'Canceled'].includes(ex.exchangeStatus)
+      ) {
         return false;
-      }
-      if (tab === 'sent' && !(ex.exchangeStatus === 0 && role === 'offeror')) {
-        return false;
-      }
-      if (tab === 'accepted' && ex.exchangeStatus !== 2) {
-        return false;
-      }
-      if (
-        tab === 'history' &&
-        (ex.exchangeStatus === 0 || ex.exchangeStatus === 2)
+      } else if (
+        statusTab !== 'all' &&
+        statusTab !== 'action' &&
+        statusTab !== 'closed' &&
+        ex.exchangeStatus !== statusTab
       ) {
         return false;
       }
 
-      if (statusFilter !== 'all' && ex.exchangeStatus !== statusFilter) {
-        return false;
-      }
-
       if (q) {
-        const itemsText = [...ex.offeredItems, ...ex.requestedItems]
-          .map((i) => `${i.title} ${i.skillName} ${i.note}`)
-          .join(' ');
-        const hay = `${ex.id} ${ex.title} ${ex.offerorUsername} ${ex.offereeUsername} ${ex.offerorEmail} ${ex.offereeEmail} ${ex.offerorDescription} ${ex.offereeDescription} ${itemsText}`.toLowerCase();
+        const hay = `${ex.title} ${ex.offerorUsername} ${ex.offereeUsername}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
 
       return true;
     });
-  }, [appliedQuery, exchanges, statusFilter, tab, user]);
+  }, [sortedExchanges, roleFilter, statusTab, search, user?.id]);
 
-  const hasActiveFilters = Boolean(appliedQuery || statusFilter !== 'all');
+  const renderExchangeCard = (ex: ExchangeResponse) => {
+    const isOfferor = user?.id === ex.offerorId;
+    const partnerUsername = isOfferor ? ex.offereeUsername : ex.offerorUsername;
+    const actionNeeded = isExchangeActionNeeded(ex, user?.id);
 
-  const handleSearchSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setAppliedQuery(searchInput.trim());
-  };
+    const offeredDone = ex.offeredItems.filter((i) => i.isCompleted).length;
+    const requestedDone = ex.requestedItems.filter((i) => i.isCompleted).length;
 
-  const handleClearFilters = () => {
-    setSearchInput('');
-    setAppliedQuery('');
-    setStatusFilter('all');
-  };
+    return (
+      <Link key={ex.id} to={`/exchanges/${ex.id}`} className="block group">
+        <Card
+          hoverable
+          className={`space-y-4 ${
+            actionNeeded ? 'ring-1 ring-indigo-500/35 border-indigo-300/80 dark:border-indigo-500/40' : ''
+          }`}
+        >
+          <div className="flex flex-wrap items-start justify-between gap-2.5">
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <StatusBadge status={ex.exchangeStatus} />
+                {ex.counter && (
+                  <Badge variant="purple" icon={<Repeat className="h-3 w-3" />}>
+                    Counter #{ex.counterNumber}
+                  </Badge>
+                )}
+                {actionNeeded && (
+                  <Badge variant="indigo" icon={<Sparkles className="h-3 w-3" />}>
+                    Action Needed
+                  </Badge>
+                )}
+                <Badge variant="slate">{isOfferor ? 'Sent (Offeror)' : 'Received (Offeree)'}</Badge>
+              </div>
+              <h3 className="text-base font-bold text-ink group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate pt-0.5">
+                {ex.title}
+              </h3>
+            </div>
 
-  const openCreateModal = () => {
-    setFormState({
-      open: true,
-      mode: 'create',
-      prefillSkill: null,
-      sourceExchange: null,
-    });
-  };
+            <div className="text-right shrink-0">
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-subtle/70 px-2.5 py-1 font-mono text-xs tabular-nums">
+                <span className="font-semibold text-ink">
+                  {formatPoints(ex.totalOfferedPoints)}
+                </span>
+                <ArrowLeftRight className="h-3 w-3 text-ink-muted" />
+                <span className="font-semibold text-ink">
+                  {formatPoints(ex.totalRequestedPoints)}
+                </span>
+                <span className="text-[10px] text-ink-muted">pts</span>
+              </div>
+              <p className="mt-1 text-[11px] text-ink-muted">
+                Updated {formatRelativeTime(ex.updatedAt ?? ex.createdAt)}
+              </p>
+            </div>
+          </div>
 
-  const openCounterModal = (exchange: ExchangeRecord) => {
-    setFormState({
-      open: true,
-      mode: 'counter',
-      prefillSkill: null,
-      sourceExchange: exchange,
-    });
-  };
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-line">
+            <div className="rounded-lg bg-subtle/50 border border-line/80 px-3 py-2 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold text-ink-muted">
+                  Offeror @{ex.offerorUsername} {isOfferor ? '(You)' : ''}
+                </p>
+                <p className="text-xs font-mono tabular-nums text-ink-secondary mt-0.5">
+                  {offeredDone}/{ex.offeredItems.length} deliverables
+                </p>
+              </div>
+              {ex.isOfferedCompleted && (
+                <Badge variant="emerald" icon={<CheckCircle2 className="h-3 w-3" />}>
+                  {Math.round(ex.offerorCompletionScore)}% AI
+                </Badge>
+              )}
+            </div>
 
-  const handleInspect = async (exchangeOrId: ExchangeRecord | number) => {
-    const initial =
-      typeof exchangeOrId === 'number'
-        ? exchanges.find((e) => e.id === exchangeOrId) ?? null
-        : exchangeOrId;
-    const targetId = typeof exchangeOrId === 'number' ? exchangeOrId : exchangeOrId.id;
+            <div className="rounded-lg bg-subtle/50 border border-line/80 px-3 py-2 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold text-ink-muted">
+                  Offeree @{ex.offereeUsername} {!isOfferor ? '(You)' : ''}
+                </p>
+                <p className="text-xs font-mono tabular-nums text-ink-secondary mt-0.5">
+                  {requestedDone}/{ex.requestedItems.length} deliverables
+                </p>
+              </div>
+              {ex.isRequestedCompleted && (
+                <Badge variant="emerald" icon={<CheckCircle2 className="h-3 w-3" />}>
+                  {Math.round(ex.offereeCompletionScore)}% AI
+                </Badge>
+              )}
+            </div>
+          </div>
 
-    setDetailState({ open: true, exchange: initial, loading: true, error: null });
-    try {
-      const fresh = await exchangesApi.getById(targetId);
-      setDetailState({ open: true, exchange: fresh, loading: false, error: null });
-      setExchanges((prev) =>
-        prev.some((e) => e.id === fresh.id)
-          ? prev.map((e) => (e.id === fresh.id ? fresh : e))
-          : [fresh, ...prev]
-      );
-    } catch (err) {
-      setDetailState({
-        open: true,
-        exchange: initial,
-        loading: false,
-        error: err instanceof Error ? err.message : 'Unable to refresh exchange details.',
-      });
-    }
-  };
-
-  const handleSaved = (saved: ExchangeRecord, mode: 'create' | 'counter') => {
-    setFormState({
-      open: false,
-      mode: 'create',
-      prefillSkill: null,
-      sourceExchange: null,
-    });
-    setBanner({
-      tone: 'ok',
-      text:
-        mode === 'create'
-          ? `Sent swap proposal "${saved.title}" (#EX-${String(saved.id).padStart(4, '0')}).`
-          : `Sent counter-offer #EX-${String(saved.id).padStart(4, '0')} (Round #${saved.counterNumber}).`,
-    });
-    void loadData();
-  };
-
-  const runLifecycleAction = async (
-    kind: 'accept' | 'reject' | 'cancel',
-    exchange: ExchangeRecord
-  ) => {
-    const actionKey = `${kind}-${exchange.id}`;
-    setBusyAction(actionKey);
-    setBanner(null);
-
-    try {
-      let updated: ExchangeRecord;
-      if (kind === 'accept') {
-        updated = await exchangesApi.accept(exchange.id);
-      } else if (kind === 'reject') {
-        updated = await exchangesApi.reject(exchange.id);
-      } else {
-        updated = await exchangesApi.cancel(exchange.id);
-      }
-
-      setExchanges((prev) => prev.map((e) => (e.id === updated.id ? updated : e)));
-      setConfirmCardAction(null);
-      setDetailState((prev) =>
-        prev.open && prev.exchange?.id === updated.id
-          ? { ...prev, exchange: updated, error: null }
-          : prev
-      );
-
-      const pastTense =
-        kind === 'accept' ? 'Accepted' : kind === 'reject' ? 'Rejected' : 'Canceled';
-      setBanner({
-        tone: 'ok',
-        text: `${pastTense} exchange #EX-${String(updated.id).padStart(4, '0')} ("${updated.title}").`,
-      });
-    } catch (err) {
-      setBanner({
-        tone: 'err',
-        text: err instanceof Error ? err.message : `Unable to ${kind} exchange.`,
-      });
-    } finally {
-      setBusyAction(null);
-    }
+          <div className="flex items-center justify-between text-xs text-ink-secondary">
+            <div className="flex items-center gap-2">
+              <Avatar name={partnerUsername} size="xs" />
+              <span>
+                Partner: <strong className="text-ink">@{partnerUsername}</strong>
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400">
+              Open Workspace
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </div>
+        </Card>
+      </Link>
+    );
   };
 
   return (
-    <div>
-      {/* Header Banner */}
-      <div className="welcome-banner reveal">
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="eyebrow">
-            <Repeat size={14} />
-            Peer-to-Peer Barter Ledger
-          </span>
-          <h1 className="welcome-title">Skill Exchanges</h1>
-          <p style={{ margin: 0, color: 'var(--ink-secondary)', maxWidth: '64ch' }}>
-            Propose multi-deliverable skill swaps, negotiate counter-offers with guild
-            members, and manage active agreements from one ledger.
+          <h2 className="text-2xl font-semibold tracking-tight text-ink">Direct Exchanges</h2>
+          <p className="mt-1 text-sm text-ink-secondary">
+            Negotiate two-sided skill barters, track deliverables, submit AI-scored proof, and verify outcomes.
           </p>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            onClick={() => void loadData()}
-            disabled={loading}
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            leftIcon={
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${exchangesQuery.isFetching ? 'animate-spin' : ''}`}
+              />
+            }
+            onClick={() => exchangesQuery.refetch()}
           >
-            <RefreshCw size={15} className={loading ? 'spin' : ''} />
-            Refresh
-          </button>
-
-          <Link to="/app/skills" className="btn btn-ghost btn-sm">
-            <Compass size={15} />
-            Browse Marketplace
-          </Link>
-
-          <button type="button" className="btn btn-primary" onClick={openCreateModal}>
-            <Plus size={16} />
-            New Exchange
-          </button>
+            Sync
+          </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            leftIcon={<Plus className="h-4 w-4" />}
+            onClick={() => {
+              setPrefillPartnerId(undefined);
+              setPrefillSkillId(undefined);
+              setProposeOpen(true);
+            }}
+          >
+            Propose Exchange
+          </Button>
         </div>
       </div>
 
-      {/* Metrics Strip */}
-      <section
-        className="metrics-strip reveal"
-        style={{ '--delay': '60ms' } as React.CSSProperties}
-        aria-label="Exchange ledger summary"
-      >
-        <div className="metric-pill">
-          <span
-            className="metric-label font-mono"
-            style={{ color: counts.incoming > 0 ? 'var(--accent)' : undefined }}
-          >
-            Action Needed
-          </span>
-          <strong className="metric-num font-display">{counts.incoming}</strong>
-        </div>
-        <div className="metric-pill">
-          <span className="metric-label font-mono" style={{ color: 'var(--ochre)' }}>
-            Sent &amp; Pending
-          </span>
-          <strong className="metric-num font-display">{counts.sent}</strong>
-        </div>
-        <div className="metric-pill">
-          <span className="metric-label font-mono" style={{ color: 'var(--forest)' }}>
-            Accepted Swaps
-          </span>
-          <strong className="metric-num font-display">{counts.accepted}</strong>
-        </div>
-        <div className="metric-pill">
-          <span className="metric-label font-mono">Total Records</span>
-          <strong className="metric-num font-display">{counts.total}</strong>
-        </div>
-      </section>
-
-      {/* Tabs */}
-      <div
-        className="tabs-bar reveal"
-        style={{ '--delay': '100ms' } as React.CSSProperties}
-        role="tablist"
-        aria-label="Exchange views"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'all'}
-          className={`tab-pill ${tab === 'all' ? 'active' : ''}`}
-          onClick={() => setTab('all')}
-        >
-          All Exchanges ({counts.total})
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'incoming'}
-          className={`tab-pill ${tab === 'incoming' ? 'active' : ''}`}
-          onClick={() => setTab('incoming')}
-        >
-          Incoming Offers ({counts.incoming})
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'sent'}
-          className={`tab-pill ${tab === 'sent' ? 'active' : ''}`}
-          onClick={() => setTab('sent')}
-        >
-          Sent Proposals ({counts.sent})
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'accepted'}
-          className={`tab-pill ${tab === 'accepted' ? 'active' : ''}`}
-          onClick={() => setTab('accepted')}
-        >
-          Accepted ({counts.accepted})
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'history'}
-          className={`tab-pill ${tab === 'history' ? 'active' : ''}`}
-          onClick={() => setTab('history')}
-        >
-          History ({counts.history})
-        </button>
-      </div>
-
-      {/* Inline Feedback Banner */}
-      {banner && (
-        <div
-          className={`alert ${banner.tone === 'ok' ? 'alert-success' : 'alert-error'}`}
-          role="status"
-          style={{ justifyContent: 'space-between', alignItems: 'center' }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            {banner.tone === 'ok' ? (
-              <CheckCircle2 size={16} style={{ flexShrink: 0 }} />
-            ) : (
-              <AlertCircle size={16} style={{ flexShrink: 0 }} />
-            )}
-            <span>{banner.text}</span>
+      {/* Filters & Status Tabs */}
+      <div className="space-y-3">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="inline-flex rounded-xl border border-line bg-subtle p-1 w-fit">
+            {(
+              [
+                { id: 'all', label: 'All Roles' },
+                { id: 'sent', label: 'Sent (Offeror)' },
+                { id: 'received', label: 'Received (Offeree)' },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setRoleFilter(opt.id)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                  roleFilter === opt.id
+                    ? 'bg-surface text-ink shadow-card font-semibold'
+                    : 'text-ink-secondary hover:text-ink'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
-          <button
-            type="button"
-            className="icon-dismiss"
-            onClick={() => setBanner(null)}
-            aria-label="Dismiss notification"
-          >
-            <X size={14} />
-          </button>
-        </div>
-      )}
 
-      {/* Search & Status Filter Bar */}
-      <section
-        className="subtle-card filter-bar reveal"
-        style={{ '--delay': '130ms' } as React.CSSProperties}
-      >
-        <form onSubmit={handleSearchSubmit} className="filter-row">
-          <div className="input-wrap" style={{ flex: '1 1 260px' }}>
-            <Search size={16} className="input-leading-icon" aria-hidden="true" />
-            <input
-              type="search"
-              className="input input-with-leading"
-              placeholder="Search by exchange title, partner, or skill deliverable…"
-              value={searchInput}
-              onChange={(e) => {
-                const next = e.target.value;
-                setSearchInput(next);
-                if (next === '') setAppliedQuery('');
-              }}
+          <div className="w-full md:w-72">
+            <Input
+              placeholder="Search title or partner..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              leftIcon={<Search className="h-4 w-4" />}
             />
           </div>
+        </div>
 
-          <button type="submit" className="btn btn-ink btn-sm">
-            Search
-          </button>
+        <Tabs<StatusTab>
+          activeId={statusTab}
+          onChange={setStatusTab}
+          items={[
+            { id: 'all', label: 'All', count: counts.all },
+            { id: 'action', label: 'Action Needed', count: counts.action },
+            { id: 'Offered', label: 'Offered', count: counts.Offered },
+            { id: 'Accepted', label: 'In Progress', count: counts.Accepted },
+            { id: 'PendingVerification', label: 'Verification', count: counts.PendingVerification },
+            { id: 'Refuted', label: 'Refuted', count: counts.Refuted },
+            { id: 'Completed', label: 'Completed', count: counts.Completed },
+            { id: 'closed', label: 'Closed', count: counts.closed },
+          ]}
+        />
+      </div>
 
-          {hasActiveFilters && (
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={handleClearFilters}
-            >
-              Clear
-            </button>
-          )}
-        </form>
-
-        <div className="category-chips" role="group" aria-label="Filter by exchange status">
-          {STATUS_CHIPS.map((chip) => (
-            <button
-              key={String(chip.value)}
-              type="button"
-              className={`chip ${statusFilter === chip.value ? 'active' : ''}`}
-              onClick={() =>
-                setStatusFilter(
-                  statusFilter === chip.value && chip.value !== 'all' ? 'all' : chip.value
-                )
-              }
-            >
-              {chip.label}
-            </button>
+      {/* Content */}
+      {exchangesQuery.isLoading ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <CardSkeleton key={i} />
           ))}
         </div>
-      </section>
-
-      {loadError && (
-        <div className="alert alert-error" role="alert">
-          <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
-          <span>{loadError}</span>
-        </div>
-      )}
-
-      {/* Ticket Grid */}
-      {loading ? (
-        <div className="exchanges-grid">
-          {[0, 1].map((i) => (
-            <div key={i} className="subtle-card skill-card skeleton-card" aria-hidden="true">
-              <div className="skeleton-line" style={{ width: '48%' }} />
-              <div className="skeleton-line" style={{ width: '78%', height: '1.4rem' }} />
-              <div className="skeleton-line" style={{ width: '100%', height: '3.2rem' }} />
-              <div className="skeleton-line" style={{ width: '64%' }} />
-            </div>
-          ))}
-        </div>
-      ) : visibleExchanges.length === 0 ? (
-        <div className="ledger-card empty-state reveal">
-          <span className="stamp stamp-ochre">
-            <Sparkles size={13} />
-            {exchanges.length === 0 ? 'No Exchanges Yet' : 'No Matching Tickets'}
-          </span>
-          <h2 className="panel-title" style={{ marginTop: '0.85rem' }}>
-            {exchanges.length === 0
-              ? 'Your barter ledger has no exchange proposals yet'
-              : 'No exchanges match your current tab or filters'}
-          </h2>
-          <p style={{ color: 'var(--ink-secondary)', maxWidth: '52ch', margin: '0 auto 1.35rem' }}>
-            {exchanges.length === 0
-              ? 'Start a swap directly from any member listing in the Skill Marketplace, or draft a new multi-item proposal right here.'
-              : 'Try switching tabs or clearing your search and status filters.'}
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            {(hasActiveFilters || tab !== 'all') && (
-              <button
-                type="button"
-                className="btn btn-ghost"
+      ) : exchangesQuery.isError ? (
+        <EmptyState
+          icon={<ArrowLeftRight className="h-5 w-5" />}
+          title="Could not load exchanges"
+          description={extractErrorMessage(exchangesQuery.error)}
+          action={
+            <Button size="sm" variant="outline" onClick={() => exchangesQuery.refetch()}>
+              Retry
+            </Button>
+          }
+        />
+      ) : filtered.length === 0 ? (
+        <EmptyState
+          icon={<ArrowLeftRight className="h-5 w-5" />}
+          title={
+            exchanges.length === 0
+              ? 'No active exchanges yet'
+              : 'No exchanges match your current filters'
+          }
+          description={
+            exchanges.length === 0
+              ? 'Find a member in the Marketplace or propose a direct two-sided skill swap right now.'
+              : 'Try switching status tabs or clearing your role/search filter.'
+          }
+          action={
+            exchanges.length === 0 ? (
+              <>
+                <Button
+                  size="sm"
+                  variant="primary"
+                  leftIcon={<Plus className="h-3.5 w-3.5" />}
+                  onClick={() => setProposeOpen(true)}
+                >
+                  Propose Exchange
+                </Button>
+                <Link to="/marketplace">
+                  <Button size="sm" variant="outline" leftIcon={<Compass className="h-3.5 w-3.5" />}>
+                    Browse Marketplace
+                  </Button>
+                </Link>
+              </>
+            ) : (
+              <Button
+                size="sm"
+                variant="outline"
                 onClick={() => {
-                  setTab('all');
-                  handleClearFilters();
+                  setRoleFilter('all');
+                  setStatusTab('all');
+                  setSearch('');
                 }}
               >
-                Show All Exchanges
-              </button>
-            )}
-            <Link to="/app/skills" className="btn btn-ghost">
-              <Compass size={16} />
-              Explore Marketplace
-            </Link>
-            <button type="button" className="btn btn-primary" onClick={openCreateModal}>
-              <Plus size={16} />
-              Propose Swap
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className="exchanges-grid">
-          {visibleExchanges.map((ex, idx) => {
-            const meta = exchangeStatusMeta(ex.exchangeStatus);
-            const perms = getAvailableExchangeActions(ex, user);
-            const isOfferor = perms.role === 'offeror';
-            const partnerName = isOfferor ? ex.offereeUsername : ex.offerorUsername;
-            const partnerEmail = isOfferor ? ex.offereeEmail : ex.offerorEmail;
-            const mySideItems = isOfferor ? ex.offeredItems : ex.requestedItems;
-            const theirSideItems = isOfferor ? ex.requestedItems : ex.offeredItems;
-            const childCounter = exchanges.find((c) => c.parentExchangeId === ex.id);
-            const confirming =
-              confirmCardAction?.id === ex.id ? confirmCardAction.kind : null;
-
-            return (
-              <article
-                key={ex.id}
-                className="ticket-card exchange-ticket reveal"
-                style={{ '--delay': `${Math.min(idx * 45, 260)}ms` } as React.CSSProperties}
-              >
-                <div className="ticket-header">
-                  <span>
-                    TICKET #EX-{String(ex.id).padStart(4, '0')}
-                    {ex.counter ? ` • COUNTER #${ex.counterNumber}` : ''}
-                  </span>
-                  <span className="exchange-ticket-status">{meta.label.toUpperCase()}</span>
-                </div>
-
-                <div className="ticket-body exchange-ticket-body">
-                  <div className="exchange-card-top">
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                      <span className={`stamp ${meta.stampClass}`}>{meta.label}</span>
-                      <span
-                        className={`stamp ${
-                          perms.role === 'offeree' && ex.exchangeStatus === 0
-                            ? 'stamp-terracotta'
-                            : 'stamp-ink'
-                        }`}
-                      >
-                        {perms.role === 'offeree'
-                          ? ex.exchangeStatus === 0
-                            ? 'Needs Your Reply'
-                            : 'Received'
-                          : 'Sent by You'}
-                      </span>
-                    </div>
-
-                    <span className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
-                      With <strong>{partnerName}</strong> ({partnerEmail})
-                    </span>
-                  </div>
-
-                  <h3 className="exchange-card-title">{ex.title}</h3>
-
-                  {/* Compact Barter Summary */}
-                  <div className="exchange-mini-parties">
-                    <div className="swap-party">
-                      <span className="eyebrow" style={{ color: 'var(--forest)', fontSize: '0.68rem' }}>
-                        {isOfferor ? 'You Offer' : 'Requested From You'} ({mySideItems.length})
-                      </span>
-                      <ul className="exchange-mini-list">
-                        {mySideItems.slice(0, 3).map((item) => (
-                          <li key={item.id}>
-                            <strong>{item.title}</strong>{' '}
-                            <span className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
-                              • {item.skillName}
-                            </span>
-                          </li>
-                        ))}
-                        {mySideItems.length > 3 && (
-                          <li className="font-mono" style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
-                            +{mySideItems.length - 3} more…
-                          </li>
-                        )}
-                      </ul>
-                    </div>
-
-                    <div className="swap-connector" aria-hidden="true">
-                      <span className="swap-connector-pill">
-                        <ArrowLeftRight size={12} />
-                        SWAP
-                      </span>
-                    </div>
-
-                    <div className="swap-party">
-                      <span className="eyebrow" style={{ color: 'var(--accent)', fontSize: '0.68rem' }}>
-                        {isOfferor ? `From ${partnerName}` : `${partnerName} Offers`} ({theirSideItems.length})
-                      </span>
-                      <ul className="exchange-mini-list">
-                        {theirSideItems.slice(0, 3).map((item) => (
-                          <li key={item.id}>
-                            <strong>{item.title}</strong>{' '}
-                            <span className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>
-                              • {item.skillName}
-                            </span>
-                          </li>
-                        ))}
-                        {theirSideItems.length > 3 && (
-                          <li className="font-mono" style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
-                            +{theirSideItems.length - 3} more…
-                          </li>
-                        )}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="ticket-perforation" />
-
-                  <div className="exchange-card-valuation font-mono">
-                    <span>
-                      Offered: <strong>{ex.totalOfferedPoints} pts</strong> ↔ Requested:{' '}
-                      <strong>{ex.totalRequestedPoints} pts</strong>
-                    </span>
-                    {childCounter ? (
-                      <button
-                        type="button"
-                        className="chip chip-sm"
-                        onClick={() => void handleInspect(childCounter)}
-                      >
-                        Counter #EX-{String(childCounter.id).padStart(4, '0')} →
-                      </button>
-                    ) : ex.counter && ex.parentExchangeId > 0 ? (
-                      <button
-                        type="button"
-                        className="chip chip-sm"
-                        onClick={() => void handleInspect(ex.parentExchangeId)}
-                      >
-                        Parent #EX-{String(ex.parentExchangeId).padStart(4, '0')}
-                      </button>
-                    ) : null}
-                  </div>
-
-                  {confirming ? (
-                    <div className="confirm-strip" style={{ marginTop: '0.75rem' }}>
-                      <span style={{ fontSize: '0.82rem', fontWeight: 600 }}>
-                        {confirming === 'reject'
-                          ? 'Reject this swap proposal?'
-                          : 'Cancel this swap proposal?'}
-                      </span>
-                      <div style={{ display: 'flex', gap: '0.45rem' }}>
-                        <button
-                          type="button"
-                          className="btn btn-danger btn-sm"
-                          disabled={Boolean(busyAction)}
-                          onClick={() => void runLifecycleAction(confirming, ex)}
-                        >
-                          {busyAction === `${confirming}-${ex.id}` ? 'Working…' : 'Confirm'}
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          disabled={Boolean(busyAction)}
-                          onClick={() => setConfirmCardAction(null)}
-                        >
-                          Back
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="exchange-card-actions">
-                      <button
-                        type="button"
-                        className="btn btn-ghost btn-sm"
-                        onClick={() => void handleInspect(ex)}
-                      >
-                        <Eye size={14} />
-                        Inspect
-                      </button>
-
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                        {perms.canAccept && (
-                          <button
-                            type="button"
-                            className="btn btn-primary btn-sm"
-                            disabled={Boolean(busyAction)}
-                            onClick={() => void runLifecycleAction('accept', ex)}
-                          >
-                            <Check size={14} />
-                            {busyAction === `accept-${ex.id}` ? 'Accepting…' : 'Accept'}
-                          </button>
-                        )}
-
-                        {perms.canCounter && (
-                          <button
-                            type="button"
-                            className="btn btn-ghost btn-sm"
-                            disabled={Boolean(busyAction)}
-                            onClick={() => openCounterModal(ex)}
-                          >
-                            <Repeat size={14} />
-                            Counter
-                          </button>
-                        )}
-
-                        {perms.canReject && (
-                          <button
-                            type="button"
-                            className="btn btn-danger-outline btn-sm"
-                            disabled={Boolean(busyAction)}
-                            onClick={() =>
-                              setConfirmCardAction({ id: ex.id, kind: 'reject' })
-                            }
-                          >
-                            <XCircle size={14} />
-                            Reject
-                          </button>
-                        )}
-
-                        {perms.canCancel && (
-                          <button
-                            type="button"
-                            className="btn btn-danger-outline btn-sm"
-                            disabled={Boolean(busyAction)}
-                            onClick={() =>
-                              setConfirmCardAction({ id: ex.id, kind: 'cancel' })
-                            }
-                          >
-                            <XCircle size={14} />
-                            Cancel
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Create / Counter Modal */}
-      <ExchangeFormModal
-        open={formState.open}
-        mode={formState.mode}
-        currentUser={user}
-        allSkills={skills}
-        prefillSkill={formState.prefillSkill}
-        sourceExchange={formState.sourceExchange}
-        onClose={() =>
-          setFormState((prev) => ({
-            ...prev,
-            open: false,
-            prefillSkill: null,
-            sourceExchange: null,
-          }))
-        }
-        onSaved={handleSaved}
-      />
-
-      {/* Detail Inspection Modal */}
-      {detailState.open && (
-        <ExchangeDetailModal
-          exchange={detailState.exchange}
-          allExchanges={exchanges}
-          currentUser={user}
-          loading={detailState.loading}
-          error={detailState.error}
-          busyAction={busyAction}
-          onClose={() =>
-            setDetailState({ open: false, exchange: null, loading: false, error: null })
+                Reset Filters
+              </Button>
+            )
           }
-          onSelectExchange={(id) => void handleInspect(id)}
-          onAccept={(ex) => void runLifecycleAction('accept', ex)}
-          onReject={(ex) => void runLifecycleAction('reject', ex)}
-          onCancel={(ex) => void runLifecycleAction('cancel', ex)}
-          onOpenCounter={openCounterModal}
         />
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {filtered.map(renderExchangeCard)}
+        </div>
       )}
+
+      <ProposeExchangeModal
+        open={proposeOpen}
+        onClose={() => {
+          setProposeOpen(false);
+          setPrefillPartnerId(undefined);
+          setPrefillSkillId(undefined);
+        }}
+        initialPartnerId={prefillPartnerId}
+        initialSkillId={prefillSkillId}
+      />
     </div>
   );
 }

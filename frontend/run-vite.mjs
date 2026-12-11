@@ -14,8 +14,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 // ponytail: Linux chdir() resolves directory symlinks back to ".../C#/SkillSwap/frontend",
-// and Vite's URL parser truncates paths at '#'. Making a real dir in tmpdir() with
-// entry-level symlinks + preserveSymlinks gives getcwd() & Vite a 100% '#'-free root.
+// and Vite's URL parser truncates paths at '#'. A real directory in tmpdir() with
+// entry-level symlinks + preserveSymlinks gives Vite a 100% '#'-free workspace root.
 const realCwd = process.cwd();
 let workDir = realCwd;
 const args = process.argv.slice(2);
@@ -26,15 +26,25 @@ if (realCwd.includes('#')) {
   workDir = join(safeTmp, 'skillswap-frontend-workspace');
   mkdirSync(workDir, { recursive: true });
 
-  for (const entry of readdirSync(realCwd)) {
-    if (entry === 'dist' || entry === '.git') continue;
+  const currentEntries = new Set(
+    readdirSync(realCwd).filter((entry) => entry !== 'dist' && entry !== '.git')
+  );
+
+  for (const existing of readdirSync(workDir)) {
+    if (existing === 'dist') continue;
+    if (!currentEntries.has(existing)) {
+      rmSync(join(workDir, existing), { recursive: true, force: true });
+    }
+  }
+
+  for (const entry of currentEntries) {
     const target = join(realCwd, entry);
     const linkPath = join(workDir, entry);
     try {
       lstatSync(linkPath);
       unlinkSync(linkPath);
     } catch {
-      // doesn't exist yet
+      // entry does not exist yet
     }
     symlinkSync(target, linkPath);
   }

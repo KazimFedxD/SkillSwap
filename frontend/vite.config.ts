@@ -1,25 +1,35 @@
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// ponytail: Vite proxy keeps /api same-origin in dev so backend needs zero CORS edits
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, '.', '');
-  const apiTarget = env.VITE_API_TARGET || 'http://localhost:5147';
-
-  return {
-    plugins: [react()],
-    resolve: {
-      preserveSymlinks: true,
-    },
-    server: {
-      port: 5173,
-      proxy: {
-        '/api': {
-          target: apiTarget,
-          changeOrigin: true,
-          secure: false,
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    preserveSymlinks: true,
+  },
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (id.includes('lucide-react')) return 'vendor-icons';
+          if (id.includes('/axios/')) return 'vendor-http';
+          if (
+            id.includes('/react/') ||
+            id.includes('/react-dom/') ||
+            id.includes('/react-router') ||
+            id.includes('/scheduler/') ||
+            id.includes('/@tanstack/') ||
+            id.includes('/sonner/')
+          ) {
+            return 'vendor-react';
+          }
+          return undefined;
         },
       },
     },
-  };
+  },
 });

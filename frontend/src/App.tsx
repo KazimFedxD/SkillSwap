@@ -1,48 +1,99 @@
+import { useState } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import { AppShell } from './components/layout/AppShell';
+import { AdminRoute, GuestOnlyRoute, ProtectedRoute } from './components/layout/RouteGuards';
+import { SkillFormModal } from './components/modals/SkillFormModal';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
-import { AdminRoute, GuestOnlyRoute, ProtectedRoute } from './components/RouteGuards';
-import { AppShell } from './components/AppShell';
-import { LandingPage } from './pages/LandingPage';
-import { LoginPage } from './pages/LoginPage';
-import { RegisterPage } from './pages/RegisterPage';
-import { DashboardPage, ModulePlaceholderPage } from './pages/DashboardPage';
-import { PublicSkillsPage, WorkspaceSkillsPage } from './pages/SkillsPage';
-import { ExchangesPage } from './pages/ExchangesPage';
 import { AdminCategoriesPage } from './pages/AdminCategoriesPage';
+import { ExchangeDetailPage } from './pages/ExchangeDetailPage';
+import { ExchangesPage } from './pages/ExchangesPage';
+import { FavourDetailPage } from './pages/FavourDetailPage';
+import { FavoursPage } from './pages/FavoursPage';
+import { LandingPage } from './pages/LandingPage';
+import { LeaderboardPage } from './pages/LeaderboardPage';
+import { LoginPage } from './pages/LoginPage';
+import { MarketplacePage } from './pages/MarketplacePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { PublicProfilePage } from './pages/PublicProfilePage';
+import { RegisterPage } from './pages/RegisterPage';
+import { SkillDetailPage } from './pages/SkillDetailPage';
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      refetchOnWindowFocus: true,
+      retry: 1,
+    },
+  },
+});
+
+function AppRoutes() {
+  const [quickSkillModalOpen, setQuickSkillModalOpen] = useState(false);
+
+  return (
+    <>
+      <Routes>
+        {/* Public Standalone Landing */}
+        <Route path="/" element={<LandingPage />} />
+
+        {/* Guest-Only Auth Routes */}
+        <Route element={<GuestOnlyRoute />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
+
+        {/* Persistent SaaS AppShell */}
+        <Route element={<AppShell onOpenCreateSkill={() => setQuickSkillModalOpen(true)} />}>
+          {/* Public App Routes */}
+          <Route path="/marketplace" element={<MarketplacePage />} />
+          <Route path="/skills/:id" element={<SkillDetailPage />} />
+          <Route path="/users/:userId" element={<PublicProfilePage />} />
+          <Route path="/leaderboard" element={<LeaderboardPage />} />
+
+          {/* Protected User Routes */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/exchanges" element={<ExchangesPage />} />
+            <Route path="/exchanges/:id" element={<ExchangeDetailPage />} />
+            <Route path="/favours" element={<FavoursPage />} />
+            <Route path="/favours/:id" element={<FavourDetailPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+          </Route>
+
+          {/* Admin-Only Routes */}
+          <Route element={<AdminRoute />}>
+            <Route path="/admin/categories" element={<AdminCategoriesPage />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+
+      <SkillFormModal
+        open={quickSkillModalOpen}
+        onClose={() => setQuickSkillModalOpen(false)}
+      />
+    </>
+  );
+}
 
 export function App() {
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/skills" element={<PublicSkillsPage />} />
-
-            <Route element={<GuestOnlyRoute />}>
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
-            </Route>
-
-            <Route path="/app" element={<ProtectedRoute />}>
-              <Route element={<AppShell />}>
-                <Route index element={<DashboardPage />} />
-                <Route path="skills" element={<WorkspaceSkillsPage />} />
-                <Route path="exchanges" element={<ExchangesPage />} />
-                <Route path=":section" element={<ModulePlaceholderPage />} />
-              </Route>
-            </Route>
-
-            <Route path="/admin" element={<AdminRoute />}>
-              <Route path="categories" element={<AdminCategoriesPage />} />
-            </Route>
-
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Toaster richColors position="top-right" closeButton />
+            <AppRoutes />
+          </BrowserRouter>
+        </AuthProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }
+
+export default App;
