@@ -1,5 +1,5 @@
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using SkillSwap.DTOs;
 
 namespace SkillSwap.Models;
 
@@ -32,10 +32,8 @@ public class ExchangeItem : IEntity
     public int Points { get; set; }
     public DateTime Deadline { get; set; }
 
-    public bool IsCompleted { get; set; }    
+    public bool IsCompleted { get; set; }
     public bool Active { get; set; }
-
-    
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; set; }
@@ -43,9 +41,13 @@ public class ExchangeItem : IEntity
     public void Validate()
     {
         if (string.IsNullOrWhiteSpace(Title))
-            throw new ArgumentException("ExchangeItem title is required.");
+            throw new ValidationException("ExchangeItem title is required.");
+        if (SkillId <= 0)
+            throw new ValidationException("ExchangeItem SkillId must be a positive integer.");
+        if (ProviderId <= 0)
+            throw new ValidationException("ExchangeItem ProviderId must be a positive integer.");
         if (Points < 0)
-            throw new ArgumentException("Points cannot be negative.");
+            throw new ValidationException("Points cannot be negative.");
     }
 }
 
@@ -64,16 +66,17 @@ public class Exchange : IEntity
 
     public List<ExchangeItem> OfferedItems { get; set; } = new List<ExchangeItem>();
     public List<ExchangeItem> RequestedItems { get; set; } = new List<ExchangeItem>();
+
     [JsonIgnore]
-    public bool AllOfferedItemsCompleted => OfferedItems.All(i => i.IsCompleted);
+    public bool AllOfferedItemsCompleted => OfferedItems.Count > 0 && OfferedItems.All(i => i.IsCompleted);
     [JsonIgnore]
-    public bool AllRequestedItemsCompleted => RequestedItems.All(i => i.IsCompleted);
+    public bool AllRequestedItemsCompleted => RequestedItems.Count > 0 && RequestedItems.All(i => i.IsCompleted);
 
     public string OfferorDescription { get; set; } = string.Empty; // Description of what offeror is offering
     public string OffereeDescription { get; set; } = string.Empty; // Description of what offeror is requesting from offeree
 
-    public int OfferorBonusPoints { get; set; } = 0; // Additional points given by AI After Reading Description
-    public int OffereeBonusPoints { get; set; } = 0; 
+    public int OfferorBonusPoints { get; set; } = 0; // Additional points given by AI after reading description
+    public int OffereeBonusPoints { get; set; } = 0;
 
     [JsonIgnore]
     public int TotalOfferedPoints => OfferedItems.Sum(i => i.Points) + OfferorBonusPoints;
@@ -85,17 +88,28 @@ public class Exchange : IEntity
 
     [JsonIgnore]
     public bool IsCompleted => ExchangeStatus == Status.Completed;
-    
-    public bool IsOfferedCompleted {get; set;} = false;
-    public bool IsRequestedCompleted {get; set;} = false;
 
-    public double OfferorCompletionScore {get; set;} = 0.0;
-    public double OffereeCompletionScore {get; set;} = 0.0;
-    public string OfferorCompletionScoreNote {get; set;} = string.Empty;
-    public string OffereeCompletionScoreNote {get; set;} = string.Empty;
+    public bool IsOfferedCompleted { get; set; } = false;
+    public bool IsRequestedCompleted { get; set; } = false;
+
+    public double OfferorCompletionScore { get; set; } = 0.0;
+    public double OffereeCompletionScore { get; set; } = 0.0;
+    public string OfferorCompletionScoreNote { get; set; } = string.Empty;
+    public string OffereeCompletionScoreNote { get; set; } = string.Empty;
+
+    public List<string> OfferorProofLinks { get; set; } = new();
+    public string OfferorProofNote { get; set; } = string.Empty;
+    public List<string> OffereeProofLinks { get; set; } = new();
+    public string OffereeProofNote { get; set; } = string.Empty;
+
+    public string OfferorRefuteReason { get; set; } = string.Empty; // Reason why Offeree refuted Offeror's work
+    public string OffereeRefuteReason { get; set; } = string.Empty; // Reason why Offeror refuted Offeree's work
+
+    public int OfferorAwardedPoints { get; set; } = 0;
+    public int OffereeAwardedPoints { get; set; } = 0;
 
     [JsonIgnore]
-    public bool Active => ExchangeStatus is Status.Offered or Status.Accepted;
+    public bool Active => ExchangeStatus is Status.Offered or Status.Accepted or Status.PendingVerification or Status.Refuted;
 
     public bool Counter { get; set; } = false;
     public int CounterNumber { get; set; } = 0;
@@ -104,34 +118,41 @@ public class Exchange : IEntity
     public bool OfferorAcceptance { get; set; } = true;
     public bool OffereeAcceptance { get; set; } = false;
 
-    public bool OfferorsOk { get; set; } = false;
-    public bool OffereesOk { get; set; } = false;
+    public bool OfferorsOk { get; set; } = false; // Offeror has verified Offeree's work
+    public bool OffereesOk { get; set; } = false; // Offeree has verified Offeror's work
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; set; }
+    public DateTime? CompletedAt { get; set; }
+
     public Exchange() { }
+
     public Exchange(string title, int offerorId, int offereeId, List<ExchangeItem> offeredItems, List<ExchangeItem> requestedItems, string offerorDescription, string offereeDescription)
     {
-
         Title = title;
         OfferorId = offerorId;
         OffereeId = offereeId;
-        OfferedItems = RenumberItems(offeredItems);
-        RequestedItems = RenumberItems(requestedItems);
+        OfferedItems = offeredItems ?? new List<ExchangeItem>();
+        RequestedItems = requestedItems ?? new List<ExchangeItem>();
+        RenumberExchangeItems(OfferedItems, RequestedItems);
         OfferorDescription = offerorDescription;
         OffereeDescription = offereeDescription;
         Validate();
     }
 
-    private static List<ExchangeItem> RenumberItems(List<ExchangeItem> items)
+    public static void RenumberExchangeItems(List<ExchangeItem> offeredItems, List<ExchangeItem> requestedItems)
     {
-        if (items == null)
-            return new List<ExchangeItem>();
-
-        for (int index = 0; index < items.Count; index++)
-            items[index].Id = index + 1;
-
-        return items;
+        int nextId = 1;
+        if (offeredItems != null)
+        {
+            foreach (var item in offeredItems)
+                item.Id = nextId++;
+        }
+        if (requestedItems != null)
+        {
+            foreach (var item in requestedItems)
+                item.Id = nextId++;
+        }
     }
 
     public static Exchange CounterExchange(
@@ -142,6 +163,10 @@ public class Exchange : IEntity
         string offerorDescription,
         string offereeDescription)
     {
+        var offered = newOfferedItems ?? new List<ExchangeItem>();
+        var requested = newRequestedItems ?? new List<ExchangeItem>();
+        RenumberExchangeItems(offered, requested);
+
         var counter = new Exchange
         {
             Title = string.IsNullOrWhiteSpace(title) ? originalExchange.Title : title.Trim(),
@@ -149,12 +174,12 @@ public class Exchange : IEntity
             OffereeId = originalExchange.OfferorId, // The original offeror becomes the new offeree
             Offeror = originalExchange.Offeree,
             Offeree = originalExchange.Offeror,
-            OfferedItems = RenumberItems(newOfferedItems),
-            RequestedItems = RenumberItems(newRequestedItems),
+            OfferedItems = offered,
+            RequestedItems = requested,
             OfferorDescription = offerorDescription,
             OffereeDescription = offereeDescription,
-            OfferorBonusPoints = originalExchange.OffereeBonusPoints,
-            OffereeBonusPoints = originalExchange.OfferorBonusPoints,
+            OfferorBonusPoints = 0,
+            OffereeBonusPoints = 0,
             ExchangeStatus = Status.Offered,
             Counter = true,
             CounterNumber = originalExchange.CounterNumber + 1,
@@ -168,25 +193,24 @@ public class Exchange : IEntity
 
     public void Validate()
     {
+        if (string.IsNullOrWhiteSpace(Title))
+            throw new ValidationException("Exchange title is required.");
+        if (OfferorId <= 0)
+            throw new ValidationException("OfferorId must be a positive integer.");
+        if (OffereeId <= 0)
+            throw new ValidationException("OffereeId must be a positive integer.");
         if (OfferorId == OffereeId)
             throw new InvalidOperationException("Offeror and Offeree cannot be the same user.");
+        if (OfferedItems == null || OfferedItems.Count == 0)
+            throw new ValidationException("At least one offered item is required.");
+        if (RequestedItems == null || RequestedItems.Count == 0)
+            throw new ValidationException("At least one requested item is required.");
+        if (OfferorBonusPoints < 0 || OffereeBonusPoints < 0)
+            throw new ValidationException("Bonus points cannot be negative.");
         foreach (var item in OfferedItems)
             item.Validate();
         foreach (var item in RequestedItems)
             item.Validate();
-    }
-
-    public void CompleteExchange()
-    {
-        if (ExchangeStatus != Status.Accepted)
-            throw new InvalidOperationException("Exchange can only be completed if it is in the Accepted status.");
-        foreach (var item in OfferedItems)
-            if (!item.IsCompleted)
-                throw new InvalidOperationException("All offered items must be completed before the exchange can be completed.");
-        foreach (var item in RequestedItems)
-            if (!item.IsCompleted)
-                throw new InvalidOperationException("All requested items must be completed before the exchange can be completed.");
-        ExchangeStatus = Status.Completed;
     }
 
     public bool IsUserInvolved(int userId) => userId == OfferorId || userId == OffereeId;

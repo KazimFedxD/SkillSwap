@@ -18,7 +18,7 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         var exchanges = service.GetUserExchanges(userId);
         return Ok(new SuccessResponse<IEnumerable<ExchangeResponse>>("Exchanges retrieved successfully", exchanges));
-    }        
+    }
 
     [HttpGet("{exchangeId}")]
     [Authorize]
@@ -30,10 +30,10 @@ public class ExchangeController(IExchangeService service) : ControllerBase
             var exchange = service.GetExchangeById(exchangeId, userId);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange retrieved successfully", exchange));
         }
-        catch (UnauthorizedAccessException) 
+        catch (UnauthorizedAccessException)
         {
             return NotFound(new ErrorResponse<object>("Exchange not found", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user." } }, statusCode: 404));
-        } 
+        }
         catch (InvalidOperationException)
         {
             return NotFound(new ErrorResponse<object>("Exchange not found", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user." } }, statusCode: 404));
@@ -53,7 +53,7 @@ public class ExchangeController(IExchangeService service) : ControllerBase
             var exchange = service.CreateExchange(request.Title, request.OfferorId, request.OffereeId, request.OfferedItems, request.RequestedItems, request.OfferorDescription, request.OffereeDescription);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange created successfully", exchange));
         }
-        catch (Exception e)
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
         {
             return BadRequest(new ErrorResponse<object>("Exchange could not be created.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
         }
@@ -73,7 +73,7 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         {
             return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to counter it." } }, statusCode: 404));
         }
-        catch (Exception e) when (e is InvalidOperationException or ArgumentException)
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
         {
             return BadRequest(new ErrorResponse<object>("Exchange could not be countered.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
         }
@@ -93,7 +93,7 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         {
             return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to accept it." } }, statusCode: 404));
         }
-        catch (InvalidOperationException e)
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
         {
             return BadRequest(new ErrorResponse<object>("Exchange could not be accepted.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
         }
@@ -113,11 +113,12 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         {
             return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to reject it." } }, statusCode: 404));
         }
-        catch (InvalidOperationException e)
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
         {
             return BadRequest(new ErrorResponse<object>("Exchange could not be rejected.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
         }
     }
+
     [HttpPost("{exchangeId}/complete")]
     [Authorize]
     public IActionResult CompleteExchange(int exchangeId, [FromForm] CompleteExchangeRequest request)
@@ -126,11 +127,15 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         try
         {
             var exchange = service.CompleteExchange(exchangeId, userId, request.Files, request.Links, request.Note);
-            return Ok(new SuccessResponse<ExchangeResponse>("Exchange completed successfully", exchange));
+            return Ok(new SuccessResponse<ExchangeResponse>("Exchange proof submitted successfully", exchange));
         }
         catch (UnauthorizedAccessException)
         {
             return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to complete it." } }, statusCode: 404));
+        }
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
+        {
+            return BadRequest(new ErrorResponse<object>("Exchange proof could not be submitted.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
         }
     }
 
@@ -148,7 +153,7 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         {
             return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to cancel it." } }, statusCode: 404));
         }
-        catch (InvalidOperationException e)
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
         {
             return BadRequest(new ErrorResponse<object>("Exchange could not be canceled.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
         }
@@ -168,10 +173,69 @@ public class ExchangeController(IExchangeService service) : ControllerBase
         {
             return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to complete its items." } }, statusCode: 404));
         }
-        catch (InvalidOperationException e)
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
         {
             return BadRequest(new ErrorResponse<object>("Exchange item could not be completed.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
         }
     }
 
+    [HttpPost("{exchangeId}/items/{exchangeItemId}/uncomplete")]
+    [Authorize]
+    public IActionResult UncompleteExchangeItem(int exchangeId, int exchangeItemId)
+    {
+        int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        try
+        {
+            var exchange = service.UncompleteExchangeItem(exchangeId, exchangeItemId, userId);
+            return Ok(new SuccessResponse<ExchangeResponse>("Exchange item marked as incomplete", exchange));
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to update its items." } }, statusCode: 404));
+        }
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
+        {
+            return BadRequest(new ErrorResponse<object>("Exchange item could not be uncompleted.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
+        }
+    }
+
+    [HttpPost("{exchangeId}/verify")]
+    [Authorize]
+    public IActionResult VerifyExchangeCompletion(int exchangeId)
+    {
+        int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        try
+        {
+            var exchange = service.VerifyExchangeCompletion(exchangeId, userId);
+            return Ok(new SuccessResponse<ExchangeResponse>("Exchange verified successfully", exchange));
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to verify it." } }, statusCode: 404));
+        }
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
+        {
+            return BadRequest(new ErrorResponse<object>("Exchange could not be verified.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
+        }
+    }
+
+    [HttpPost("{exchangeId}/refute")]
+    [Authorize]
+    public IActionResult RefuteExchangeCompletion(int exchangeId, [FromBody] RefuteRequest? request = null)
+    {
+        int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        try
+        {
+            var exchange = service.RefuteExchangeCompletion(exchangeId, userId, request?.Reason);
+            return Ok(new SuccessResponse<ExchangeResponse>("Exchange completion refuted", exchange));
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return NotFound(new ErrorResponse<object>("Exchange not found.", new List<Error> { new Error { Type = "NotFound", Message = $"No exchange found with ID {exchangeId} for the current user, or you are not authorized to refute it." } }, statusCode: 404));
+        }
+        catch (Exception e) when (e is InvalidOperationException or ArgumentException or ValidationException)
+        {
+            return BadRequest(new ErrorResponse<object>("Exchange could not be refuted.", new List<Error> { new Error { Type = "BadRequest", Message = e.Message } }, statusCode: 400));
+        }
+    }
 }

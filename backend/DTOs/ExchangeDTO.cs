@@ -2,12 +2,16 @@ using SkillSwap.Models;
 
 namespace SkillSwap.DTOs;
 
-
 public class CompleteExchangeRequest
 {
-    public List<IFormFile> Files { get; set; } = new List<IFormFile>(); 
+    public List<IFormFile>? Files { get; set; } = new List<IFormFile>();
     public List<string>? Links { get; set; } = new List<string>();
     public string? Note { get; set; } = string.Empty;
+}
+
+public class RefuteRequest
+{
+    public string? Reason { get; set; }
 }
 
 public class ExchangeItemRequest
@@ -57,10 +61,19 @@ public class ExchangeResponse
     public double OffereeCompletionScore { get; set; }
     public string OfferorCompletionScoreNote { get; set; } = string.Empty;
     public string OffereeCompletionScoreNote { get; set; } = string.Empty;
+    public List<string> OfferorProofLinks { get; set; } = new();
+    public string OfferorProofNote { get; set; } = string.Empty;
+    public List<string> OffereeProofLinks { get; set; } = new();
+    public string OffereeProofNote { get; set; } = string.Empty;
+    public string OfferorRefuteReason { get; set; } = string.Empty;
+    public string OffereeRefuteReason { get; set; } = string.Empty;
     public bool OfferorsOk { get; set; }
     public bool OffereesOk { get; set; }
+    public int OfferorAwardedPoints { get; set; }
+    public int OffereeAwardedPoints { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
+    public DateTime? CompletedAt { get; set; }
 
     public ExchangeResponse(Exchange exchange)
     {
@@ -90,10 +103,19 @@ public class ExchangeResponse
         OffereeCompletionScore = exchange.OffereeCompletionScore;
         OfferorCompletionScoreNote = exchange.OfferorCompletionScoreNote;
         OffereeCompletionScoreNote = exchange.OffereeCompletionScoreNote;
+        OfferorProofLinks = new List<string>(exchange.OfferorProofLinks);
+        OfferorProofNote = exchange.OfferorProofNote;
+        OffereeProofLinks = new List<string>(exchange.OffereeProofLinks);
+        OffereeProofNote = exchange.OffereeProofNote;
+        OfferorRefuteReason = exchange.OfferorRefuteReason;
+        OffereeRefuteReason = exchange.OffereeRefuteReason;
         OfferorsOk = exchange.OfferorsOk;
         OffereesOk = exchange.OffereesOk;
+        OfferorAwardedPoints = exchange.OfferorAwardedPoints;
+        OffereeAwardedPoints = exchange.OffereeAwardedPoints;
         CreatedAt = exchange.CreatedAt;
         UpdatedAt = exchange.UpdatedAt;
+        CompletedAt = exchange.CompletedAt;
     }
 }
 
@@ -106,7 +128,6 @@ public class ExchangeItemResponse
     public int ProviderId { get; set; }
     public string ProviderEmail { get; set; } = string.Empty;
     public string Note { get; set; } = string.Empty;
-    public int Points { get; set; }
     public DateTime Deadline { get; set; }
     public bool IsCompleted { get; set; }
     public bool Active { get; set; }
@@ -122,7 +143,6 @@ public class ExchangeItemResponse
         ProviderId = item.ProviderId;
         ProviderEmail = item.Provider.Email;
         Note = item.Note;
-        Points = item.Points;
         Deadline = item.Deadline;
         IsCompleted = item.IsCompleted;
         Active = item.Active;
