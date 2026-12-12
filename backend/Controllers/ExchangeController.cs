@@ -81,12 +81,12 @@ public class ExchangeController(IExchangeService service) : ControllerBase
 
     [HttpPost("{exchangeId}/accept")]
     [Authorize]
-    public IActionResult AcceptExchange(int exchangeId)
+    public async Task<IActionResult> AcceptExchange(int exchangeId, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var exchange = service.AcceptExchange(exchangeId, userId);
+            var exchange = await service.AcceptExchangeAsync(exchangeId, userId, cancellationToken);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange accepted successfully", exchange));
         }
         catch (UnauthorizedAccessException)
@@ -101,12 +101,12 @@ public class ExchangeController(IExchangeService service) : ControllerBase
 
     [HttpPost("{exchangeId}/reject")]
     [Authorize]
-    public IActionResult RejectExchange(int exchangeId)
+    public async Task<IActionResult> RejectExchange(int exchangeId, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var exchange = service.RejectExchange(exchangeId, userId);
+            var exchange = await service.RejectExchangeAsync(exchangeId, userId, cancellationToken);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange rejected successfully", exchange));
         }
         catch (UnauthorizedAccessException)
@@ -141,12 +141,12 @@ public class ExchangeController(IExchangeService service) : ControllerBase
 
     [HttpPost("{exchangeId}/cancel")]
     [Authorize]
-    public IActionResult CancelExchange(int exchangeId)
+    public async Task<IActionResult> CancelExchange(int exchangeId, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var exchange = service.CancelExchange(exchangeId, userId);
+            var exchange = await service.CancelExchangeAsync(exchangeId, userId, cancellationToken);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange canceled successfully", exchange));
         }
         catch (UnauthorizedAccessException)
@@ -201,12 +201,12 @@ public class ExchangeController(IExchangeService service) : ControllerBase
 
     [HttpPost("{exchangeId}/verify")]
     [Authorize]
-    public IActionResult VerifyExchangeCompletion(int exchangeId)
+    public async Task<IActionResult> VerifyExchangeCompletion(int exchangeId, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var exchange = service.VerifyExchangeCompletion(exchangeId, userId);
+            var exchange = await service.VerifyExchangeCompletionAsync(exchangeId, userId, cancellationToken);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange verified successfully", exchange));
         }
         catch (UnauthorizedAccessException)
@@ -221,12 +221,12 @@ public class ExchangeController(IExchangeService service) : ControllerBase
 
     [HttpPost("{exchangeId}/refute")]
     [Authorize]
-    public IActionResult RefuteExchangeCompletion(int exchangeId, [FromBody] RefuteRequest? request = null)
+    public async Task<IActionResult> RefuteExchangeCompletion(int exchangeId, [FromBody] RefuteRequest? request = null, CancellationToken cancellationToken = default)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var exchange = service.RefuteExchangeCompletion(exchangeId, userId, request?.Reason);
+            var exchange = await service.RefuteExchangeCompletionAsync(exchangeId, userId, request?.Reason, cancellationToken);
             return Ok(new SuccessResponse<ExchangeResponse>("Exchange completion refuted", exchange));
         }
         catch (UnauthorizedAccessException)

@@ -43,3 +43,18 @@
 - Restoring the old 2,000-line hand-written CSS: it targets the old class names and old layout.
 - Find/replace of every palette class in page files: huge diff, easy to miss spots, and later changes would drift back to indigo.
 - Semantic token rename (`bg-accent` etc.) across all pages: right long-term, but well beyond "only change the theme".
+
+
+## 2026-12-12 21:50 — End-to-End Async Email Notification Wiring & Resilient SMTP Handling
+**Decision:** Injected `IEmailService` into `AuthService`, `ExchangeService`, and `FavourService` to dispatch all 28 RazorLight email templates after `db.SaveChanges()`. Propagated `async`/`await` (with `CancellationToken`) cleanly from each email-sending service method through its interface up to `AuthController`, `ExchangeController`, and `FavourController` (zero `Task.Run`). Awaited multi-recipient emails sequentially, guarded `EmailService.SendEmailAsync` with `ILogger<EmailService>` so unconfigured/failing SMTP logs instead of aborting persisted mutations, sent `ExchangeVerifiedPartner` only on the first verification (sending `ExchangeCompleted` to both sides on the second verification), suppressed `FavourCanceledProvider` when canceling a private `Draft`, and changed `backend.csproj` from `<None Update>` to `<Content Update>` so `.cshtml` templates copy to `AppContext.BaseDirectory/Email/Templates/`.
+**Why:**
+1. True end-to-end `async`/`await` avoids thread-pool starvation, unhandled background exceptions, and disposed-scope races caused by `Task.Run` fire-and-forget.
+2. Sequential `await` avoids Gmail SMTP concurrent-connection throttling and prevents first-compile RazorLight races when two recipients share the same template key.
+3. Persisting state via `db.SaveChanges()` before sending mail means an unhandled SMTP exception would leave the database mutated while returning HTTP `500`; logging inside `EmailService` keeps API responses consistent and allows local development without SMTP credentials.
+4. Sending only `ExchangeCompleted` on the second verification avoids duplicate emails to the first verifier from a single click, and suppressing `FavourCanceledProvider` for canceled drafts prevents notifying providers about private drafts they never saw.
+5. Under `Microsoft.NET.Sdk.Web`, `.cshtml` files default to `Content` items, so `<None Update>` previously matched zero files and left `bin/.../Email/Templates/` missing at runtime.
+**Rejected:**
+- `Task.Run(() => email.SendEmailAsync(...))` fire-and-forget (explicitly forbidden; risks unobserved exceptions and disposed DI scopes).
+- `Task.WhenAll` across dual-recipient emails (risks SMTP rate-limiting on Gmail and concurrent first-compile cache misses on identical RazorLight keys).
+- Letting SMTP exceptions bubble up as HTTP `500` after `db.SaveChanges()` already persisted the mutation.
+- Sending both `ExchangeVerifiedPartner` (`WaitingOnYourVerification = false`) and `ExchangeCompleted` on the final verification click.

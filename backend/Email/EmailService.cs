@@ -11,7 +11,7 @@ using SkillSwap.Email.EmailModels;
 
 namespace SkillSwap.Email;
 
-public class EmailService(IRazorLightEngine razorEngine, IOptions<EmailSettings> settings) : IEmailService
+public class EmailService(IRazorLightEngine razorEngine, IOptions<EmailSettings> settings, ILogger<EmailService> logger) : IEmailService
 {
     private readonly EmailSettings _settings = settings.Value;
 
@@ -36,32 +36,61 @@ public class EmailService(IRazorLightEngine razorEngine, IOptions<EmailSettings>
         }
     }
 
-    public async Task<string> RenderTemplate(EmailModel model)
+    public async Task<string> RenderTemplate(EmailModel model, CancellationToken cancellationToken = default)
     {
         ApplyDefaults(model);
         string templateKey = $"{model.GetType().Name}.cshtml";
         string templatePath = Path.Combine(AppContext.BaseDirectory, "Email", "Templates", templateKey);
-        
-        string templateContent = await File.ReadAllTextAsync(templatePath);
+
+        string templateContent = await File.ReadAllTextAsync(templatePath, cancellationToken);
         string renderedContent = await razorEngine.CompileRenderStringAsync(templatePath, templateContent, model);
 
         return renderedContent;
     }
 
-    public async Task SendEmailAsync(string to, string subject, EmailModel model)
+    public async Task SendEmailAsync(string to, string subject, EmailModel model, CancellationToken cancellationToken = default)
     {
-        var message = new MimeMessage();
-        message.From.Add(new MailboxAddress(_settings.SenderName, _settings.SenderEmail));
-        message.To.Add(MailboxAddress.Parse(to));
-        message.Subject = subject;
+        if (string.IsNullOrWhiteSpace(to))
+        {
+            logger.LogWarning("Skipping email '{Template}' because recipient address is empty.", model.GetType().Name);
+            return;
+        }
 
-        string body = await RenderTemplate(model);
-        message.Body = new BodyBuilder { HtmlBody = body }.ToMessageBody();
+        if (string.IsNullOrWhiteSpace(_settings.Host) ||
+            string.IsNullOrWhiteSpace(_settings.SenderEmail) ||
+            string.IsNullOrWhiteSpace(_settings.Username) ||
+            string.IsNullOrWhiteSpace(_settings.Password))
+        {
+            logger.LogWarning(
+                "Skipping email '{Template}' to '{Recipient}' because SMTP settings (Host/SenderEmail/Username/Password) are not fully configured.",
+                model.GetType().Name,
+                to);
+            return;
+        }
 
-        using var client = new SmtpClient();
-        await client.ConnectAsync(_settings.Host, _settings.Port, SecureSocketOptions.StartTls);
-        await client.AuthenticateAsync(_settings.Username, _settings.Password);
-        await client.SendAsync(message);
-        await client.DisconnectAsync(true);
+        try
+        {
+            var message = new MimeMessage();
+            message.From.Add(new MailboxAddress(_settings.SenderName, _settings.SenderEmail));
+            message.To.Add(MailboxAddress.Parse(to));
+            message.Subject = subject;
+
+            string body = await RenderTemplate(model, cancellationToken);
+            message.Body = new BodyBuilder { HtmlBody = body }.ToMessageBody();
+
+            using var client = new SmtpClient();
+            await client.ConnectAsync(_settings.Host, _settings.Port, SecureSocketOptions.StartTls, cancellationToken);
+            await client.AuthenticateAsync(_settings.Username, _settings.Password, cancellationToken);
+            await client.SendAsync(message, cancellationToken);
+            await client.DisconnectAsync(true, cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            logger.LogWarning("Email '{Template}' to '{Recipient}' was canceled before SMTP delivery completed.", model.GetType().Name, to);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Failed to send email '{Template}' to '{Recipient}' with subject '{Subject}'.", model.GetType().Name, to, subject);
+        }
     }
 }

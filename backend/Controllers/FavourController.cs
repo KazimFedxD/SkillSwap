@@ -78,12 +78,12 @@ public class FavourController(IFavourService service) : ControllerBase
 
     [HttpPost("{favourId}/submit")]
     [Authorize]
-    public IActionResult SubmitFavour(int favourId)
+    public async Task<IActionResult> SubmitFavour(int favourId, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var favour = service.SubmitFavour(favourId, userId);
+            var favour = await service.SubmitFavourAsync(favourId, userId, cancellationToken);
             return Ok(new SuccessResponse<FavourResponse>("Favour submitted and points escrowed successfully", favour));
         }
         catch (UnauthorizedAccessException)
@@ -98,12 +98,12 @@ public class FavourController(IFavourService service) : ControllerBase
 
     [HttpPost("{favourId}/cancel")]
     [Authorize]
-    public IActionResult CancelFavour(int favourId)
+    public async Task<IActionResult> CancelFavour(int favourId, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var favour = service.CancelFavour(favourId, userId);
+            var favour = await service.CancelFavourAsync(favourId, userId, cancellationToken);
             return Ok(new SuccessResponse<FavourResponse>("Favour canceled successfully", favour));
         }
         catch (UnauthorizedAccessException)
@@ -118,12 +118,12 @@ public class FavourController(IFavourService service) : ControllerBase
 
     [HttpPost("{favourId}/accept")]
     [Authorize]
-    public IActionResult AcceptFavour(int favourId)
+    public async Task<IActionResult> AcceptFavour(int favourId, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var favour = service.AcceptFavour(favourId, userId);
+            var favour = await service.AcceptFavourAsync(favourId, userId, cancellationToken);
             return Ok(new SuccessResponse<FavourResponse>("Favour accepted successfully", favour));
         }
         catch (UnauthorizedAccessException)
@@ -138,12 +138,12 @@ public class FavourController(IFavourService service) : ControllerBase
 
     [HttpPost("{favourId}/reject")]
     [Authorize]
-    public IActionResult RejectFavour(int favourId)
+    public async Task<IActionResult> RejectFavour(int favourId, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var favour = service.RejectFavour(favourId, userId);
+            var favour = await service.RejectFavourAsync(favourId, userId, cancellationToken);
             return Ok(new SuccessResponse<FavourResponse>("Favour rejected and points refunded", favour));
         }
         catch (UnauthorizedAccessException)
@@ -218,12 +218,12 @@ public class FavourController(IFavourService service) : ControllerBase
 
     [HttpPost("{favourId}/verify")]
     [Authorize]
-    public IActionResult VerifyFavourCompletion(int favourId)
+    public async Task<IActionResult> VerifyFavourCompletion(int favourId, CancellationToken cancellationToken)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var favour = service.VerifyFavourCompletion(favourId, userId);
+            var favour = await service.VerifyFavourCompletionAsync(favourId, userId, cancellationToken);
             return Ok(new SuccessResponse<FavourResponse>("Favour verified and completed successfully", favour));
         }
         catch (UnauthorizedAccessException)
@@ -238,12 +238,12 @@ public class FavourController(IFavourService service) : ControllerBase
 
     [HttpPost("{favourId}/refute")]
     [Authorize]
-    public IActionResult RefuteFavourCompletion(int favourId, [FromBody] RefuteRequest? request = null)
+    public async Task<IActionResult> RefuteFavourCompletion(int favourId, [FromBody] RefuteRequest? request = null, CancellationToken cancellationToken = default)
     {
         int userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
         try
         {
-            var favour = service.RefuteFavourCompletion(favourId, userId, request?.Reason);
+            var favour = await service.RefuteFavourCompletionAsync(favourId, userId, request?.Reason, cancellationToken);
             return Ok(new SuccessResponse<FavourResponse>("Favour completion refuted", favour));
         }
         catch (UnauthorizedAccessException)

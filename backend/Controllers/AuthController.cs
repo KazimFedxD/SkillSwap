@@ -15,11 +15,11 @@ public class AuthController(IAuthService service): ControllerBase
 
 
     [HttpPost("register")]
-    public ActionResult<GenericResponse<UserResponse>> Register([FromBody] RegisterRequest request)
+    public async Task<ActionResult<GenericResponse<UserResponse>>> Register([FromBody] RegisterRequest request, CancellationToken cancellationToken)
     {
         try
         {
-            var user = service.CreateAccount(request.Username, request.Email, request.Password);
+            var user = await service.CreateAccountAsync(request.Username, request.Email, request.Password, cancellationToken);
             return Ok(new SuccessResponse<UserResponse>("Account created successfully", user));
         }
         catch (Exception e) when (e is InvalidOperationException or ValidationException or ArgumentException)

@@ -1,14 +1,21 @@
 using SkillSwap.Data;
 using SkillSwap.DTOs;
+using SkillSwap.Email;
+using SkillSwap.Email.EmailModels;
 using SkillSwap.Models;
 
 namespace SkillSwap.Services;
 
-public class FavourService(DataManager db, IAiService ai) : IFavourService
+public class FavourService(DataManager db, IAiService ai, IEmailService email) : IFavourService
 {
     public const int MaxBoostedFavoursPerPairIn30Days = 2;
     private const int AbsoluteMaxExtraBonusPoints = 100;
     private const double MinAiCompletionScore = 50.0;
+
+    private static List<string> ExtractItemTitles(List<ExchangeItem> items) =>
+        items.Select(i => !string.IsNullOrWhiteSpace(i.Title) ? i.Title : (i.Skill?.Name ?? string.Empty))
+            .Where(t => !string.IsNullOrWhiteSpace(t))
+            .ToList();
 
     private bool IsPairAntiFarmingCapped(int userA, int userB)
     {
@@ -145,7 +152,7 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
         return ToResponse(favour);
     }
 
-    public FavourResponse SubmitFavour(int favourId, int userId)
+    public async Task<FavourResponse> SubmitFavourAsync(int favourId, int userId, CancellationToken cancellationToken = default)
     {
         Favour favour = db.GetFavourById(favourId) ?? throw new InvalidOperationException($"No favour found with ID {favourId}.");
         if (!favour.IsUserRequester(userId))
@@ -165,23 +172,68 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
         db.Users.Update(favour.Requester);
         db.Favours.Update(favour);
         db.SaveChanges();
-        return ToResponse(favour);
+
+        FavourResponse response = ToResponse(favour);
+        List<string> requestedTitles = ExtractItemTitles(favour.RequestedItems);
+        string actionUrl = $"/favours/{favour.Id}";
+
+        await email.SendEmailAsync(
+            favour.Requester.Email,
+            $"Favour request sent ({favour.TotalFavourPoints} FP escrowed): {favour.Title}",
+            new FavourRequestedRequester
+            {
+                RecipientName = favour.Requester.Username,
+                OtherPartyName = favour.Provider.Username,
+                FavourId = favour.Id,
+                FavourTitle = favour.Title,
+                Description = favour.Description,
+                RequestedSkillTitles = new List<string>(requestedTitles),
+                TotalFavourPoints = favour.TotalFavourPoints,
+                ProviderRewardFavourPoints = response.ProviderDisplayFavourPoints,
+                ProviderRewardReputation = response.ProviderDisplayReputationPoints,
+                ActionUrl = actionUrl
+            },
+            cancellationToken);
+
+        await email.SendEmailAsync(
+            favour.Provider.Email,
+            $"{favour.Requester.Username} requested a favour (+{response.ProviderDisplayFavourPoints} FP / +{response.ProviderDisplayReputationPoints} REP): {favour.Title}",
+            new FavourRequestedProvider
+            {
+                RecipientName = favour.Provider.Username,
+                OtherPartyName = favour.Requester.Username,
+                FavourId = favour.Id,
+                FavourTitle = favour.Title,
+                Description = favour.Description,
+                RequestedSkillTitles = new List<string>(requestedTitles),
+                TotalFavourPoints = favour.TotalFavourPoints,
+                ProviderRewardFavourPoints = response.ProviderDisplayFavourPoints,
+                ProviderRewardReputation = response.ProviderDisplayReputationPoints,
+                ActionUrl = actionUrl
+            },
+            cancellationToken);
+
+        return response;
     }
 
-    public FavourResponse CancelFavour(int favourId, int userId)
+    public async Task<FavourResponse> CancelFavourAsync(int favourId, int userId, CancellationToken cancellationToken = default)
     {
         Favour favour = db.GetFavourById(favourId) ?? throw new InvalidOperationException($"No favour found with ID {favourId}.");
         if (!favour.IsUserRequester(userId))
             throw new UnauthorizedAccessException("Only the requester can cancel a favour.");
 
+        bool wasRequested = favour.FavourStatus == FavourStatus.Requested;
+        int refundedPoints = 0;
+
         if (favour.FavourStatus == FavourStatus.Draft)
         {
             favour.FavourStatus = FavourStatus.Canceled;
         }
-        else if (favour.FavourStatus == FavourStatus.Requested)
+        else if (wasRequested)
         {
             // Refund escrowed FavourPoints
-            favour.Requester.FavourPoints += favour.TotalFavourPoints;
+            refundedPoints = favour.TotalFavourPoints;
+            favour.Requester.FavourPoints += refundedPoints;
             favour.Requester.UpdatedAt = DateTime.UtcNow;
             db.Users.Update(favour.Requester);
             favour.FavourStatus = FavourStatus.Canceled;
@@ -194,10 +246,45 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
         favour.UpdatedAt = DateTime.UtcNow;
         db.Favours.Update(favour);
         db.SaveChanges();
+
+        string requesterSubject = refundedPoints > 0
+            ? $"Favour canceled ({refundedPoints} FP refunded): {favour.Title}"
+            : $"Favour canceled: {favour.Title}";
+
+        await email.SendEmailAsync(
+            favour.Requester.Email,
+            requesterSubject,
+            new FavourCanceledRequester
+            {
+                RecipientName = favour.Requester.Username,
+                OtherPartyName = favour.Provider.Username,
+                FavourId = favour.Id,
+                FavourTitle = favour.Title,
+                RefundedFavourPoints = refundedPoints,
+                ActionUrl = "/favours"
+            },
+            cancellationToken);
+
+        if (wasRequested)
+        {
+            await email.SendEmailAsync(
+                favour.Provider.Email,
+                $"{favour.Requester.Username} canceled their favour request: {favour.Title}",
+                new FavourCanceledProvider
+                {
+                    RecipientName = favour.Provider.Username,
+                    OtherPartyName = favour.Requester.Username,
+                    FavourId = favour.Id,
+                    FavourTitle = favour.Title,
+                    ActionUrl = "/favours"
+                },
+                cancellationToken);
+        }
+
         return ToResponse(favour);
     }
 
-    public FavourResponse AcceptFavour(int favourId, int userId)
+    public async Task<FavourResponse> AcceptFavourAsync(int favourId, int userId, CancellationToken cancellationToken = default)
     {
         Favour favour = db.GetFavourById(favourId) ?? throw new InvalidOperationException($"No favour found with ID {favourId}.");
         if (!favour.IsUserProvider(userId))
@@ -212,10 +299,40 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
 
         db.Favours.Update(favour);
         db.SaveChanges();
+
+        string actionUrl = $"/favours/{favour.Id}";
+        await email.SendEmailAsync(
+            favour.Requester.Email,
+            $"{favour.Provider.Username} accepted your favour request: {favour.Title}",
+            new FavourAcceptedRequester
+            {
+                RecipientName = favour.Requester.Username,
+                OtherPartyName = favour.Provider.Username,
+                FavourId = favour.Id,
+                FavourTitle = favour.Title,
+                TotalFavourPoints = favour.TotalFavourPoints,
+                ActionUrl = actionUrl
+            },
+            cancellationToken);
+
+        await email.SendEmailAsync(
+            favour.Provider.Email,
+            $"You accepted {favour.Requester.Username}'s favour: {favour.Title}",
+            new FavourAcceptedProvider
+            {
+                RecipientName = favour.Provider.Username,
+                OtherPartyName = favour.Requester.Username,
+                FavourId = favour.Id,
+                FavourTitle = favour.Title,
+                TotalFavourPoints = favour.TotalFavourPoints,
+                ActionUrl = actionUrl
+            },
+            cancellationToken);
+
         return ToResponse(favour);
     }
 
-    public FavourResponse RejectFavour(int favourId, int userId)
+    public async Task<FavourResponse> RejectFavourAsync(int favourId, int userId, CancellationToken cancellationToken = default)
     {
         Favour favour = db.GetFavourById(favourId) ?? throw new InvalidOperationException($"No favour found with ID {favourId}.");
         if (!favour.IsUserProvider(userId))
@@ -224,7 +341,8 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
             throw new InvalidOperationException("Only favours in the 'Requested' status can be rejected.");
 
         // Refund escrowed FavourPoints to requester
-        favour.Requester.FavourPoints += favour.TotalFavourPoints;
+        int refundedPoints = favour.TotalFavourPoints;
+        favour.Requester.FavourPoints += refundedPoints;
         favour.Requester.UpdatedAt = DateTime.UtcNow;
         favour.FavourStatus = FavourStatus.Rejected;
         favour.UpdatedAt = DateTime.UtcNow;
@@ -232,6 +350,21 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
         db.Users.Update(favour.Requester);
         db.Favours.Update(favour);
         db.SaveChanges();
+
+        await email.SendEmailAsync(
+            favour.Requester.Email,
+            $"Favour declined ({refundedPoints} FP refunded): {favour.Title}",
+            new FavourRejected
+            {
+                RecipientName = favour.Requester.Username,
+                OtherPartyName = favour.Provider.Username,
+                FavourId = favour.Id,
+                FavourTitle = favour.Title,
+                RefundedFavourPoints = refundedPoints,
+                ActionUrl = $"/favours/{favour.Id}"
+            },
+            cancellationToken);
+
         return ToResponse(favour);
     }
 
@@ -302,10 +435,46 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
 
         db.Favours.Update(favour);
         db.SaveChanges();
+
+        string actionUrl = $"/favours/{favour.Id}";
+        await email.SendEmailAsync(
+            favour.Provider.Email,
+            $"Your favour proof passed AI review ({favour.CompletionScore:0.#}%): {favour.Title}",
+            new FavourProofSubmittedProvider
+            {
+                RecipientName = favour.Provider.Username,
+                OtherPartyName = favour.Requester.Username,
+                FavourId = favour.Id,
+                FavourTitle = favour.Title,
+                AiCompletionScore = favour.CompletionScore,
+                AiSummary = favour.CompletionScoreNote,
+                ProofLinks = new List<string>(favour.ProofLinks),
+                ProofNote = favour.ProofNote,
+                ActionUrl = actionUrl
+            },
+            cancellationToken);
+
+        await email.SendEmailAsync(
+            favour.Requester.Email,
+            $"{favour.Provider.Username} completed your favour: {favour.Title}",
+            new FavourProofSubmittedRequester
+            {
+                RecipientName = favour.Requester.Username,
+                OtherPartyName = favour.Provider.Username,
+                FavourId = favour.Id,
+                FavourTitle = favour.Title,
+                AiCompletionScore = favour.CompletionScore,
+                AiSummary = favour.CompletionScoreNote,
+                ProofLinks = new List<string>(favour.ProofLinks),
+                ProofNote = favour.ProofNote,
+                ActionUrl = actionUrl
+            },
+            cancellationToken);
+
         return ToResponse(favour);
     }
 
-    public FavourResponse VerifyFavourCompletion(int favourId, int userId)
+    public async Task<FavourResponse> VerifyFavourCompletionAsync(int favourId, int userId, CancellationToken cancellationToken = default)
     {
         Favour favour = db.GetFavourById(favourId) ?? throw new InvalidOperationException($"No favour found with ID {favourId}.");
         if (!favour.IsUserRequester(userId))
@@ -344,10 +513,46 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
         db.Users.Update(favour.Provider);
         db.Favours.Update(favour);
         db.SaveChanges();
+
+        string actionUrl = $"/favours/{favour.Id}";
+        await email.SendEmailAsync(
+            favour.Provider.Email,
+            $"Favour completed (+{awardedFavour} FP / +{awardedReputation} REP): {favour.Title}",
+            new FavourCompletedProvider
+            {
+                RecipientName = favour.Provider.Username,
+                OtherPartyName = favour.Requester.Username,
+                FavourId = favour.Id,
+                FavourTitle = favour.Title,
+                AiCompletionScore = favour.CompletionScore,
+                AwardedFavourPoints = favour.AwardedFavourPoints,
+                AwardedReputationPoints = favour.AwardedReputationPoints,
+                NewFavourPoints = favour.Provider.FavourPoints,
+                NewReputationScore = favour.Provider.ReputationScore,
+                AntiFarmingCapped = favour.AntiFarmingCapped,
+                ActionUrl = actionUrl
+            },
+            cancellationToken);
+
+        await email.SendEmailAsync(
+            favour.Requester.Email,
+            $"Favour completed with {favour.Provider.Username}: {favour.Title}",
+            new FavourCompletedRequester
+            {
+                RecipientName = favour.Requester.Username,
+                OtherPartyName = favour.Provider.Username,
+                FavourId = favour.Id,
+                FavourTitle = favour.Title,
+                AiCompletionScore = favour.CompletionScore,
+                TotalFavourPointsSpent = favour.TotalFavourPoints,
+                ActionUrl = actionUrl
+            },
+            cancellationToken);
+
         return ToResponse(favour);
     }
 
-    public FavourResponse RefuteFavourCompletion(int favourId, int userId, string? reason)
+    public async Task<FavourResponse> RefuteFavourCompletionAsync(int favourId, int userId, string? reason, CancellationToken cancellationToken = default)
     {
         Favour favour = db.GetFavourById(favourId) ?? throw new InvalidOperationException($"No favour found with ID {favourId}.");
         if (!favour.IsUserRequester(userId))
@@ -362,6 +567,21 @@ public class FavourService(DataManager db, IAiService ai) : IFavourService
 
         db.Favours.Update(favour);
         db.SaveChanges();
+
+        await email.SendEmailAsync(
+            favour.Provider.Email,
+            $"Action needed: {favour.Requester.Username} refuted your submission for {favour.Title}",
+            new FavourRefuted
+            {
+                RecipientName = favour.Provider.Username,
+                OtherPartyName = favour.Requester.Username,
+                FavourId = favour.Id,
+                FavourTitle = favour.Title,
+                RefuteReason = favour.RefuteReason,
+                ActionUrl = $"/favours/{favour.Id}"
+            },
+            cancellationToken);
+
         return ToResponse(favour);
     }
 }

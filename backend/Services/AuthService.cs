@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 
 using SkillSwap.DTOs;
+using SkillSwap.Email;
+using SkillSwap.Email.EmailModels;
 using SkillSwap.Models;
 
 using SkillSwap.Data;
@@ -13,7 +15,7 @@ using System.Security.Cryptography;
 
 namespace SkillSwap.Services;
 
-public class AuthService(DataManager db, IConfiguration configuration) : IAuthService
+public class AuthService(DataManager db, IConfiguration configuration, IEmailService emailService) : IAuthService
 {
 
     private readonly PasswordHasher<User> passwordHasher = new PasswordHasher<User>();
@@ -92,7 +94,7 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
     }
 
 
-    public UserResponse? CreateAccount(string username, string email, string password)
+    public async Task<UserResponse?> CreateAccountAsync(string username, string email, string password, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(password))
             throw new ArgumentException("Password is required.", nameof(password));
@@ -113,6 +115,17 @@ public class AuthService(DataManager db, IConfiguration configuration) : IAuthSe
         user.PasswordHash = hashedPassword;
         db.Users.Add(user);
         db.SaveChanges();
+
+        await emailService.SendEmailAsync(
+            user.Email,
+            "Welcome to SkillSwap!",
+            new Welcome
+            {
+                name = user.Username,
+                RecipientName = user.Username,
+                ActionUrl = "/marketplace"
+            },
+            cancellationToken);
 
         return new UserResponse(user);
     }
