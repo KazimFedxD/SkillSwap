@@ -1,0 +1,148 @@
+@model SkillSwap.Email.EmailModels.FavourAcceptedRequester
+@{
+    var recipient = !string.IsNullOrWhiteSpace(Model.RecipientName) ? Model.RecipientName : "there";
+    var partner = !string.IsNullOrWhiteSpace(Model.OtherPartyName) ? Model.OtherPartyName : "Your provider";
+    var title = !string.IsNullOrWhiteSpace(Model.FavourTitle) ? Model.FavourTitle : $"Favour #{Model.FavourId}";
+    var ctaUrl = !string.IsNullOrWhiteSpace(Model.ActionUrl) ? Model.ActionUrl : Model.AppUrl;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Favour Accepted | SkillSwap</title>
+  <style type="text/css">
+    body { margin: 0; padding: 0; background-color: #F6F2EA; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    @@media only screen and (max-width: 620px) {
+      .outer-pad { padding: 16px 10px !important; }
+      .card-pad { padding: 22px 18px !important; }
+      .header-pad { padding: 16px 18px !important; }
+      .hero-title { font-size: 21px !important; line-height: 1.22 !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#F6F2EA;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#161513;">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F6F2EA;">
+    Good news! @partner accepted your favour request "@title" and is getting started.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#F6F2EA;">
+    <tr>
+      <td align="center" class="outer-pad" style="padding:32px 16px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+
+          <tr>
+            <td style="background-color:#FCFAF5;border:2px solid #161513;border-radius:10px;box-shadow:4px 4px 0 0 #161513;overflow:hidden;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+                <tr>
+                  <td style="height:5px;background-color:#D94E28;font-size:0;line-height:0;">&nbsp;</td>
+                </tr>
+
+                <!-- Header -->
+                <tr>
+                  <td class="header-pad" style="padding:18px 28px;background-color:#FAF7F1;border-bottom:1.5px solid #161513;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+                      <tr>
+                        <td align="left" valign="middle">
+                          <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                              <td valign="middle" align="center" width="36" height="36" style="width:36px;height:36px;background-color:#161513;border-radius:6px;color:#F6F2EA;font-family:Georgia,serif;font-size:18px;font-weight:700;line-height:36px;text-align:center;">
+                                &#8644;
+                              </td>
+                              <td style="padding-left:10px;" valign="middle">
+                                <div style="font-family:Fraunces,Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;color:#161513;line-height:1.1;letter-spacing:-0.02em;">SkillSwap</div>
+                                <div style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;font-weight:600;color:#766F64;letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;">Peer Skill Ledger</div>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                        <td align="right" valign="middle">
+                          <span style="display:inline-block;padding:4px 10px;background-color:#FDF3EF;border:1px solid #F4C3B0;border-radius:4px;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;font-weight:700;color:#9A3217;letter-spacing:0.08em;text-transform:uppercase;">&#9679; Accepted</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Content -->
+                <tr>
+                  <td class="card-pad" style="padding:28px 28px 24px 28px;">
+                    <p style="margin:0 0 8px 0;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:600;color:#D94E28;letter-spacing:0.08em;text-transform:uppercase;">
+                      Favour #@Model.FavourId &middot; In Progress
+                    </p>
+                    <h1 class="hero-title" style="margin:0 0 12px 0;font-family:Fraunces,Georgia,'Times New Roman',serif;font-size:24px;font-weight:700;color:#161513;line-height:1.22;letter-spacing:-0.02em;">
+                      @partner accepted your favour request!
+                    </h1>
+                    <p style="margin:0 0 20px 0;font-size:15px;line-height:1.6;color:#4E4941;">
+                      Good news, @recipient! <strong style="color:#161513;">@partner</strong> has accepted <strong style="color:#161513;">@title</strong> and is getting started on your deliverables.
+                    </p>
+
+                    <!-- Escrow & Summary Card -->
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:22px;background-color:#FDF6E9;border:1px solid #F2D08E;border-left:4px solid #A86D14;border-radius:6px;">
+                      <tr>
+                        <td style="padding:16px;">
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+                            <tr>
+                              <td style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;font-weight:700;color:#6E4610;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:6px;">Escrowed Amount</td>
+                              <td align="right" style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;font-size:18px;font-weight:700;color:#5A3A10;padding-bottom:6px;">@Model.TotalFavourPoints FP</td>
+                            </tr>
+                          </table>
+                          <div style="font-size:13px;line-height:1.55;color:#6E4610;">
+                            Your FavourPoints remain safely in escrow while <strong>@partner</strong> completes the work. We will notify you as soon as their proof passes AI evaluation and is ready for your verification.
+                          </div>
+                        </td>
+                      </tr>
+                    </table>
+
+                    @if (!string.IsNullOrWhiteSpace(ctaUrl))
+                    {
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px 0;">
+                        <tr>
+                          <td align="center" style="background-color:#D94E28;border:2px solid #161513;border-radius:6px;box-shadow:2px 2px 0 0 #161513;">
+                            <a href="@ctaUrl" target="_blank" style="display:inline-block;padding:12px 24px;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;font-weight:700;color:#FFFAF5;text-decoration:none;">
+                              Track Favour Progress &rarr;
+                            </a>
+                          </td>
+                        </tr>
+                      </table>
+                      <p style="margin:0;font-size:12px;line-height:1.5;color:#766F64;word-break:break-all;">
+                        Direct link: <a href="@ctaUrl" target="_blank" style="color:#D94E28;text-decoration:underline;">@ctaUrl</a>
+                      </p>
+                    }
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td align="center" style="padding:20px 16px 8px 16px;">
+              <p style="margin:0 0 6px 0;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:600;color:#766F64;letter-spacing:0.06em;text-transform:uppercase;">
+                SkillSwap &middot; Peer Skill Ledger
+              </p>
+              <p style="margin:0;font-size:12px;line-height:1.6;color:#766F64;">
+                @if (!string.IsNullOrWhiteSpace(Model.AppUrl))
+                {
+                  <a href="@Model.AppUrl" target="_blank" style="color:#4E4941;text-decoration:underline;">Open SkillSwap</a>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.AppUrl) && !string.IsNullOrWhiteSpace(Model.SupportEmail))
+                {
+                  <span> &middot; </span>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.SupportEmail))
+                {
+                  <span>Need help? <a href="mailto:@Model.SupportEmail" style="color:#4E4941;text-decoration:underline;">@Model.SupportEmail</a></span>
+                }
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
