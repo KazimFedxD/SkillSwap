@@ -301,13 +301,13 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 lg:hidden flex animate-fade-in">
           <div
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-surface border-r border-line shadow-2xl">
+          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-surface border-r border-line shadow-2xl animate-page-enter">
             {renderSidebarNav(true)}
           </aside>
         </div>
@@ -407,7 +407,7 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
                 </button>
 
                 {menuOpen && (
-                  <div className="absolute right-0 mt-2 w-60 rounded-xl border border-line bg-surface p-1.5 shadow-modal z-40">
+                  <div className="absolute right-0 mt-2 w-60 rounded-xl border border-line bg-surface p-1.5 shadow-modal z-40 animate-page-enter">
                     <div className="px-2.5 py-2 border-b border-line mb-1">
                       <p className="text-xs font-semibold text-ink truncate">@{user.username}</p>
                       <p className="text-[11px] text-ink-muted truncate">{user.email}</p>
@@ -491,7 +491,9 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
           tabIndex={-1}
           className="flex-1 w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:py-6 pb-24 lg:pb-8 focus:outline-none"
         >
-          <Outlet />
+          <div key={location.pathname} className="animate-page-enter">
+            <Outlet />
+          </div>
         </main>
       </div>
 

@@ -23,7 +23,7 @@ export function Card({
     <div
       className={`bg-surface/95 backdrop-blur-sm border border-line/90 rounded-2xl shadow-card ${
         hoverable
-          ? 'transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover hover:border-indigo-500/30 dark:hover:border-indigo-400/30'
+          ? 'transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 active:translate-y-0 hover:shadow-card-hover hover:border-indigo-500/35 dark:hover:border-indigo-400/35'
           : ''
       } ${paddingClasses[padding]} ${className}`}
       {...props}

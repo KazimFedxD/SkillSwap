@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -141,13 +141,18 @@ export function FavoursPage() {
     });
   }, [sortedFavours, roleFilter, statusTab, search, user]);
 
-  const renderCard = (fav: FavourResponse) => {
+  const renderCard = (fav: FavourResponse, idx: number) => {
     const isRequester = user?.id === fav.requesterId;
     const actionNeeded = isFavourActionNeeded(fav, user);
     const doneItems = fav.requestedItems.filter((i) => i.isCompleted).length;
 
     return (
-      <Link key={fav.id} to={`/favours/${fav.id}`} className="block group">
+      <Link
+        key={fav.id}
+        to={`/favours/${fav.id}`}
+        className="block group animate-stagger-in"
+        style={{ '--stagger': Math.min(idx, 8) } as CSSProperties}
+      >
         <Card
           hoverable
           className={`space-y-4 ${

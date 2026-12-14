@@ -446,6 +446,7 @@ export function SkillSwapNexus3D({
     nodes.forEach((nodeData) => {
       const nodeGroup = new THREE.Group();
       nodeGroup.position.set(...nodeData.position);
+      nodeGroup.userData.baseY = nodeData.position[1];
 
       const colorHex = new THREE.Color(nodeData.color).getHex();
       const sphereRadius = 0.36 + ((nodeData.proficiencyLevel - 1) / 4) * 0.16;
@@ -597,11 +598,18 @@ export function SkillSwapNexus3D({
     controls.maxPolarAngle = Math.PI / 1.65;
     controls.minPolarAngle = Math.PI / 7;
 
+    let isUserDragging = false;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.55;
+
     controls.addEventListener('start', () => {
+      isUserDragging = true;
+      controls.autoRotate = false;
       focusStateRef.current.active = false;
       renderer.domElement.style.cursor = 'grabbing';
     });
     controls.addEventListener('end', () => {
+      isUserDragging = false;
       renderer.domElement.style.cursor = 'grab';
     });
 
@@ -633,6 +641,20 @@ export function SkillSwapNexus3D({
     radarPlane.rotation.x = -Math.PI / 2;
     radarPlane.position.y = -3.15;
     scene.add(radarPlane);
+
+    // 1b. Expanding Holographic Radar Scan Wave on Floor
+    const radarWaveMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.45,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const radarWave = new THREE.Mesh(new THREE.RingGeometry(0.92, 1.0, 64), radarWaveMat);
+    radarWave.rotation.x = -Math.PI / 2;
+    radarWave.position.y = -3.12;
+    scene.add(radarWave);
 
     // 2. Multi-Part Central SkillSwap Core Assembly
     const centralGroup = new THREE.Group();
@@ -771,11 +793,29 @@ export function SkillSwapNexus3D({
 
     let particleLife = 0;
 
+    // 6b. Swap Shockwave Torus Ring
+    const shockwaveMat = new THREE.MeshBasicMaterial({
+      color: 0xa855f7,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const shockwaveMesh = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.045, 16, 80), shockwaveMat);
+    shockwaveMesh.rotation.x = Math.PI / 2.3;
+    shockwaveMesh.visible = false;
+    scene.add(shockwaveMesh);
+    let shockwaveLife = 0;
+
     triggerSwapAnimationRef.current = () => {
       soundFX.playSwapSimulation();
       setIsSwapping(true);
       particleLife = 1.0;
       particleMat.opacity = 1.0;
+      shockwaveLife = 1.0;
+      shockwaveMesh.visible = true;
+      shockwaveMesh.scale.set(0.8, 0.8, 0.8);
+      shockwaveMat.opacity = 0.95;
 
       const posAttr = particleGeo.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i < particleCount; i++) {
@@ -842,8 +882,9 @@ export function SkillSwapNexus3D({
       const elapsed = clock.getElapsedTime();
       const speed = speedRef.current;
 
-      // Rotate core & radar
+      // Rotate core, gentle breathing & radar pulse wave
       centralGroup.rotation.y += delta * 0.42 * speed;
+      centralGroup.position.y = Math.sin(elapsed * 0.9) * 0.09;
       coreMesh.rotation.x += delta * 0.25 * speed;
       cageMesh.rotation.y -= delta * 0.32 * speed;
       ring1.rotation.z += delta * 0.55 * speed;
@@ -851,6 +892,11 @@ export function SkillSwapNexus3D({
       shardBelt.rotation.y -= delta * 0.28 * speed;
       radarPlane.rotation.z += delta * 0.06 * speed;
       starField.rotation.y += delta * 0.025 * speed;
+
+      const waveProgress = (elapsed * 0.38 * speed) % 1;
+      const waveScale = 0.6 + waveProgress * 5.8;
+      radarWave.scale.set(waveScale, waveScale, 1);
+      radarWaveMat.opacity = (1 - waveProgress) * 0.36;
 
       if (coreLight.intensity > 5.0) {
         coreLight.intensity = THREE.MathUtils.damp(coreLight.intensity, 5.0, 5, delta);
@@ -866,8 +912,11 @@ export function SkillSwapNexus3D({
         }
       }
 
-      // Orbit satellites & float skill nodes gently
+      // Orbit satellites & gently levitate skill nodes
       nodeGroupsRef.current.forEach((grp, i) => {
+        const baseY = typeof grp.userData.baseY === 'number' ? grp.userData.baseY : grp.position.y;
+        grp.position.y = baseY + Math.sin(elapsed * 1.45 * speed + i * 0.85) * 0.12;
+
         const sat = grp.children[2];
         if (sat) {
           sat.rotation.y += delta * 2.2 * speed;
@@ -888,6 +937,19 @@ export function SkillSwapNexus3D({
         const pt = item.curve.getPoint(item.progress);
         item.mesh.position.copy(pt);
       });
+
+      // Animate swap shockwave torus
+      if (shockwaveLife > 0) {
+        shockwaveLife -= delta * 1.15;
+        const t = 1 - Math.max(0, shockwaveLife);
+        const s = 0.9 + t * 5.2;
+        shockwaveMesh.scale.set(s, s, s);
+        shockwaveMesh.rotation.z += delta * 1.4;
+        shockwaveMat.opacity = Math.max(0, shockwaveLife * 0.85);
+        if (shockwaveLife <= 0) {
+          shockwaveMesh.visible = false;
+        }
+      }
 
       // Animate particle burst
       if (particleLife > 0) {
@@ -920,6 +982,7 @@ export function SkillSwapNexus3D({
         _vec3.set(1.24, 1.24, 1.24);
         hitGroup.scale.lerp(_vec3, 0.16);
         domElement.style.cursor = 'pointer';
+        controls.autoRotate = false;
       } else {
         if (lastHoveredId !== null) {
           lastHoveredId = null;
@@ -927,7 +990,8 @@ export function SkillSwapNexus3D({
         }
         _vec3.set(1, 1, 1);
         nodeGroupsRef.current.forEach((grp) => grp.scale.lerp(_vec3, 0.12));
-        domElement.style.cursor = 'grab';
+        domElement.style.cursor = isUserDragging ? 'grabbing' : 'grab';
+        controls.autoRotate = !isUserDragging && !focusStateRef.current.active;
       }
 
       controls.update();
@@ -968,11 +1032,26 @@ export function SkillSwapNexus3D({
     resizeObserver?.observe(container);
     window.addEventListener('resize', handleResize);
 
+    const onContextLost = (event: Event) => {
+      event.preventDefault();
+      if (isSoftwareGl) clearTimeout(animId);
+      else cancelAnimationFrame(animId);
+    };
+
+    const onContextRestored = () => {
+      tick();
+    };
+
+    domElement.addEventListener('webglcontextlost', onContextLost, false);
+    domElement.addEventListener('webglcontextrestored', onContextRestored, false);
+
     return () => {
       resizeObserver?.disconnect();
       window.removeEventListener('resize', handleResize);
       domElement.removeEventListener('mousemove', onPointerMove);
       domElement.removeEventListener('click', onClick);
+      domElement.removeEventListener('webglcontextlost', onContextLost);
+      domElement.removeEventListener('webglcontextrestored', onContextRestored);
 
       if (isSoftwareGl) clearTimeout(animId);
       else cancelAnimationFrame(animId);

@@ -73,6 +73,24 @@ export function SplashIntro({ onRevealSite, onComplete }: SplashIntroProps) {
         }`}
       />
 
+      {/* Radial Hyper-Zoom Speed Streaks */}
+      {phase === 'zoom' && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, idx) => (
+            <div
+              key={deg}
+              className="absolute flex items-start justify-center w-1 h-72 sm:h-96"
+              style={{ transform: `rotate(${deg}deg)` }}
+            >
+              <span
+                className="w-[2px] h-28 sm:h-36 rounded-full bg-gradient-to-t from-transparent via-cyan-400/80 to-indigo-300 animate-zoom-streak origin-bottom"
+                style={{ animationDelay: `${idx * 35}ms` }}
+              />
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Dead-Center Logo + Orbital Dot Rig (zooms completely in before reveal) */}
       <div
         className={`relative flex items-center justify-center w-56 h-56 sm:w-64 sm:h-64 origin-center transition-all ${

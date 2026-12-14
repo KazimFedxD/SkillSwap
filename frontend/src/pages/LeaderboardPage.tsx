@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, Medal, RefreshCw, ShieldCheck, Tag, Trophy } from 'lucide-react';
 import {
@@ -155,7 +155,12 @@ export function LeaderboardPage() {
             const style = podiumStyles[idx] ?? podiumStyles[2];
             const isMe = user?.id === entry.userId;
             return (
-              <Link key={entry.userId} to={`/users/${entry.userId}`} className="block group">
+              <Link
+                key={entry.userId}
+                to={`/users/${entry.userId}`}
+                className="block group animate-stagger-in"
+                style={{ '--stagger': idx } as CSSProperties}
+              >
                 <Card hoverable className={`h-full space-y-4 ${style.ring}`}>
                   <div className="flex items-center justify-between gap-2">
                     <Badge

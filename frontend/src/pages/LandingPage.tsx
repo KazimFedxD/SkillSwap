@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { categoriesApi } from '../api/categories';
 import { usersApi } from '../api/users';
-import { Avatar, Badge, Button, Card, RatingStars, Skeleton } from '../components/ui';
+import { Avatar, Badge, Button, Card, RatingStars, RevealOnScroll, Skeleton } from '../components/ui';
 import { SkillSwapLogo } from '../components/ui/SkillSwapLogo';
 import { SkillSwapNexus3D } from '../components/3d/SkillSwapNexus3D';
 import { Universe3DModal } from '../components/modals/Universe3DModal';
@@ -98,8 +98,11 @@ export function LandingPage() {
       {/* Hero Section with Ambient Glows */}
       <section className="relative overflow-hidden border-b border-line bg-grid-pattern py-10 sm:py-20 lg:py-24">
         {/* Vibrant Ambient Glow Orbs */}
-        <div className="absolute top-10 left-1/4 -translate-x-1/2 h-80 w-80 rounded-full bg-gradient-to-tr from-indigo-500/25 via-purple-500/20 to-pink-500/10 blur-3xl pointer-events-none animate-pulse-glow" />
-        <div className="absolute top-20 right-10 h-96 w-96 rounded-full bg-gradient-to-bl from-cyan-500/20 via-emerald-500/15 to-indigo-500/20 blur-3xl pointer-events-none" />
+        <div className="absolute top-10 left-1/4 -translate-x-1/2 h-80 w-80 rounded-full bg-gradient-to-tr from-indigo-500/25 via-purple-500/20 to-pink-500/10 blur-3xl pointer-events-none animate-aurora-drift" />
+        <div
+          className="absolute top-20 right-10 h-96 w-96 rounded-full bg-gradient-to-bl from-cyan-500/20 via-emerald-500/15 to-indigo-500/20 blur-3xl pointer-events-none animate-aurora-drift"
+          style={{ animationDelay: '-5s' }}
+        />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -193,8 +196,9 @@ export function LandingPage() {
             </div>
 
             {/* 3D Interactive Nexus Viewport */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative rounded-3xl p-1 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 shadow-2xl shadow-indigo-500/25">
+            <div className="lg:col-span-6 relative group/nexus">
+              <div className="pointer-events-none absolute -inset-3 rounded-[28px] bg-gradient-to-tr from-indigo-500/25 via-purple-500/20 to-cyan-500/25 blur-2xl opacity-75 group-hover/nexus:opacity-100 transition-opacity duration-500" />
+              <div className="relative rounded-3xl p-1 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 shadow-2xl shadow-indigo-500/25 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/nexus:-translate-y-0.5">
                 <div className="relative rounded-[22px] overflow-hidden bg-slate-950">
                   <SkillSwapNexus3D className="h-[360px] sm:h-[440px] lg:h-[490px]" />
                   <div className="absolute top-3.5 right-[5.5rem] z-20">
@@ -215,7 +219,7 @@ export function LandingPage() {
 
           {/* Dual-Balance Settlement Engine Specimen Showcase */}
           <div className="mt-16 pt-12 border-t border-line/60">
-            <div className="max-w-2xl mx-auto text-center mb-8">
+            <RevealOnScroll className="max-w-2xl mx-auto text-center mb-8">
               <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                 Transparent Tokenomics
               </span>
@@ -225,49 +229,53 @@ export function LandingPage() {
               <p className="mt-1.5 text-sm text-ink-secondary">
                 Spendable barter liquidity separated from immutable peer reputation.
               </p>
-            </div>
+            </RevealOnScroll>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
               {/* Direct Skill Exchange */}
-              <div className="rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/50 via-surface to-purple-50/30 dark:border-indigo-500/30 dark:bg-indigo-500/10 p-5 space-y-3 shadow-card hover:border-indigo-500/50 transition-all">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs">
-                      <ArrowLeftRight className="h-4.5 w-4.5" />
+              <RevealOnScroll delayMs={60}>
+                <div className="group h-full rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/50 via-surface to-purple-50/30 dark:border-indigo-500/30 dark:bg-indigo-500/10 p-5 space-y-3 shadow-card hover:border-indigo-500/50 hover:-translate-y-1 hover:shadow-card-hover transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+                        <ArrowLeftRight className="h-4.5 w-4.5" />
+                      </div>
+                      <div>
+                        <span className="text-sm font-bold text-ink">Direct Skill Exchange</span>
+                        <span className="block text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">Bilateral Peer Barter</span>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-sm font-bold text-ink">Direct Skill Exchange</span>
-                      <span className="block text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">Bilateral Peer Barter</span>
-                    </div>
+                    <Badge variant="indigo">1.0&times; FP &amp; REP</Badge>
                   </div>
-                  <Badge variant="indigo">1.0&times; FP &amp; REP</Badge>
+                  <p className="text-xs text-ink-secondary leading-relaxed">
+                    Two-sided barter with counter-offers, deliverable milestones, AI proof completeness scoring (&ge;50% gate), and independent partial refutation.
+                  </p>
                 </div>
-                <p className="text-xs text-ink-secondary leading-relaxed">
-                  Two-sided barter with counter-offers, deliverable milestones, AI proof completeness scoring (&ge;50% gate), and independent partial refutation.
-                </p>
-              </div>
+              </RevealOnScroll>
 
               {/* Escrowed Favour */}
-              <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/60 via-surface to-orange-50/40 dark:border-amber-500/30 dark:bg-amber-500/10 p-5 space-y-3 shadow-card hover:border-amber-500/50 transition-all">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500 text-white shadow-xs">
-                      <HandCoins className="h-4.5 w-4.5" />
+              <RevealOnScroll delayMs={140}>
+                <div className="group h-full rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/60 via-surface to-orange-50/40 dark:border-amber-500/30 dark:bg-amber-500/10 p-5 space-y-3 shadow-card hover:border-amber-500/50 hover:-translate-y-1 hover:shadow-card-hover transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500 text-white shadow-xs transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                        <HandCoins className="h-4.5 w-4.5" />
+                      </div>
+                      <div>
+                        <span className="text-sm font-bold text-ink">Escrowed Favour</span>
+                        <span className="block text-[11px] text-amber-600 dark:text-amber-400 font-medium">One-Sided Bounty</span>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-sm font-bold text-ink">Escrowed Favour</span>
-                      <span className="block text-[11px] text-amber-600 dark:text-amber-400 font-medium">One-Sided Bounty</span>
+                    <div className="flex items-center gap-1.5">
+                      <Badge variant="amber">1.5&times; FP</Badge>
+                      <Badge variant="emerald">2.0&times; REP</Badge>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <Badge variant="amber">1.5&times; FP</Badge>
-                    <Badge variant="emerald">2.0&times; REP</Badge>
-                  </div>
+                  <p className="text-xs text-ink-secondary leading-relaxed">
+                    Preview AI valuation in a free Draft, add optional bonus points, escrow from your wallet, and reward providers with boosted multipliers.
+                  </p>
                 </div>
-                <p className="text-xs text-ink-secondary leading-relaxed">
-                  Preview AI valuation in a free Draft, add optional bonus points, escrow from your wallet, and reward providers with boosted multipliers.
-                </p>
-              </div>
+              </RevealOnScroll>
             </div>
           </div>
         </div>
@@ -275,7 +283,7 @@ export function LandingPage() {
 
       {/* 4 Pillars */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
-        <div className="max-w-2xl mb-12">
+        <RevealOnScroll className="max-w-2xl mb-12">
           <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
             How SkillSwap Works
           </p>
@@ -285,7 +293,7 @@ export function LandingPage() {
           <p className="mt-2 text-sm text-ink-secondary">
             Structured bartering mechanics engineered with cryptographic transparency and AI quality gates.
           </p>
-        </div>
+        </RevealOnScroll>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
@@ -313,18 +321,20 @@ export function LandingPage() {
               title: 'Verified Portfolios',
               body: 'Every settled Exchange and provided Favour publishes directly to your public profile with AI completeness scores, summaries, and proof links.',
             },
-          ].map((pillar) => {
+          ].map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
-              <Card key={pillar.title} hoverable className="space-y-4 p-6">
-                <div
-                  className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${pillar.gradient} text-white shadow-md shadow-indigo-500/20`}
-                >
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h3 className="text-base font-bold text-ink">{pillar.title}</h3>
-                <p className="text-xs text-ink-secondary leading-relaxed">{pillar.body}</p>
-              </Card>
+              <RevealOnScroll key={pillar.title} delayMs={idx * 75}>
+                <Card hoverable className="group h-full space-y-4 p-6">
+                  <div
+                    className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${pillar.gradient} text-white shadow-md shadow-indigo-500/20 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:rotate-3`}
+                  >
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-base font-bold text-ink">{pillar.title}</h3>
+                  <p className="text-xs text-ink-secondary leading-relaxed">{pillar.body}</p>
+                </Card>
+              </RevealOnScroll>
             );
           })}
         </div>
@@ -333,7 +343,7 @@ export function LandingPage() {
       {/* Live Community Leaderboard Preview */}
       <section className="border-t border-line bg-surface/40 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <RevealOnScroll className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                 Live Community Pulse
@@ -347,7 +357,7 @@ export function LandingPage() {
                 View Full Leaderboard
               </Button>
             </Link>
-          </div>
+          </RevealOnScroll>
 
           {leaderboardQuery.isLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -361,44 +371,46 @@ export function LandingPage() {
             </div>
           ) : topContributors.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {topContributors.map((entry) => (
-                <Link key={entry.userId} to={`/users/${entry.userId}`} className="block group">
-                  <Card hoverable className="h-full space-y-4 p-6 border-line/80 group-hover:border-indigo-500/40">
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge
-                        variant={entry.rank === 1 ? 'amber' : entry.rank === 2 ? 'slate' : 'indigo'}
-                        icon={<Trophy className="h-3 w-3" />}
-                      >
-                        Rank #{entry.rank}
-                      </Badge>
-                      {entry.primaryCategory && (
-                        <Badge variant="purple">{entry.primaryCategory}</Badge>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-3.5">
-                      <Avatar name={entry.username} size="md" />
-                      <div className="min-w-0">
-                        <p className="text-base font-bold text-ink group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
-                          @{entry.username}
-                        </p>
-                        <RatingStars
-                          value={entry.rating}
-                          size="sm"
-                          showValue
-                          count={entry.ratingCount}
-                        />
+              {topContributors.map((entry, idx) => (
+                <RevealOnScroll key={entry.userId} delayMs={idx * 80}>
+                  <Link to={`/users/${entry.userId}`} className="block group h-full">
+                    <Card hoverable className="h-full space-y-4 p-6 border-line/80 group-hover:border-indigo-500/40">
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge
+                          variant={entry.rank === 1 ? 'amber' : entry.rank === 2 ? 'slate' : 'indigo'}
+                          icon={<Trophy className="h-3 w-3" />}
+                        >
+                          Rank #{entry.rank}
+                        </Badge>
+                        {entry.primaryCategory && (
+                          <Badge variant="purple">{entry.primaryCategory}</Badge>
+                        )}
                       </div>
-                    </div>
-                    <div className="flex items-center justify-between border-t border-line/80 pt-3 text-xs">
-                      <span className="font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
-                        {formatPoints(entry.reputationScore, 'REP')}
-                      </span>
-                      <span className="font-mono tabular-nums text-ink-muted">
-                        {entry.completedTasksCount} verified trades
-                      </span>
-                    </div>
-                  </Card>
-                </Link>
+                      <div className="flex items-center gap-3.5">
+                        <Avatar name={entry.username} size="md" />
+                        <div className="min-w-0">
+                          <p className="text-base font-bold text-ink group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+                            @{entry.username}
+                          </p>
+                          <RatingStars
+                            value={entry.rating}
+                            size="sm"
+                            showValue
+                            count={entry.ratingCount}
+                          />
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between border-t border-line/80 pt-3 text-xs">
+                        <span className="font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
+                          {formatPoints(entry.reputationScore, 'REP')}
+                        </span>
+                        <span className="font-mono tabular-nums text-ink-muted">
+                          {entry.completedTasksCount} verified trades
+                        </span>
+                      </div>
+                    </Card>
+                  </Link>
+                </RevealOnScroll>
               ))}
             </div>
           ) : (

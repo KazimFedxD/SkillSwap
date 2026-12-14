@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeftRight,
@@ -136,7 +136,7 @@ export function ExchangesPage() {
     });
   }, [sortedExchanges, roleFilter, statusTab, search, user?.id]);
 
-  const renderExchangeCard = (ex: ExchangeResponse) => {
+  const renderExchangeCard = (ex: ExchangeResponse, idx: number) => {
     const isOfferor = user?.id === ex.offerorId;
     const partnerUsername = isOfferor ? ex.offereeUsername : ex.offerorUsername;
     const actionNeeded = isExchangeActionNeeded(ex, user?.id);
@@ -145,7 +145,12 @@ export function ExchangesPage() {
     const requestedDone = ex.requestedItems.filter((i) => i.isCompleted).length;
 
     return (
-      <Link key={ex.id} to={`/exchanges/${ex.id}`} className="block group">
+      <Link
+        key={ex.id}
+        to={`/exchanges/${ex.id}`}
+        className="block group animate-stagger-in"
+        style={{ '--stagger': Math.min(idx, 8) } as CSSProperties}
+      >
         <Card
           hoverable
           className={`space-y-4 ${

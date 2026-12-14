@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeftRight,
@@ -479,13 +479,14 @@ export function MarketplacePage() {
             />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {skills.map((skill) => {
+              {skills.map((skill, idx) => {
                 const isMine = Boolean(user && user.id === skill.userId);
                 return (
                   <Card
                     key={skill.id}
                     hoverable
-                    className="flex flex-col justify-between gap-4"
+                    className="flex flex-col justify-between gap-4 animate-stagger-in"
+                    style={{ '--stagger': Math.min(idx, 8) } as CSSProperties}
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
@@ -765,10 +766,15 @@ export function MarketplacePage() {
                 matching {matchedUsers.length === 1 ? 'member' : 'members'}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {matchedUsers.map((member) => {
+                {matchedUsers.map((member, idx) => {
                   const isSelf = user?.id === member.id;
                   return (
-                    <Card key={member.id} hoverable className="flex flex-col justify-between gap-4">
+                    <Card
+                      key={member.id}
+                      hoverable
+                      className="flex flex-col justify-between gap-4 animate-stagger-in"
+                      style={{ '--stagger': Math.min(idx, 8) } as CSSProperties}
+                    >
                       <div className="flex items-center gap-3">
                         <Avatar name={member.username} size="md" />
                         <div className="min-w-0">
