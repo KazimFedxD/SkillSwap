@@ -15,6 +15,7 @@ import {
   Plus,
   RefreshCw,
   Shield,
+  Sparkles,
   Sun,
   Trophy,
   User,
@@ -27,7 +28,9 @@ import { useTheme } from '../../context/ThemeContext';
 import { Avatar } from '../ui/Avatar';
 import { Button } from '../ui/Button';
 import { Tooltip } from '../ui/Tooltip';
+import { SkillSwapLogo } from '../ui/SkillSwapLogo';
 import { DualBalanceHud } from './DualBalanceHud';
+import { Universe3DModal } from '../modals/Universe3DModal';
 
 interface NavItem {
   to: string;
@@ -95,6 +98,7 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [universeOpen, setUniverseOpen] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -165,21 +169,9 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
       >
         <Link
           to={isAuthenticated ? '/marketplace' : '/'}
-          className="flex items-center gap-2.5 min-w-0 group"
+          className="min-w-0"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center relative rounded-md bg-slate-950 text-[#f6f2ea] dark:bg-[#f3ede2] dark:text-slate-950 after:absolute after:-top-1 after:-right-1 after:h-2.5 after:w-2.5 after:rounded-full after:bg-indigo-600 after:border-2 after:border-canvas">
-            <ArrowLeftRight className="h-4 w-4" />
-          </div>
-          {(!collapsed || isMobile) && (
-            <div className="min-w-0">
-              <span className="block font-display text-base font-semibold tracking-tight text-ink leading-none">
-                SkillSwap
-              </span>
-              <span className="block text-[10px] font-medium text-ink-muted mt-0.5">
-                Peer Skill Ledger
-              </span>
-            </div>
-          )}
+          <SkillSwapLogo size={32} showText={!collapsed || isMobile} />
         </Link>
         {isMobile ? (
           <button
@@ -217,14 +209,14 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
                   <li key={item.to}>
                     <NavLink
                       to={item.to}
-                      title={collapsed && !isMobile ? item.label : undefined}
+                      onClick={() => isMobile && setMobileOpen(false)}
                       className={({ isActive }) =>
-                        `flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
+                        `flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 ${
                           collapsed && !isMobile ? 'justify-center' : ''
                         } ${
                           isActive
-                            ? 'bg-slate-950 text-[#f6f2ea] shadow-sm dark:bg-[#f3ede2] dark:text-slate-950'
-                            : 'text-ink-secondary hover:text-ink hover:bg-subtle'
+                            ? 'bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25 font-semibold -translate-y-px'
+                            : 'text-ink-secondary hover:text-ink hover:bg-subtle/80 hover:translate-x-0.5'
                         }`
                       }
                     >
@@ -300,8 +292,8 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
       </a>
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 z-30 border-r-[1.5px] border-line-strong bg-canvas transition-all duration-200 ${
-          collapsed ? 'lg:w-[68px]' : 'lg:w-60'
+        className={`hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 z-30 border-r border-line bg-surface/90 backdrop-blur-xl transition-all duration-200 ${
+          collapsed ? 'lg:w-[68px]' : 'lg:w-64'
         }`}
       >
         {renderSidebarNav(false)}
@@ -311,11 +303,11 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-950/60"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-canvas border-r-[1.5px] border-line-strong shadow-modal">
+          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-surface border-r border-line shadow-2xl">
             {renderSidebarNav(true)}
           </aside>
         </div>
@@ -324,17 +316,17 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
       {/* Main Content Area */}
       <div
         className={`flex-1 flex flex-col min-w-0 transition-all duration-200 ${
-          collapsed ? 'lg:pl-[68px]' : 'lg:pl-60'
+          collapsed ? 'lg:pl-[68px]' : 'lg:pl-64'
         }`}
       >
-        {/* Sticky Topbar */}
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b-[1.5px] border-line-strong bg-canvas/90 backdrop-blur-md px-4 sm:px-6">
-          <div className="flex items-center gap-2.5 min-w-0">
+        {/* Sticky Topbar (compact h-14 on mobile) */}
+        <header className="sticky top-0 z-20 flex h-14 sm:h-16 items-center justify-between gap-2 sm:gap-3 border-b border-line bg-surface/85 backdrop-blur-xl px-3 sm:px-6">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden rounded-lg p-1.5 text-ink-secondary hover:text-ink hover:bg-subtle"
+              className="lg:hidden flex h-10 w-10 items-center justify-center rounded-xl text-ink-secondary hover:text-ink hover:bg-subtle shrink-0"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -360,7 +352,7 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
                 type="button"
                 onClick={handleGlobalSync}
                 aria-label="Sync data from server"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink hover:bg-subtle transition-colors"
+                className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink hover:bg-subtle transition-colors"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${syncing ? 'animate-spin text-indigo-600' : ''}`} />
               </button>
@@ -371,9 +363,21 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
                 type="button"
                 onClick={cycleTheme}
                 aria-label={`Switch theme (current: ${preference})`}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink hover:bg-subtle transition-colors"
+                className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink hover:bg-subtle transition-colors"
               >
                 <ThemeIcon className="h-3.5 w-3.5" />
+              </button>
+            </Tooltip>
+
+            <Tooltip content="Explore the 3D SkillSwap Galaxy & Barter Matrix">
+              <button
+                type="button"
+                onClick={() => setUniverseOpen(true)}
+                aria-label="Open 3D Universe Explorer"
+                className="inline-flex items-center gap-1.5 h-9 sm:h-8 px-2.5 rounded-xl border border-indigo-500/30 bg-gradient-to-r from-indigo-500/15 via-purple-500/15 to-pink-500/15 text-indigo-600 dark:text-indigo-400 font-bold text-xs hover:border-indigo-500/60 hover:scale-105 active:scale-95 transition-all shadow-sm"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-pink-500 animate-spin" style={{ animationDuration: '4s' }} />
+                <span className="hidden sm:inline">3D Nexus</span>
               </button>
             </Tooltip>
 
@@ -451,10 +455,10 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
               </div>
             ) : (
               <div className="flex items-center gap-1.5">
-                <Button size="sm" variant="ghost" onClick={() => navigate('/login')}>
+                <Button size="sm" variant="ghost" onClick={() => navigate('/login')} className="px-2 sm:px-3">
                   Log in
                 </Button>
-                <Button size="sm" variant="primary" onClick={() => navigate('/register')}>
+                <Button size="sm" variant="primary" onClick={() => navigate('/register')} className="whitespace-nowrap">
                   Get Started
                 </Button>
               </div>
@@ -462,9 +466,9 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
           </div>
         </header>
 
-        {/* Mobile Dual Balance Strip */}
+        {/* Mobile Non-Sticky Dual Balance Bar */}
         {isAuthenticated && user && (
-          <div className="md:hidden flex items-center justify-between gap-2 border-b border-line bg-surface/80 px-4 py-2">
+          <div className="md:hidden flex items-center justify-between gap-2 border-b border-line bg-surface/65 px-3.5 py-2">
             <DualBalanceHud
               favourPoints={user.favourPoints}
               reputationScore={user.reputationScore}
@@ -481,11 +485,126 @@ export function AppShell({ onOpenCreateSkill }: AppShellProps) {
           </div>
         )}
 
-        {/* Page Outlet */}
-        <main id="main-content" tabIndex={-1} className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 focus:outline-none">
+        {/* Page Outlet (bottom clearance for Mobile Thumb Bar) */}
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:py-6 pb-24 lg:pb-8 focus:outline-none"
+        >
           <Outlet />
         </main>
       </div>
+
+      {/* Fixed Mobile Thumb-Zone Bottom Tab Bar */}
+      <nav
+        aria-label="Mobile bottom navigation"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-surface/92 backdrop-blur-xl pb-safe"
+      >
+        {isAuthenticated ? (
+          <div className="grid grid-cols-5 items-center h-14 px-1">
+            <NavLink
+              to="/marketplace"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
+                  isActive ? 'text-indigo-600 dark:text-cyan-400 font-bold' : 'text-ink-muted hover:text-ink'
+                }`
+              }
+            >
+              <Compass className="h-5 w-5" />
+              <span>Market</span>
+            </NavLink>
+            <NavLink
+              to="/exchanges"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
+                  isActive ? 'text-indigo-600 dark:text-cyan-400 font-bold' : 'text-ink-muted hover:text-ink'
+                }`
+              }
+            >
+              <ArrowLeftRight className="h-5 w-5" />
+              <span>Swaps</span>
+            </NavLink>
+            <div className="flex items-center justify-center">
+              <button
+                type="button"
+                onClick={handleListSkillClick}
+                aria-label="List a new skill"
+                className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/30 active:scale-95 transition-transform"
+              >
+                <Plus className="h-5 w-5" />
+              </button>
+            </div>
+            <NavLink
+              to="/favours"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
+                  isActive ? 'text-indigo-600 dark:text-cyan-400 font-bold' : 'text-ink-muted hover:text-ink'
+                }`
+              }
+            >
+              <HandCoins className="h-5 w-5" />
+              <span>Favours</span>
+            </NavLink>
+            <NavLink
+              to="/profile"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
+                  isActive ? 'text-indigo-600 dark:text-cyan-400 font-bold' : 'text-ink-muted hover:text-ink'
+                }`
+              }
+            >
+              <User className="h-5 w-5" />
+              <span>Profile</span>
+            </NavLink>
+          </div>
+        ) : (
+          <div className="grid grid-cols-4 items-center h-14 px-1">
+            <NavLink
+              to="/marketplace"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
+                  isActive ? 'text-indigo-600 dark:text-cyan-400 font-bold' : 'text-ink-muted hover:text-ink'
+                }`
+              }
+            >
+              <Compass className="h-5 w-5" />
+              <span>Market</span>
+            </NavLink>
+            <NavLink
+              to="/leaderboard"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
+                  isActive ? 'text-indigo-600 dark:text-cyan-400 font-bold' : 'text-ink-muted hover:text-ink'
+                }`
+              }
+            >
+              <Trophy className="h-5 w-5" />
+              <span>Ranks</span>
+            </NavLink>
+            <button
+              type="button"
+              onClick={() => setUniverseOpen(true)}
+              className="flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium text-indigo-600 dark:text-cyan-400"
+            >
+              <Sparkles className="h-5 w-5" />
+              <span>3D Nexus</span>
+            </button>
+            <NavLink
+              to="/login"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
+                  isActive ? 'text-indigo-600 dark:text-cyan-400 font-bold' : 'text-ink-muted hover:text-ink'
+                }`
+              }
+            >
+              <User className="h-5 w-5" />
+              <span>Sign In</span>
+            </NavLink>
+          </div>
+        )}
+      </nav>
+
+      <Universe3DModal isOpen={universeOpen} onClose={() => setUniverseOpen(false)} />
     </div>
   );
 }

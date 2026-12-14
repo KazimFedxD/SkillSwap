@@ -14,3 +14,5 @@ export * from './Stepper';
 export * from './Tabs';
 export * from './Textarea';
 export * from './Tooltip';
+export * from './SkillSwapLogo';
+export * from './SplashIntro';

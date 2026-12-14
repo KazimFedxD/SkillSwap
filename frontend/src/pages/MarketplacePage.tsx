@@ -8,6 +8,7 @@ import {
   Plus,
   RotateCcw,
   Search,
+  SlidersHorizontal,
   Sparkles,
   Tag,
   UserSearch,
@@ -55,6 +56,7 @@ export function MarketplacePage() {
   const [minProficiency, setMinProficiency] = useState<number>(1.0);
   const [maxProficiency, setMaxProficiency] = useState<number>(5.0);
   const [ownerEmail, setOwnerEmail] = useState('');
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   // Multi-Skill Partner Finder state
   const [tagInput, setTagInput] = useState('');
@@ -234,32 +236,49 @@ export function MarketplacePage() {
 
       {mode === 'browse' ? (
         <>
-          {/* Sticky Filter Toolbar */}
-          <Card padding="md" className="sticky top-[68px] z-10 space-y-4 backdrop-blur-md bg-surface/95">
+          {/* Filter Toolbar (sticky on desktop only so mobile scrolling stays unobstructed) */}
+          <Card padding="md" className="lg:sticky lg:top-[76px] z-10 space-y-3 sm:space-y-4 backdrop-blur-md bg-surface/95">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-              <div className="lg:col-span-5">
-                <Input
-                  placeholder="Search skills by name or description..."
-                  value={searchInput}
-                  onChange={(e) => setSearchInput(e.target.value)}
-                  leftIcon={<Search className="h-4 w-4" />}
-                  rightElement={
-                    searchInput ? (
-                      <button
-                        type="button"
-                        onClick={() => setSearchInput('')}
-                        aria-label="Clear search"
-                        className="p-1 text-ink-muted hover:text-ink"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    ) : undefined
-                  }
-                />
+              <div className="lg:col-span-5 flex items-center gap-2">
+                <div className="flex-1 min-w-0">
+                  <Input
+                    placeholder="Search skills by name or description..."
+                    value={searchInput}
+                    onChange={(e) => setSearchInput(e.target.value)}
+                    leftIcon={<Search className="h-4 w-4" />}
+                    rightElement={
+                      searchInput ? (
+                        <button
+                          type="button"
+                          onClick={() => setSearchInput('')}
+                          aria-label="Clear search"
+                          className="p-1 text-ink-muted hover:text-ink"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      ) : undefined
+                    }
+                  />
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={showMobileFilters || hasActiveFilters ? 'primary' : 'outline'}
+                  onClick={() => setShowMobileFilters((v) => !v)}
+                  aria-expanded={showMobileFilters}
+                  className="sm:hidden shrink-0 h-9 px-2.5"
+                  leftIcon={<SlidersHorizontal className="h-3.5 w-3.5" />}
+                >
+                  Filters
+                </Button>
               </div>
 
               {/* ListingType + Proficiency Row */}
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div
+                className={`lg:col-span-7 ${
+                  showMobileFilters ? 'grid' : 'hidden sm:grid'
+                } grid-cols-1 sm:grid-cols-12 gap-3 items-center`}
+              >
                 <div className="sm:col-span-6">
                   <div
                     role="group"
@@ -372,7 +391,11 @@ export function MarketplacePage() {
                 )}
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div
+                className={`${
+                  showMobileFilters ? 'flex' : 'hidden sm:flex'
+                } items-center gap-2 shrink-0`}
+              >
                 <input
                   type="email"
                   placeholder="Filter by owner email..."

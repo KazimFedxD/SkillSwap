@@ -2,63 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-/* "Barter Ledger" theme tokens — paper, ink, terracotta. */
+/* SkillSwap Vibrant Cyber-Modern Theme Tokens */
 :root {
-  --bg-canvas: #f6f2ea;
-  --bg-card: #fcfaf5;
-  --bg-subtle: #ece5d7;
-  --bg-canvas-rgb: 246 242 234;
-  --bg-card-rgb: 252 250 245;
-  --bg-subtle-rgb: 236 229 215;
+  --bg-canvas: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-canvas-rgb: 248 250 252;
+  --bg-card-rgb: 255 255 255;
+  --bg-subtle-rgb: 241 245 249;
   --bg-input-focus: #ffffff;
-  --border-subtle: rgba(22, 21, 19, 0.14);
-  --border-strong: #161513;
-  --border-strong-rgb: 22 21 19;
-  --shadow-color: #161513;
-  --text-primary: #161513;
-  --text-secondary: #4e4941;
-  --text-muted: #766f64;
-  --brand-primary: #d94e28;
-  --brand-primary-hover: #bf3e1b;
-  --wallet-amber: #a86d14;
-  --rep-emerald: #1e5e45;
-  --danger-rose: #b42318;
-  --skeleton-from: #ece5d7;
-  --skeleton-mid: #e3dccd;
-  --grain-opacity: 0.032;
-  --grid-line: rgba(22, 21, 19, 0.055);
+  --border-subtle: rgba(226, 232, 240, 0.9);
+  --border-strong: rgba(99, 102, 241, 0.25);
+  --border-strong-rgb: 99 102 241;
+  --shadow-color: rgba(15, 23, 42, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --brand-primary: #6366f1;
+  --brand-primary-hover: #4f46e5;
+  --wallet-amber: #f59e0b;
+  --rep-emerald: #10b981;
+  --danger-rose: #f43f5e;
+  --skeleton-from: #f1f5f9;
+  --skeleton-mid: #e2e8f0;
+  --grid-line: rgba(99, 102, 241, 0.04);
 }
 
 :root[data-theme='dark'] {
-  --bg-canvas: #131210;
-  --bg-card: #1c1a17;
-  --bg-subtle: #26231f;
-  --bg-canvas-rgb: 19 18 16;
-  --bg-card-rgb: 28 26 23;
-  --bg-subtle-rgb: 38 35 31;
-  --bg-input-focus: #24211d;
-  --border-subtle: rgba(243, 237, 226, 0.12);
-  --border-strong: #4a443c;
-  --border-strong-rgb: 74 68 60;
-  --shadow-color: #050504;
-  --text-primary: #f3ede2;
-  --text-secondary: #bdb5a7;
-  --text-muted: #8f877a;
-  --brand-primary: #f0744f;
-  --brand-primary-hover: #f58a6a;
-  --wallet-amber: #e6aa3e;
-  --rep-emerald: #52b788;
-  --danger-rose: #f97066;
-  --skeleton-from: #26231f;
-  --skeleton-mid: #2e2b27;
-  --grain-opacity: 0.045;
-  --grid-line: rgba(243, 237, 226, 0.045);
+  --bg-canvas: #040712;
+  --bg-card: #0a1020;
+  --bg-subtle: #111b33;
+  --bg-canvas-rgb: 4 7 18;
+  --bg-card-rgb: 10 16 32;
+  --bg-subtle-rgb: 17 27 51;
+  --bg-input-focus: #0e162b;
+  --border-subtle: rgba(56, 189, 248, 0.16);
+  --border-strong: rgba(129, 140, 248, 0.45);
+  --border-strong-rgb: 56 189 248;
+  --shadow-color: rgba(0, 0, 0, 0.75);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --brand-primary: #38bdf8;
+  --brand-primary-hover: #6366f1;
+  --wallet-amber: #fbbf24;
+  --rep-emerald: #34d399;
+  --danger-rose: #fb7185;
+  --skeleton-from: #0f172a;
+  --skeleton-mid: #1e293b;
+  --grid-line: rgba(56, 189, 248, 0.065);
 }
 
 @layer base {
   html {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -66,28 +65,36 @@
     color: var(--text-primary);
     min-height: 100vh;
     line-height: 1.55;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  /* Tactile archival paper grain */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  :root[data-theme='dark'] body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 85% 10%, rgba(6, 182, 212, 0.14), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 50% 110%, rgba(236, 72, 153, 0.12), transparent 60%),
+      linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    background-attachment: fixed;
   }
 
   h1,
   h2,
   h3 {
-    font-family: Fraunces, Georgia, serif;
-    letter-spacing: -0.02em;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
+    font-weight: 700;
   }
 
   ::selection {
-    background: rgba(217, 78, 40, 0.22);
+    background: rgba(99, 102, 241, 0.25);
     color: inherit;
   }
 
@@ -102,12 +109,12 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Faint ledger drafting lines */
+  /* Vibrant modern cyber-grid background */
   .bg-grid-pattern {
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 28px 28px;
+    background-size: 32px 32px;
   }
 
   .skeleton-shimmer {
@@ -127,5 +134,260 @@
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-float {
+    animation: floatSlow 5s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  .glass-card {
+    background: rgba(var(--bg-card-rgb), 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-subtle);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 35px -10px rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.35);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-text-amber {
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 50%, #ef4444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-text-emerald {
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @keyframes orbitClockwise {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes orbitCounterClockwise {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes splashRingExpand {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    30% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+
+  .animate-orbit-slow {
+    animation: orbitClockwise 8s linear infinite;
+  }
+
+  .animate-orbit-medium {
+    animation: orbitClockwise 3.6s linear infinite;
+  }
+
+  .animate-orbit-fast {
+    animation: orbitClockwise 1.6s linear infinite;
+  }
+
+  .animate-orbit-reverse {
+    animation: orbitCounterClockwise 5s linear infinite;
+  }
+
+  .animate-splash-ring {
+    animation: splashRingExpand 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  /* 3D Swap Card Flip & Cyber Scan Utilities */
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  @keyframes cyberSpinEnter {
+    0% {
+      opacity: 0;
+      transform: perspective(1000px) rotateY(-190deg) rotateX(12deg) scale(0.72);
+    }
+    60% {
+      opacity: 1;
+      transform: perspective(1000px) rotateY(14deg) rotateX(-4deg) scale(1.03);
+    }
+    100% {
+      opacity: 1;
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1);
+    }
+  }
+
+  @keyframes cyberScanSweep {
+    0% {
+      top: 4%;
+      opacity: 0.25;
+    }
+    50% {
+      top: 92%;
+      opacity: 1;
+    }
+    100% {
+      top: 4%;
+      opacity: 0.25;
+    }
+  }
+
+  @keyframes cyberShimmerLine {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(200%);
+    }
+  }
+
+  .animate-cyber-spin-in {
+    animation: cyberSpinEnter 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-cyber-scan {
+    animation: cyberScanSweep 1.3s ease-in-out infinite;
+  }
+
+  .animate-cyber-shimmer {
+    animation: cyberShimmerLine 2.2s linear infinite;
+  }
+
+  @keyframes magicTextToCore {
+    0% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0px);
+      letter-spacing: 0em;
+    }
+    55% {
+      opacity: 0.7;
+      transform: scale(0.55) translateY(-2px);
+      filter: blur(2px);
+      letter-spacing: 0.14em;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.15) rotate(18deg);
+      filter: blur(8px);
+      letter-spacing: 0.3em;
+    }
+  }
+
+  @keyframes magicLogoConvergeVanish {
+    0% {
+      opacity: 0;
+      transform: scale(0.35) rotate(-45deg);
+      filter: blur(6px);
+    }
+    38% {
+      opacity: 1;
+      transform: scale(1.18) rotate(0deg);
+      filter: blur(0px);
+    }
+    64% {
+      opacity: 1;
+      transform: scale(1.04) rotate(16deg);
+      filter: blur(0px);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.12) rotate(190deg);
+      filter: blur(10px);
+    }
+  }
+
+  @keyframes magicRingPop {
+    0% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    40% {
+      opacity: 0.9;
+      transform: scale(1.25);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.1);
+    }
+  }
+
+  .animate-magic-text-out {
+    animation: magicTextToCore 0.36s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-magic-logo-vanish {
+    animation: magicLogoConvergeVanish 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-magic-ring-pop {
+    animation: magicRingPop 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 }

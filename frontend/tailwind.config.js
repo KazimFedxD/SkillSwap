@@ -1,37 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 
-// "Barter Ledger" palette. These scales intentionally OVERRIDE Tailwind's
-// default indigo/emerald/amber/rose/slate/... so the SaaS layout's hardcoded
-// palette classes render in the original ledger look without touching JSX.
-const terracotta = {
-  50: '#fdf3ef', 100: '#fae3d9', 200: '#f4c3b0', 300: '#ec9c7f', 400: '#f0744f',
-  500: '#e2603a', 600: '#d94e28', 700: '#bf3e1b', 800: '#9a3217', 900: '#7a2915', 950: '#42130a',
-};
-const forest = {
-  50: '#eef7f2', 100: '#d5ede0', 200: '#aedcc4', 300: '#7fc6a3', 400: '#52b788',
-  500: '#2f8f66', 600: '#237553', 700: '#1e5e45', 800: '#194b38', 900: '#143d2e', 950: '#0a2219',
-};
-const ochre = {
-  50: '#fdf6e9', 100: '#f9e8c6', 200: '#f2d08e', 300: '#ebbb60', 400: '#e6aa3e',
-  500: '#c98a22', 600: '#a86d14', 700: '#8a5811', 800: '#6e4610', 900: '#5a3a10', 950: '#321f06',
-};
-const brick = {
-  50: '#fef3f2', 100: '#fee4e2', 200: '#fecdca', 300: '#fda29b', 400: '#f97066',
-  500: '#e5483d', 600: '#c9342a', 700: '#b42318', 800: '#912018', 900: '#7a1b14', 950: '#440c08',
-};
-const stone = {
-  50: '#faf7f1', 100: '#f1ebe0', 200: '#e3dccd', 300: '#cbc2b2', 400: '#a59d90',
-  500: '#766f64', 600: '#5d574e', 700: '#4e4941', 800: '#2e2b27', 900: '#1f1d1a', 950: '#161513',
-};
-const plum = {
-  50: '#f8f1f5', 100: '#efe0ea', 200: '#dfc2d5', 300: '#c79bb8', 400: '#ad7699',
-  500: '#93597f', 600: '#7a4a6a', 700: '#643d57', 800: '#4f3045', 900: '#3d2536', 950: '#22141e',
-};
-const inkBlue = {
-  50: '#f0f4f7', 100: '#dbe4ec', 200: '#b9cbd9', 300: '#8fabc0', 400: '#6a8ca6',
-  500: '#4e728d', 600: '#3d5a73', 700: '#33495d', 800: '#2a3c4c', 900: '#22303d', 950: '#141c24',
-};
-
 export default {
   darkMode: ['selector', '[data-theme="dark"]'],
   content: ['./index.html', './src/**/*.{ts,tsx}'],
@@ -39,7 +7,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        display: ['Fraunces', 'Georgia', 'serif'],
+        display: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
@@ -47,49 +15,64 @@ export default {
         surface: 'rgb(var(--bg-card-rgb) / <alpha-value>)',
         subtle: 'rgb(var(--bg-subtle-rgb) / <alpha-value>)',
         line: 'var(--border-subtle)',
-        'line-strong': 'rgb(var(--border-strong-rgb) / <alpha-value>)',
+        'line-strong': 'var(--border-strong)',
         ink: {
           DEFAULT: 'var(--text-primary)',
           secondary: 'var(--text-secondary)',
           muted: 'var(--text-muted)',
         },
-        brand: terracotta,
-        indigo: terracotta,
-        violet: plum,
-        purple: plum,
-        orange: terracotta,
-        emerald: forest,
-        green: forest,
-        amber: ochre,
-        yellow: ochre,
-        rose: brick,
-        red: brick,
-        slate: stone,
-        gray: stone,
-        blue: inkBlue,
-        sky: inkBlue,
+        brand: {
+          50: '#eef2ff',
+          100: '#e0e7ff',
+          200: '#c7d2fe',
+          300: '#a5b4fc',
+          400: '#818cf8',
+          500: '#6366f1',
+          600: '#4f46e5',
+          700: '#4338ca',
+          800: '#3730a3',
+          900: '#312e81',
+          950: '#1e1b4b',
+        },
       },
       borderRadius: {
-        md: '4px',
-        lg: '6px',
-        xl: '8px',
-        '2xl': '12px',
+        sm: '6px',
+        md: '10px',
+        lg: '14px',
+        xl: '18px',
+        '2xl': '24px',
+        '3xl': '32px',
       },
       boxShadow: {
-        sm: '2px 2px 0 0 var(--shadow-color)',
-        card: '3px 3px 0 0 var(--shadow-color)',
-        'card-hover': '5px 5px 0 0 var(--shadow-color)',
-        lg: '5px 5px 0 0 var(--shadow-color)',
-        modal: '8px 8px 0 0 var(--shadow-color)',
+        sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+        card: '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02)',
+        'card-hover': '0 20px 30px -10px rgba(99, 102, 241, 0.18), 0 8px 12px -4px rgba(0, 0, 0, 0.04)',
+        lg: '0 10px 25px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.03)',
+        xl: '0 20px 35px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -4px rgba(15, 23, 42, 0.04)',
+        modal: '0 25px 50px -12px rgba(15, 23, 42, 0.25)',
+        'glow-indigo': '0 0 25px -4px rgba(99, 102, 241, 0.45)',
+        'glow-emerald': '0 0 25px -4px rgba(16, 185, 129, 0.45)',
+        'glow-amber': '0 0 25px -4px rgba(245, 158, 11, 0.45)',
+        'glow-purple': '0 0 25px -4px rgba(168, 85, 247, 0.45)',
       },
       keyframes: {
         shimmer: {
           '0%': { backgroundPosition: '-200% 0' },
           '100%': { backgroundPosition: '200% 0' },
         },
+        pulseSlow: {
+          '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+          '50%': { opacity: '0.8', transform: 'scale(1.05)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-6px)' },
+        },
       },
       animation: {
         shimmer: 'shimmer 1.6s ease-in-out infinite',
+        'pulse-slow': 'pulseSlow 4s ease-in-out infinite',
+        float: 'float 4s ease-in-out infinite',
       },
     },
   },

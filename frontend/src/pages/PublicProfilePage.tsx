@@ -192,10 +192,10 @@ export function PublicProfilePage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 shrink-0">
             {isMe ? (
-              <Link to="/profile">
-                <Button size="sm" variant="primary" leftIcon={<Settings className="h-3.5 w-3.5" />}>
+              <Link to="/profile" className="w-full sm:w-auto">
+                <Button size="sm" variant="primary" className="w-full sm:w-auto" leftIcon={<Settings className="h-3.5 w-3.5" />}>
                   Manage My Profile
                 </Button>
               </Link>
@@ -204,6 +204,7 @@ export function PublicProfilePage() {
                 <Button
                   size="sm"
                   variant="primary"
+                  className="w-full sm:w-auto"
                   leftIcon={<ArrowLeftRight className="h-4 w-4" />}
                   onClick={() => openExchange(profile.offeredSkills[0]?.id)}
                 >
@@ -212,6 +213,7 @@ export function PublicProfilePage() {
                 <Button
                   size="sm"
                   variant="amber"
+                  className="w-full sm:w-auto"
                   leftIcon={<HandCoins className="h-4 w-4" />}
                   onClick={() => openFavour(profile.offeredSkills[0]?.id)}
                 >
@@ -222,6 +224,7 @@ export function PublicProfilePage() {
               <Button
                 size="sm"
                 variant="primary"
+                className="w-full sm:w-auto"
                 onClick={() => navigate('/login', { state: { from: location } })}
               >
                 Sign in to Collaborate

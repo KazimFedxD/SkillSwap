@@ -8,8 +8,8 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 const paddingClasses = {
   none: '',
   sm: 'p-4',
-  md: 'p-5',
-  lg: 'p-6',
+  md: 'p-5 sm:p-6',
+  lg: 'p-6 sm:p-8',
 };
 
 export function Card({
@@ -21,9 +21,9 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`bg-surface border-[1.5px] border-line-strong rounded-xl shadow-card ${
+      className={`bg-surface/95 backdrop-blur-sm border border-line/90 rounded-2xl shadow-card ${
         hoverable
-          ? 'transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover'
+          ? 'transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover hover:border-indigo-500/30 dark:hover:border-indigo-400/30'
           : ''
       } ${paddingClasses[padding]} ${className}`}
       {...props}

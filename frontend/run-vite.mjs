@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { execSync, spawn } from 'node:child_process';
 import {
   cpSync,
   existsSync,
@@ -20,6 +20,14 @@ const realCwd = process.cwd();
 let workDir = realCwd;
 const args = process.argv.slice(2);
 const isBuild = args[0] === 'build';
+
+if (
+  !existsSync(join(realCwd, 'node_modules', 'vite', 'bin', 'vite.js')) ||
+  !existsSync(join(realCwd, 'node_modules', 'three'))
+) {
+  console.log('Installing missing frontend dependencies...');
+  execSync('npm install --no-audit --no-fund', { cwd: realCwd, stdio: 'inherit' });
+}
 
 if (realCwd.includes('#')) {
   const safeTmp = realpathSync(tmpdir());

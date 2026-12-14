@@ -12,14 +12,14 @@ function readStoredTheme(): ThemePreference {
   } catch {
     // ignore storage errors
   }
-  return 'light';
+  return 'dark';
 }
 
 function getSystemTheme(): ResolvedTheme {
   if (typeof window !== 'undefined' && window.matchMedia) {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
-  return 'light';
+  return 'dark';
 }
 
 interface ThemeContextValue {

@@ -1,10 +1,10 @@
 const AVATAR_PALETTES = [
-  'bg-indigo-100 text-indigo-700 border-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-500/30',
-  'bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30',
-  'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30',
-  'bg-sky-100 text-sky-700 border-sky-200 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/30',
-  'bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-500/20 dark:text-purple-300 dark:border-purple-500/30',
-  'bg-rose-100 text-rose-700 border-rose-200 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/30',
+  'bg-gradient-to-tr from-indigo-500 to-purple-600 text-white shadow-xs border-indigo-400/40',
+  'bg-gradient-to-tr from-emerald-500 to-teal-600 text-white shadow-xs border-emerald-400/40',
+  'bg-gradient-to-tr from-amber-500 to-orange-600 text-white shadow-xs border-amber-400/40',
+  'bg-gradient-to-tr from-cyan-500 to-blue-600 text-white shadow-xs border-cyan-400/40',
+  'bg-gradient-to-tr from-purple-500 to-pink-600 text-white shadow-xs border-purple-400/40',
+  'bg-gradient-to-tr from-rose-500 to-red-600 text-white shadow-xs border-rose-400/40',
 ];
 
 function hashName(name: string): number {
@@ -33,10 +33,10 @@ export interface AvatarProps {
 
 const sizeMap = {
   xs: 'h-6 w-6 text-[10px]',
-  sm: 'h-7 w-7 text-xs',
-  md: 'h-9 w-9 text-xs',
-  lg: 'h-12 w-12 text-sm',
-  xl: 'h-16 w-16 text-lg',
+  sm: 'h-7 w-7 text-xs font-semibold',
+  md: 'h-9 w-9 text-xs font-bold',
+  lg: 'h-12 w-12 text-sm font-bold',
+  xl: 'h-16 w-16 text-lg font-bold',
 };
 
 export function Avatar({ name, size = 'md', className = '' }: AvatarProps) {
@@ -44,7 +44,7 @@ export function Avatar({ name, size = 'md', className = '' }: AvatarProps) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex items-center justify-center rounded-full border font-semibold shrink-0 select-none ${palette} ${sizeMap[size]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full border shrink-0 select-none ${palette} ${sizeMap[size]} ${className}`}
     >
       {getInitials(name)}
     </span>
