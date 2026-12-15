@@ -14,8 +14,8 @@ export interface StepperProps {
 
 export function Stepper({ steps, className = '' }: StepperProps) {
   return (
-    <nav aria-label="Workflow progress" className={`w-full overflow-x-auto pb-1 ${className}`}>
-      <ol className="flex items-center min-w-[560px]">
+    <nav aria-label="Workflow progress" className={`w-full overflow-x-auto no-scrollbar pb-1 ${className}`}>
+      <ol className="flex items-center min-w-[520px]">
         {steps.map((step, idx) => {
           const isLast = idx === steps.length - 1;
           return (

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -141,13 +141,18 @@ export function FavoursPage() {
     });
   }, [sortedFavours, roleFilter, statusTab, search, user]);
 
-  const renderCard = (fav: FavourResponse) => {
+  const renderCard = (fav: FavourResponse, idx: number) => {
     const isRequester = user?.id === fav.requesterId;
     const actionNeeded = isFavourActionNeeded(fav, user);
     const doneItems = fav.requestedItems.filter((i) => i.isCompleted).length;
 
     return (
-      <Link key={fav.id} to={`/favours/${fav.id}`} className="block group">
+      <Link
+        key={fav.id}
+        to={`/favours/${fav.id}`}
+        className="block group animate-stagger-in"
+        style={{ '--stagger': Math.min(idx, 8) } as CSSProperties}
+      >
         <Card
           hoverable
           className={`space-y-4 ${
@@ -181,7 +186,7 @@ export function FavoursPage() {
               </h3>
             </div>
 
-            <div className="text-right shrink-0">
+            <div className="text-left sm:text-right shrink-0">
               <div className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200/80 bg-amber-50/70 dark:border-amber-500/30 dark:bg-amber-500/15 px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-amber-900 dark:text-amber-300">
                 <Coins className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                 {formatPoints(fav.totalFavourPoints, 'FP')}
@@ -220,7 +225,7 @@ export function FavoursPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-xs text-ink-secondary">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary">
             <div className="flex items-center gap-2 min-w-0">
               <Avatar
                 name={isRequester ? fav.providerUsername : fav.requesterUsername}
@@ -294,7 +299,7 @@ export function FavoursPage() {
       {/* Filters & Status Tabs */}
       <div className="space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="inline-flex rounded-xl border border-line bg-subtle p-1 w-fit">
+          <div className="flex w-full sm:w-fit overflow-x-auto no-scrollbar rounded-xl border border-line bg-subtle p-1">
             {(
               [
                 { id: 'all', label: 'All Roles' },
@@ -306,7 +311,7 @@ export function FavoursPage() {
                 key={opt.id}
                 type="button"
                 onClick={() => setRoleFilter(opt.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap flex-1 sm:flex-initial text-center transition-all ${
                   roleFilter === opt.id
                     ? 'bg-surface text-ink shadow-card font-semibold'
                     : 'text-ink-secondary hover:text-ink'

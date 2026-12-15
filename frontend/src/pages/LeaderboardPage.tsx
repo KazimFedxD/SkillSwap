@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, Medal, RefreshCw, ShieldCheck, Tag, Trophy } from 'lucide-react';
 import {
@@ -36,19 +36,19 @@ export function LeaderboardPage() {
 
   const podiumStyles = [
     {
-      ring: 'border-amber-300 bg-gradient-to-b from-amber-50/80 to-surface dark:border-amber-500/40 dark:from-amber-500/15',
+      ring: 'border-amber-400/50 bg-gradient-to-b from-amber-500/15 via-surface to-surface dark:border-amber-400/30 dark:from-amber-500/20 shadow-glow-amber hover:border-amber-400 transition-all',
       badge: 'amber' as const,
-      medal: 'text-amber-500',
+      medal: 'text-amber-500 dark:text-amber-400 animate-pulse',
     },
     {
-      ring: 'border-slate-300 bg-gradient-to-b from-slate-100/80 to-surface dark:border-slate-600 dark:from-slate-700/30',
-      badge: 'slate' as const,
-      medal: 'text-slate-400',
-    },
-    {
-      ring: 'border-orange-300/80 bg-gradient-to-b from-orange-50/70 to-surface dark:border-orange-500/35 dark:from-orange-500/10',
+      ring: 'border-indigo-300/60 bg-gradient-to-b from-indigo-500/10 via-surface to-surface dark:border-indigo-500/30 dark:from-indigo-600/15 shadow-glow-indigo hover:border-indigo-400 transition-all',
       badge: 'indigo' as const,
-      medal: 'text-orange-500',
+      medal: 'text-indigo-400',
+    },
+    {
+      ring: 'border-orange-400/40 bg-gradient-to-b from-orange-500/10 via-surface to-surface dark:border-orange-500/25 dark:from-orange-500/15 shadow-card hover:border-orange-400 transition-all',
+      badge: 'amber' as const,
+      medal: 'text-orange-500 dark:text-orange-400',
     },
   ];
 
@@ -57,7 +57,7 @@ export function LeaderboardPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-ink">Community Leaderboard</h2>
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink">Community Leaderboard</h2>
           <p className="mt-1 text-sm text-ink-secondary">
             Top SkillSwap craftspeople ranked by lifetime ReputationScore, peer ratings, and verified completions.
           </p>
@@ -97,10 +97,10 @@ export function LeaderboardPage() {
         <button
           type="button"
           onClick={() => setSelectedCategory('')}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium border whitespace-nowrap transition-colors ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
             !selectedCategory
-              ? 'bg-indigo-600 text-white border-indigo-600'
-              : 'bg-surface text-ink-secondary border-line hover:text-ink hover:bg-subtle'
+              ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25 border border-transparent'
+              : 'bg-surface text-ink-secondary border border-line hover:text-ink hover:border-indigo-500/40 hover:bg-subtle'
           }`}
         >
           All Categories
@@ -118,10 +118,10 @@ export function LeaderboardPage() {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(active ? '' : cat.name)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium border whitespace-nowrap transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
                   active
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : 'bg-surface text-ink-secondary border-line hover:text-ink hover:bg-subtle'
+                    ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25 border border-transparent'
+                    : 'bg-surface text-ink-secondary border border-line hover:text-ink hover:border-indigo-500/40 hover:bg-subtle'
                 }`}
               >
                 <span>{cat.name}</span>
@@ -155,7 +155,12 @@ export function LeaderboardPage() {
             const style = podiumStyles[idx] ?? podiumStyles[2];
             const isMe = user?.id === entry.userId;
             return (
-              <Link key={entry.userId} to={`/users/${entry.userId}`} className="block group">
+              <Link
+                key={entry.userId}
+                to={`/users/${entry.userId}`}
+                className="block group animate-stagger-in"
+                style={{ '--stagger': idx } as CSSProperties}
+              >
                 <Card hoverable className={`h-full space-y-4 ${style.ring}`}>
                   <div className="flex items-center justify-between gap-2">
                     <Badge
@@ -241,7 +246,68 @@ export function LeaderboardPage() {
         />
       ) : (
         <Card padding="none" className="overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Mobile Stacked Ranking List */}
+          <div className="sm:hidden divide-y divide-line">
+            {leaderboardQuery.isLoading
+              ? Array.from({ length: 5 }).map((_, idx) => (
+                  <div key={idx} className="p-4 space-y-2.5">
+                    <Skeleton className="h-5 w-36" />
+                    <Skeleton className="h-4 w-48" />
+                  </div>
+                ))
+              : entries.map((entry) => {
+                  const isMe = user?.id === entry.userId;
+                  return (
+                    <Link
+                      key={entry.userId}
+                      to={`/users/${entry.userId}`}
+                      className={`block p-4 space-y-2.5 transition-colors active:bg-subtle/60 ${
+                        isMe ? 'bg-indigo-50/40 dark:bg-indigo-500/10' : ''
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="font-mono text-xs font-bold tabular-nums text-ink-muted shrink-0">
+                            #{entry.rank}
+                          </span>
+                          <Avatar name={entry.username} size="sm" />
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-sm font-bold text-ink truncate">
+                                @{entry.username}
+                              </span>
+                              {isMe && <Badge variant="indigo">You</Badge>}
+                            </div>
+                            {entry.primaryCategory && (
+                              <span className="text-[11px] text-ink-muted">
+                                {entry.primaryCategory}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <span className="font-mono text-sm font-bold tabular-nums text-emerald-700 dark:text-emerald-400 shrink-0">
+                          {formatPoints(entry.reputationScore, 'REP')}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs text-ink-muted pl-7">
+                        <RatingStars
+                          value={entry.rating}
+                          size="sm"
+                          showValue
+                          count={entry.ratingCount}
+                        />
+                        <span className="font-mono tabular-nums">
+                          {entry.completedTasksCount} tasks
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
+          </div>
+
+          {/* Desktop Ranking Table */}
+          <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-line bg-subtle/60 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">

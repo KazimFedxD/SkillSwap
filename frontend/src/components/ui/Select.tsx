@@ -26,7 +26,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       {label && (
         <label
           htmlFor={selectId}
-          className="block text-xs font-semibold uppercase tracking-wide text-ink-secondary"
+          className="block text-xs font-semibold text-ink-secondary"
         >
           {label}
           {props.required && <span className="text-rose-500 ml-0.5">*</span>}
@@ -37,8 +37,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           ref={ref}
           id={selectId}
           aria-invalid={Boolean(error)}
-          className={`w-full h-9 appearance-none rounded-md border-[1.5px] bg-subtle/70 focus:bg-[var(--bg-input-focus)] pl-3 pr-9 text-sm text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-600/25 focus:border-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed ${
-            error ? 'border-rose-400 focus:ring-rose-500/30 focus:border-rose-500' : 'border-line-strong/40 dark:border-line-strong'
+          className={`w-full h-10 appearance-none rounded-xl border bg-surface/90 pl-3.5 pr-10 text-sm text-ink transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed shadow-xs ${
+            error
+              ? 'border-rose-400 focus:ring-rose-500/30 focus:border-rose-500'
+              : 'border-line hover:border-indigo-400/50'
           } ${className}`}
           {...props}
         >
@@ -56,7 +58,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
             : children}
         </select>
         <ChevronDown
-          className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted"
+          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted"
           aria-hidden="true"
         />
       </div>

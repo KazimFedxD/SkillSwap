@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { AppShell } from './components/layout/AppShell';
 import { AdminRoute, GuestOnlyRoute, ProtectedRoute } from './components/layout/RouteGuards';
 import { SkillFormModal } from './components/modals/SkillFormModal';
+import { SplashIntro } from './components/ui/SplashIntro';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { AdminCategoriesPage } from './pages/AdminCategoriesPage';
@@ -82,13 +83,40 @@ function AppRoutes() {
 }
 
 export function App() {
+  const [showSplash, setShowSplash] = useState(true);
+  const [siteRevealed, setSiteRevealed] = useState(false);
+
+  const handleRevealSite = useCallback(() => {
+    setSiteRevealed(true);
+  }, []);
+
+  const handleSplashComplete = useCallback(() => {
+    setShowSplash(false);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AuthProvider>
           <BrowserRouter>
             <Toaster richColors position="top-right" closeButton />
-            <AppRoutes />
+            {showSplash && (
+              <SplashIntro
+                onRevealSite={handleRevealSite}
+                onComplete={handleSplashComplete}
+              />
+            )}
+            <div
+              className={
+                !showSplash
+                  ? undefined
+                  : `transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
+                      siteRevealed ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.94]'
+                    }`
+              }
+            >
+              <AppRoutes />
+            </div>
           </BrowserRouter>
         </AuthProvider>
       </ThemeProvider>

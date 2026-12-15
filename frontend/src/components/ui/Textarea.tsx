@@ -22,7 +22,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
           {label ? (
             <label
               htmlFor={textareaId}
-              className="block text-xs font-semibold uppercase tracking-wide text-ink-secondary"
+              className="block text-xs font-semibold text-ink-secondary"
             >
               {label}
               {props.required && <span className="text-rose-500 ml-0.5">*</span>}
@@ -47,8 +47,10 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
         value={value}
         maxLength={maxLength}
         aria-invalid={Boolean(error)}
-        className={`w-full rounded-md border-[1.5px] bg-subtle/70 focus:bg-[var(--bg-input-focus)] px-3 py-2 text-sm text-ink placeholder:text-ink-muted transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-600/25 focus:border-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed resize-y ${
-          error ? 'border-rose-400 focus:ring-rose-500/30 focus:border-rose-500' : 'border-line-strong/40 dark:border-line-strong'
+        className={`w-full rounded-xl border bg-surface/90 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed resize-y shadow-xs ${
+          error
+            ? 'border-rose-400 focus:ring-rose-500/30 focus:border-rose-500'
+            : 'border-line hover:border-indigo-400/50'
         } ${className}`}
         {...props}
       />

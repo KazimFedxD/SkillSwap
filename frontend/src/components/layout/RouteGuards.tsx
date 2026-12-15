@@ -24,12 +24,12 @@ function BootLoader() {
 }
 
 export function GuestOnlyRoute() {
-  const { isAuthenticated, isBootstrapping } = useAuth();
+  const { isAuthenticated, isBootstrapping, pendingOnboarding } = useAuth();
   const location = useLocation();
 
   if (isBootstrapping) return <BootLoader />;
 
-  if (isAuthenticated) {
+  if (isAuthenticated && !(pendingOnboarding && location.pathname === '/register')) {
     const state = location.state as { from?: { pathname?: string; search?: string } } | null;
     const redirectTo = state?.from?.pathname
       ? `${state.from.pathname}${state.from.search ?? ''}`

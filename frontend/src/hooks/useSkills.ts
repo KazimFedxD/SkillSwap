@@ -3,11 +3,16 @@ import { skillsApi, type MarketplaceSearchParams } from '../api/skills';
 import type { ListingType, MatchMode, SkillCreateRequest } from '../types/api';
 import { queryKeys } from './queryKeys';
 
-export function useMarketplaceSkills(params: MarketplaceSearchParams, enabled = true) {
+export function useMarketplaceSkills(
+  params: MarketplaceSearchParams,
+  enabled = true,
+  refetchInterval?: number
+) {
   return useQuery({
     queryKey: queryKeys.skills.marketplace(params),
     queryFn: () => skillsApi.searchMarketplace(params),
     enabled,
+    refetchInterval,
   });
 }
 

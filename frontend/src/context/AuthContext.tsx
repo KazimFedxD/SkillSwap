@@ -21,14 +21,20 @@ import { usersApi } from '../api/users';
 import { queryKeys } from '../hooks/queryKeys';
 import type { LoginRequest, MyProfileResponse, RegisterRequest } from '../types/api';
 
+interface RegisterOptions {
+  keepOnOnboarding?: boolean;
+}
+
 interface AuthContextValue {
   tokens: StoredAuth | null;
   user: MyProfileResponse | null;
   isAuthenticated: boolean;
   isAdmin: boolean;
   isBootstrapping: boolean;
+  pendingOnboarding: boolean;
+  completeOnboarding: () => void;
   login: (req: LoginRequest) => Promise<MyProfileResponse>;
-  register: (req: RegisterRequest) => Promise<{ autoLoggedIn: boolean }>;
+  register: (req: RegisterRequest, options?: RegisterOptions) => Promise<{ autoLoggedIn: boolean }>;
   logout: () => void;
   refreshProfile: () => Promise<void>;
 }
@@ -38,11 +44,13 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const [tokens, setTokens] = useState<StoredAuth | null>(getStoredAuth);
+  const [pendingOnboarding, setPendingOnboarding] = useState(false);
 
   useEffect(() => {
     const unsubscribe = subscribeAuthStorage((next) => {
       setTokens(next);
       if (!next) {
+        setPendingOnboarding(false);
         queryClient.setQueryData(queryKeys.users.me, null);
         queryClient.removeQueries({ queryKey: queryKeys.exchanges.all });
         queryClient.removeQueries({ queryKey: queryKeys.favours.all });
@@ -54,6 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const latest = getStoredAuth();
         setTokens(latest);
         if (!latest) {
+          setPendingOnboarding(false);
           queryClient.setQueryData(queryKeys.users.me, null);
         }
       }
@@ -81,6 +90,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [meQuery.isError, tokens?.accessToken]);
 
+  const completeOnboarding = useCallback(() => {
+    setPendingOnboarding(false);
+  }, []);
+
   const login = useCallback(
     async (req: LoginRequest): Promise<MyProfileResponse> => {
       const tokenData = await authApi.login({
@@ -98,23 +111,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const register = useCallback(
-    async (req: RegisterRequest): Promise<{ autoLoggedIn: boolean }> => {
-      await authApi.register({
-        username: req.username.trim(),
-        email: req.email.trim(),
-        password: req.password,
-      });
+    async (req: RegisterRequest, options?: RegisterOptions): Promise<{ autoLoggedIn: boolean }> => {
+      if (options?.keepOnOnboarding) {
+        setPendingOnboarding(true);
+      }
       try {
-        await login({ email: req.email.trim(), password: req.password });
-        return { autoLoggedIn: true };
-      } catch {
-        return { autoLoggedIn: false };
+        await authApi.register({
+          username: req.username.trim(),
+          email: req.email.trim(),
+          password: req.password,
+        });
+        try {
+          await login({ email: req.email.trim(), password: req.password });
+          return { autoLoggedIn: true };
+        } catch {
+          return { autoLoggedIn: false };
+        }
+      } catch (err) {
+        setPendingOnboarding(false);
+        throw err;
       }
     },
     [login]
   );
 
   const logout = useCallback(() => {
+    setPendingOnboarding(false);
     clearStoredAuth();
     queryClient.setQueryData(queryKeys.users.me, null);
     queryClient.removeQueries({ queryKey: queryKeys.exchanges.all });
@@ -138,12 +160,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAuthenticated,
       isAdmin,
       isBootstrapping,
+      pendingOnboarding,
+      completeOnboarding,
       login,
       register,
       logout,
       refreshProfile,
     }),
-    [tokens, user, isAuthenticated, isAdmin, isBootstrapping, login, register, logout, refreshProfile]
+    [
+      tokens,
+      user,
+      isAuthenticated,
+      isAdmin,
+      isBootstrapping,
+      pendingOnboarding,
+      completeOnboarding,
+      login,
+      register,
+      logout,
+      refreshProfile,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -235,12 +235,12 @@ export function ProfilePage() {
                   </Badge>
                 )}
               </div>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
-                <span className="inline-flex items-center gap-1">
-                  <Mail className="h-3.5 w-3.5" />
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
+                <span className="inline-flex items-center gap-1 break-all">
+                  <Mail className="h-3.5 w-3.5 shrink-0" />
                   {user.email}
                 </span>
-                <span className="inline-flex items-center gap-1">
+                <span className="inline-flex items-center gap-1 shrink-0">
                   <Calendar className="h-3.5 w-3.5" />
                   Joined {formatDate(user.createdAt)}
                 </span>
@@ -269,70 +269,70 @@ export function ProfilePage() {
         </div>
 
         {/* Dual-Balance Wallet & Credibility Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-5 border-t border-line">
-          <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 dark:border-amber-500/25 dark:bg-amber-500/10 p-4 flex flex-col justify-between gap-2">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5 pt-5 border-t border-line">
+          <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 dark:border-amber-500/25 dark:bg-amber-500/10 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
             <div className="flex items-center justify-between text-amber-800 dark:text-amber-300">
-              <span className="text-[11px] font-semibold uppercase tracking-wide">
-                FavourPoints Wallet
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide">
+                FavourPoints
               </span>
-              <Coins className="h-4 w-4" />
+              <Coins className="h-4 w-4 shrink-0" />
             </div>
-            <p className="font-mono text-2xl font-bold tabular-nums text-ink">
+            <p className="font-mono text-lg sm:text-2xl font-bold tabular-nums text-ink">
               {formatPoints(user.favourPoints, 'FP')}
             </p>
             <Link
               to="/favours"
               className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300 hover:underline"
             >
-              Spend on Favours <ArrowRight className="h-3 w-3" />
+              Spend <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
 
-          <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 dark:border-emerald-500/25 dark:bg-emerald-500/10 p-4 flex flex-col justify-between gap-2">
+          <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 dark:border-emerald-500/25 dark:bg-emerald-500/10 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
             <div className="flex items-center justify-between text-emerald-800 dark:text-emerald-300">
-              <span className="text-[11px] font-semibold uppercase tracking-wide">
-                Lifetime Reputation
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide">
+                Reputation
               </span>
-              <ShieldCheck className="h-4 w-4" />
+              <ShieldCheck className="h-4 w-4 shrink-0" />
             </div>
-            <p className="font-mono text-2xl font-bold tabular-nums text-ink">
+            <p className="font-mono text-lg sm:text-2xl font-bold tabular-nums text-ink">
               {formatPoints(user.reputationScore, 'REP')}
             </p>
             <Link
               to="/leaderboard"
               className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 hover:underline"
             >
-              Community Leaderboard <ArrowRight className="h-3 w-3" />
+              Leaderboard <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
 
-          <div className="rounded-xl border border-line bg-subtle/50 p-4 flex flex-col justify-between gap-2">
+          <div className="rounded-xl border border-line bg-subtle/50 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
             <div className="flex items-center justify-between text-ink-muted">
-              <span className="text-[11px] font-semibold uppercase tracking-wide">
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide">
                 Peer Rating
               </span>
-              <Star className="h-4 w-4 text-amber-400" />
+              <Star className="h-4 w-4 text-amber-400 shrink-0" />
             </div>
             <div className="py-0.5">
-              <RatingStars value={user.rating} size="md" showValue count={user.ratingCount} />
+              <RatingStars value={user.rating} size="sm" showValue count={user.ratingCount} />
             </div>
             <span className="text-[11px] text-ink-muted">
               {user.ratingCount} verified {user.ratingCount === 1 ? 'review' : 'reviews'}
             </span>
           </div>
 
-          <div className="rounded-xl border border-line bg-subtle/50 p-4 flex flex-col justify-between gap-2">
+          <div className="rounded-xl border border-line bg-subtle/50 p-3.5 sm:p-4 flex flex-col justify-between gap-2">
             <div className="flex items-center justify-between text-ink-muted">
-              <span className="text-[11px] font-semibold uppercase tracking-wide">
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide">
                 Completed Work
               </span>
-              <FolderCheck className="h-4 w-4 text-indigo-500" />
+              <FolderCheck className="h-4 w-4 text-indigo-500 shrink-0" />
             </div>
-            <p className="font-mono text-2xl font-bold tabular-nums text-ink">
+            <p className="font-mono text-lg sm:text-2xl font-bold tabular-nums text-ink">
               {user.completedExchangesCount + user.completedFavoursCount}
             </p>
             <span className="text-[11px] text-ink-muted font-mono tabular-nums">
-              {user.completedExchangesCount} exchanges &middot; {user.completedFavoursCount} favours
+              {user.completedExchangesCount} exch &middot; {user.completedFavoursCount} fav
             </span>
           </div>
         </div>

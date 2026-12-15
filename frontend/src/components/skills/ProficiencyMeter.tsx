@@ -33,10 +33,10 @@ export function ProficiencyMeter({
           return (
             <div
               key={segment}
-              className={`flex-1 ${barHeight} rounded-full bg-subtle overflow-hidden border border-line/60`}
+              className={`flex-1 ${barHeight} rounded-full bg-line/60 overflow-hidden`}
             >
               <div
-                className="h-full bg-indigo-600 dark:bg-indigo-400 rounded-full transition-all"
+                className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-300"
                 style={{ width: `${Math.round(fill * 100)}%` }}
               />
             </div>

@@ -106,10 +106,10 @@ export function SkillDetailPage() {
   return (
     <div className="space-y-6 max-w-5xl">
       {/* Breadcrumb Back */}
-      <div className="flex items-center gap-2 text-xs text-ink-muted">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-ink-muted">
         <Link
           to="/marketplace"
-          className="inline-flex items-center gap-1 hover:text-ink transition-colors font-medium"
+          className="inline-flex items-center gap-1 hover:text-ink transition-colors font-medium shrink-0"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Marketplace
@@ -117,12 +117,12 @@ export function SkillDetailPage() {
         <span>/</span>
         <Link
           to={`/marketplace?category=${encodeURIComponent(skill.category)}`}
-          className="hover:text-ink transition-colors"
+          className="hover:text-ink transition-colors shrink-0"
         >
           {skill.category}
         </Link>
         <span>/</span>
-        <span className="text-ink font-medium truncate">{skill.name}</span>
+        <span className="text-ink font-medium truncate max-w-[200px] sm:max-w-none">{skill.name}</span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -199,11 +199,12 @@ export function SkillDetailPage() {
 
           {/* Visitor Collaboration CTAs */}
           {!isOwner && (
-            <div className="pt-4 border-t border-line flex flex-wrap items-center gap-3">
+            <div className="pt-4 border-t border-line flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
               {isAuthenticated ? (
                 <>
                   <Button
                     variant="primary"
+                    className="w-full sm:w-auto"
                     leftIcon={<ArrowLeftRight className="h-4 w-4" />}
                     onClick={() => setProposeOpen(true)}
                   >
@@ -212,6 +213,7 @@ export function SkillDetailPage() {
                   {skill.listingType === 'Offered' && (
                     <Button
                       variant="amber"
+                      className="w-full sm:w-auto"
                       leftIcon={<HandCoins className="h-4 w-4" />}
                       onClick={() => setFavourOpen(true)}
                     >
@@ -222,6 +224,7 @@ export function SkillDetailPage() {
               ) : (
                 <Button
                   variant="primary"
+                  className="w-full sm:w-auto"
                   onClick={() => navigate('/login', { state: { from: location } })}
                 >
                   Sign in to Propose Exchange or Request Favour

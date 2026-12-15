@@ -18,6 +18,7 @@ import {
   EmptyState,
   Input,
   Modal,
+  Skeleton,
   TableRowSkeleton,
   Textarea,
 } from '../components/ui';
@@ -163,12 +164,12 @@ export function AdminCategoriesPage() {
 
       {/* Stats + Search */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="rounded-xl border border-line bg-surface px-4 py-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="rounded-xl border border-line bg-surface px-3.5 sm:px-4 py-2 text-xs">
             <span className="text-ink-muted">Categories:</span>{' '}
             <strong className="font-mono tabular-nums text-ink">{categories.length}</strong>
           </div>
-          <div className="rounded-xl border border-line bg-surface px-4 py-2 text-xs">
+          <div className="rounded-xl border border-line bg-surface px-3.5 sm:px-4 py-2 text-xs">
             <span className="text-ink-muted">Categorized Skills:</span>{' '}
             <strong className="font-mono tabular-nums text-ink">{totalSkills}</strong>
           </div>
@@ -227,7 +228,60 @@ export function AdminCategoriesPage() {
         />
       ) : (
         <Card padding="none" className="overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Mobile Category List */}
+          <div className="sm:hidden divide-y divide-line">
+            {categoriesQuery.isLoading
+              ? Array.from({ length: 4 }).map((_, idx) => (
+                  <div key={idx} className="p-4 space-y-2">
+                    <Skeleton className="h-5 w-40" />
+                    <Skeleton className="h-4 w-56" />
+                  </div>
+                ))
+              : filtered.map((cat) => (
+                  <div key={cat.id} className="p-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-mono text-xs text-ink-muted shrink-0">#{cat.id}</span>
+                        <span className="text-sm font-bold text-ink truncate">{cat.name}</span>
+                      </div>
+                      <Badge variant={cat.skillCount > 0 ? 'indigo' : 'slate'}>
+                        <span className="font-mono tabular-nums">
+                          {cat.skillCount} {cat.skillCount === 1 ? 'skill' : 'skills'}
+                        </span>
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-ink-secondary leading-relaxed">{cat.description}</p>
+                    <div className="flex items-center justify-end gap-2 pt-1">
+                      <Button
+                        size="xs"
+                        variant="outline"
+                        leftIcon={<Pencil className="h-3 w-3" />}
+                        onClick={() => {
+                          setEditing(cat);
+                          setFormOpen(true);
+                        }}
+                      >
+                        Edit
+                      </Button>
+                      <Button
+                        size="xs"
+                        variant="ghost"
+                        className="text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10"
+                        leftIcon={<Trash2 className="h-3 w-3" />}
+                        onClick={() => {
+                          setDeleteError(null);
+                          setDeleting(cat);
+                        }}
+                      >
+                        Delete
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-line bg-subtle/60 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">

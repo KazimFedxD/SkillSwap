@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeftRight,
@@ -136,7 +136,7 @@ export function ExchangesPage() {
     });
   }, [sortedExchanges, roleFilter, statusTab, search, user?.id]);
 
-  const renderExchangeCard = (ex: ExchangeResponse) => {
+  const renderExchangeCard = (ex: ExchangeResponse, idx: number) => {
     const isOfferor = user?.id === ex.offerorId;
     const partnerUsername = isOfferor ? ex.offereeUsername : ex.offerorUsername;
     const actionNeeded = isExchangeActionNeeded(ex, user?.id);
@@ -145,7 +145,12 @@ export function ExchangesPage() {
     const requestedDone = ex.requestedItems.filter((i) => i.isCompleted).length;
 
     return (
-      <Link key={ex.id} to={`/exchanges/${ex.id}`} className="block group">
+      <Link
+        key={ex.id}
+        to={`/exchanges/${ex.id}`}
+        className="block group animate-stagger-in"
+        style={{ '--stagger': Math.min(idx, 8) } as CSSProperties}
+      >
         <Card
           hoverable
           className={`space-y-4 ${
@@ -173,7 +178,7 @@ export function ExchangesPage() {
               </h3>
             </div>
 
-            <div className="text-right shrink-0">
+            <div className="text-left sm:text-right shrink-0">
               <div className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-subtle/70 px-2.5 py-1 font-mono text-xs tabular-nums">
                 <span className="font-semibold text-ink">
                   {formatPoints(ex.totalOfferedPoints)}
@@ -224,14 +229,14 @@ export function ExchangesPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-xs text-ink-secondary">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary">
+            <div className="flex items-center gap-2 min-w-0">
               <Avatar name={partnerUsername} size="xs" />
-              <span>
+              <span className="truncate">
                 Partner: <strong className="text-ink">@{partnerUsername}</strong>
               </span>
             </div>
-            <span className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400">
+            <span className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">
               Open Workspace
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </span>
@@ -283,7 +288,7 @@ export function ExchangesPage() {
       {/* Filters & Status Tabs */}
       <div className="space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="inline-flex rounded-xl border border-line bg-subtle p-1 w-fit">
+          <div className="flex w-full sm:w-fit overflow-x-auto no-scrollbar rounded-xl border border-line bg-subtle p-1">
             {(
               [
                 { id: 'all', label: 'All Roles' },
@@ -295,7 +300,7 @@ export function ExchangesPage() {
                 key={opt.id}
                 type="button"
                 onClick={() => setRoleFilter(opt.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap flex-1 sm:flex-initial text-center transition-all ${
                   roleFilter === opt.id
                     ? 'bg-surface text-ink shadow-card font-semibold'
                     : 'text-ink-secondary hover:text-ink'
