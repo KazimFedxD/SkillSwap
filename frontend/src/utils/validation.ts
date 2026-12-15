@@ -2,7 +2,6 @@ export const ALLOWED_PROOF_MIMES = [
   'image/jpeg',
   'image/png',
   'image/webp',
-  'application/pdf',
 ] as const;
 
 export const ALLOWED_PROOF_ACCEPT = ALLOWED_PROOF_MIMES.join(',');
@@ -19,7 +18,7 @@ export function validateEmail(email: string): boolean {
 
 export function validateProofFiles(files: File[]): string | null {
   if (files.length > MAX_PROOF_FILES) {
-    return `You can attach at most ${MAX_PROOF_FILES} files per proof submission.`;
+    return `You can attach at most ${MAX_PROOF_FILES} images per proof submission.`;
   }
 
   for (const file of files) {
@@ -27,40 +26,32 @@ export function validateProofFiles(files: File[]): string | null {
       return `"${file.name}" is empty (0 bytes) and cannot be uploaded.`;
     }
     if (file.size > MAX_PROOF_FILE_BYTES) {
-      return `"${file.name}" exceeds the 10 MB limit per file.`;
+      return `"${file.name}" exceeds the 10 MB limit per image.`;
     }
     if (!(ALLOWED_PROOF_MIMES as readonly string[]).includes(file.type)) {
-      return `"${file.name}" has unsupported format (${file.type || 'unknown'}). Allowed: JPG, PNG, WebP, or PDF.`;
+      return `"${file.name}" is not a supported image (${file.type || 'unknown'}). Only JPG, PNG, or WebP images are supported for now.`;
     }
   }
 
   return null;
 }
 
-export function validateProofSubmission(files: File[], links: string[]): string | null {
+export function validateProofSubmission(files: File[]): string | null {
   const fileError = validateProofFiles(files);
   if (fileError) return fileError;
 
-  const validLinks = links.map((l) => l.trim()).filter(Boolean);
-  if (files.length === 0 && validLinks.length === 0) {
-    return 'Attach at least 1 valid file (JPG/PNG/WebP/PDF) or add at least 1 proof link.';
+  if (files.length === 0) {
+    return 'Attach at least 1 valid image (JPG, PNG, or WebP) to submit proof.';
   }
 
   return null;
 }
 
-export function buildProofFormData(files: File[], links: string[], note: string): FormData {
+export function buildProofFormData(files: File[], note: string): FormData {
   const formData = new FormData();
 
   for (const file of files) {
     formData.append('Files', file);
-  }
-
-  for (const link of links) {
-    const trimmed = link.trim();
-    if (trimmed) {
-      formData.append('Links', trimmed);
-    }
   }
 
   if (note.trim()) {

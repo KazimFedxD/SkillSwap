@@ -313,7 +313,7 @@ export function LandingPage() {
               icon: CheckCircle2,
               gradient: 'from-emerald-500 to-teal-600',
               title: 'AI Proof Verification',
-              body: 'Submit images, PDFs, or public links. AI evaluates work in memory against your deliverables (>= 50% threshold) before partner verification.',
+              body: 'Submit image proof of your work. AI evaluates deliverables in memory (>= 50% threshold) before partner verification.',
             },
             {
               icon: FolderCheck,

@@ -1040,7 +1040,7 @@ export function FavourDetailPage() {
         open={proofOpen}
         onClose={() => setProofOpen(false)}
         title="Submit Favour Proof"
-        subtitle="Upload deliverables or public links for AI review (>= 50% required to advance to Verification)."
+        subtitle="Upload image proof (JPG, PNG, or WebP) for AI review (>= 50% required to advance to Verification)."
         isSubmitting={submitProofMutation.isPending}
         onSubmitProof={async (formData) => {
           await submitProofMutation.mutateAsync(formData);

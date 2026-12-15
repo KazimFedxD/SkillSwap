@@ -3,6 +3,8 @@ using SkillSwap.DTOs;
 using SkillSwap.Email;
 using SkillSwap.Email.EmailModels;
 using SkillSwap.Models;
+using SkillSwap.AI;
+using SkillSwap.AI.DTOs;
 
 namespace SkillSwap.Services;
 

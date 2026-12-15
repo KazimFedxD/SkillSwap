@@ -816,7 +816,7 @@ export function ExchangeDetailPage() {
         open={proofOpen}
         onClose={() => setProofOpen(false)}
         title="Submit Exchange Proof"
-        subtitle="Upload screenshots/PDFs or public work links for AI grading against your deliverables."
+        subtitle="Upload image proof (JPG, PNG, or WebP) for AI grading against your deliverables."
         isSubmitting={submitProofMutation.isPending}
         onSubmitProof={async (formData) => {
           const updated = await submitProofMutation.mutateAsync(formData);

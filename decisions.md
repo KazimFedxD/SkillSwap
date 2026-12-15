@@ -70,3 +70,27 @@
 - Light-only Cyber-Modern emails (`#F8FAFC` / `#FFFFFF`): diverges from the frontend's default dark theme (`ThemeContext` defaults to `'dark'`).
 - Introducing a shared RazorLight `_EmailLayout.cshtml`: unnecessary indirection that risks `CompileRenderStringAsync` template-key resolution edge cases when `EmailService` already compiles templates individually.
 - Embedding raw inline `<svg>` for the logo inside `.cshtml` templates: stripped by Gmail and inconsistently supported in Outlook desktop.
+
+
+## 2026-12-15 16:59 — Restrict Proof Submissions to Images Only (JPG, PNG, WebP)
+**Decision:** Restricted Exchange and Favour proof submissions across both frontend (`validation.ts`, `ProofSubmissionModal.tsx`) and backend (`ProofValidator.cs`) to require 1–5 image files (`image/jpeg`, `image/png`, `image/webp`, `<= 10 MB`), removing `application/pdf` support, hiding external proof URL inputs in the UI, rejecting non-empty `Links` on the backend, and adding magic-byte header verification (`MatchesImageSignature`) alongside MIME type checks. Preserved `Links`/`ProofLinks` fields on DTOs, models, email templates, and portfolio cards so historical records remain intact and future link/PDF support can be re-enabled without schema changes.
+**Why:**
+1. Current time constraints limit proof evaluation to direct image inputs rather than PDF parsing or external link scraping.
+2. Enforcing image-only validation on both the client (immediate UX feedback + clear "Images only for now" notice) and server (MIME + magic-byte signature verification) ensures malformed, spoofed, or link-only payloads cannot bypass the UI.
+3. Keeping `ProofLinks` on persisted models and `ValidateAndNormalize`'s return signature (`[]` for new submissions) avoids breaking existing completed Exchanges/Favours, portfolio rendering, or email templates.
+**Rejected:**
+- Deleting `ProofLinks` / `OfferorProofLinks` / `OffereeProofLinks` from DTOs, models, and `PortfolioCard`: unnecessary breaking churn for a temporary scope constraint and would break historical portfolio items.
+- Relying solely on HTML `accept` attributes or `IFormFile.ContentType`: easily bypassed via drag-and-drop or spoofed HTTP headers without magic-byte verification.
+
+
+## 2026-12-15 17:30 — Anthropic SDK AiService with Model-Name Prompt Dispatch & Thinking-Safe JSON Parsing
+**Decision:** Replaced the stub `AiService` with a complete `Anthropic` (`v13.21.0`) implementation under `backend/AI/`, mirroring `backend/Email/`'s model-driven design: moved `backend/DTOs/AiDTO.cs` into `backend/AI/DTOs/Response.cs`, added typed `AiRequest` models in `backend/AI/DTOs/Request.cs`, isolated all system prompts in `backend/AI/AiPrompts.cs` keyed strictly by `request.GetType().Name`, and returned an intermediate `AiApiResponse` DTO exposing `Thinking`, `RawText`, `JsonContent`, and `ParseContent<T>()`. Left `Thinking` unset on `MessageCreateParams` (relying on model default thinking) while stripping both SDK `ThinkingBlock`/`RedactedThinkingBlock` variants and inline `<think>...</think>` tags plus markdown fences before balanced JSON object extraction. Configured one automatic JSON-parse retry, fail-closed error handling for `EvaluateProofAsync`, safe fallback defaults (`10` pts/item, `5` bonus pts) for Exchange/Favour valuations, `NormalizeBaseUrl` trailing-`/v1` cleanup, `timeout = 60000` ms / `maxTokens = 4096` defaults, and `Singleton` DI registration for `IAiService`.
+**Why:**
+1. Separating prompts (`AiPrompts.cs`), request DTOs (`Request.cs`), and response DTOs (`Response.cs`) keeps prompt iteration clean and ensures adding a new AI workflow only requires a new `AiRequest` subclass + matching prompt entry.
+2. Dual thinking separation (`TryPickThinking` + `<think>` stripping + string-aware balanced `{...}` scanning) works reliably across both native Claude thinking blocks and Anthropic-compatible providers (e.g., MiniMax M4) without letting reasoning prose corrupt JSON deserialization.
+3. Failing closed on proof evaluation prevents broken/unconfigured AI endpoints from silently auto-approving unverified deliverables, while falling back on Exchange/Favour valuations keeps proposal/draft creation resilient.
+4. Registering `IAiService` as a singleton with lazy `AnthropicClient` initialization avoids per-request `HttpClient` socket exhaustion while keeping startup safe when `AISettings:apiKey` is unset.
+**Rejected:**
+- Sending explicit `ThinkingConfigEnabled` on every request: unnecessary and potentially rejected on Anthropic-compatible models (such as MiniMax M4) that enable thinking by default.
+- Failing closed on Exchange/Favour valuations or falling back to a passing score on proof evaluation: valuations can safely use neutral defaults during outages, whereas proof approval must never bypass AI inspection.
+- Registering `AiService` as `Scoped` while instantiating a fresh `AnthropicClient` per request: risks socket exhaustion under load.

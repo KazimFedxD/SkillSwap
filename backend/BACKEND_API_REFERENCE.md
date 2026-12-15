@@ -38,7 +38,7 @@
 
 ### Intentionally Deferred / Stubbed Components
 - **Email (`backend/Email/`):** Deferred (out of scope). Registered in `Program.cs` (`EmailSettings`, `IRazorLightEngine`, `IEmailService`), untouched and not injected into any service or controller.
-- **AI Evaluation (`backend/Services/AiService.cs`):** Minimal `async` stub (`Task<T>` with `CancellationToken`) and zero external SDK/`HttpClient` dependencies so real `await` LLM calls can be dropped in manually later without changing any caller signatures (see Section 5).
+- **AI Evaluation (`backend/AI/`):** Powered by the official `Anthropic` C# SDK (`v13.21.0`) configured via `AISettings` (`baseUrl`, `apiKey`, `modelName`, `timeout`, `maxTokens`) and registered as a singleton. Prompts live solely in `backend/AI/AiPrompts.cs` and are resolved by request DTO type name (`backend/AI/DTOs/Request.cs` → `AiApiResponse` in `backend/AI/DTOs/Response.cs`). Thinking blocks and `<think>` tags are stripped cleanly before JSON parsing.
 
 ---
 
@@ -85,10 +85,11 @@ All feature services are registered as **Scoped** in `Program.cs`. Methods are s
 - `GetSkillById(int id)`, `GetUsersBySkill(List<string> skillNames, MatchMode matchMode = MatchMode.All, ListingType listingType = ListingType.Offered)` (groups by `UserId`).
 - `CreateSkill(...)` / `UpdateSkill(...)` / `DeleteSkill(int id, int userId)` — Enforces owner check on update/delete, updates `Skill.CategoryId` & `UpdatedAt`, keeps `Category.SkillCount` synchronized, and blocks deletion if referenced by any `Exchange` or `Favour`.
 
-### `AiService : IAiService` *(Async Stub)*
-- `Task<AiExchangeValuationResult> EvaluateExchangeAsync(..., CancellationToken cancellationToken = default)` → `10` pts per item, `5` bonus points per side.
-- `Task<AiFavourValuationResult> EvaluateFavourAsync(..., CancellationToken cancellationToken = default)` → `10` pts per item, `5` bonus points.
-- `Task<AiProofEvaluationResult> EvaluateProofAsync(..., CancellationToken cancellationToken = default)` → `Score = 85.0`, stub summary.
+### `AiService : IAiService` (`backend/AI/AiService.cs`, Singleton)
+- `SendRequestAsync(AiRequest request, string? retryReminder = null, CancellationToken cancellationToken = default)` → Resolves prompt from `AiPrompts` by `request.GetType().Name`, attaches Base64 image blocks when present, invokes `AnthropicClient.Messages.Create`, separates `ThinkingBlock` / `<think>` text from JSON, and returns `AiApiResponse` (`ParseContent<T>()`).
+- `EvaluateExchangeAsync(...)` → Evaluates exchange items (`5–50` pts/item) + description bonuses (`0–20` pts/side); retries once on malformed JSON; falls back to `10` pts/item + `5` bonus pts if AI is unavailable.
+- `EvaluateFavourAsync(...)` → Evaluates favour items (`5–50` pts/item) + description bonus (`0–20` pts); retries once on malformed JSON; falls back to `10` pts/item + `5` bonus pts if AI is unavailable.
+- `EvaluateProofAsync(...)` → Encodes uploaded proof images to Base64 in memory and scores completion (`0.0–100.0`, `>= 50.0` passes); retries once on malformed JSON; **fails closed** (throws `InvalidOperationException` → HTTP `400`) on AI errors so unverified proof never auto-passes.
 
 ### `ExchangeService : IExchangeService` (`DataManager db, IAiService ai`)
 - **Methods:** `GetUserExchanges`, `GetExchangeById`, `CreateExchangeAsync`, `CounterExchangeAsync`, `AcceptExchange`, `RejectExchange`, `CancelExchange`, `CompleteExchangeItem`, `UncompleteExchangeItem`, `CompleteExchangeAsync`, `VerifyExchangeCompletion`, `RefuteExchangeCompletion`.
@@ -97,7 +98,7 @@ All feature services are registered as **Scoped** in `Program.cs`. Methods are s
   - `AcceptExchange` / `RejectExchange`: Offeree only when `Offered`.
   - `CancelExchange`: Offeror only when `Offered`.
   - `CompleteExchangeItem` / `UncompleteExchangeItem`: Provider toggles `IsCompleted` while `Accepted` (or `Refuted` if caller's side is not currently submitted).
-  - `CompleteExchangeAsync` (Submit Proof): Requires all caller's items completed + at least 1 proof file or non-empty link. File constraints (in-memory only): max 5 files, `> 0` and `<= 10 MB`, `image/jpeg | image/png | image/webp | application/pdf`. Calls `await ai.EvaluateProofAsync(...)`; **scores `< 50.0` are rejected without saving**; re-checks status & side completion after `await`. When both `IsOfferedCompleted && IsRequestedCompleted` become `true`, status moves to `PendingVerification`.
+  - `CompleteExchangeAsync` (Submit Proof): Requires all caller's items completed + at least 1 valid proof image (external links and PDFs are currently rejected). File constraints (in-memory only): 1–5 files, `> 0` and `<= 10 MB`, `image/jpeg | image/png | image/webp` with magic-byte signature verification. Calls `await ai.EvaluateProofAsync(...)`; **scores `< 50.0` are rejected without saving**; re-checks status & side completion after `await`. When both `IsOfferedCompleted && IsRequestedCompleted` become `true`, status moves to `PendingVerification`.
   - `RefuteExchangeCompletion`: In `PendingVerification`, resets **only** the other party's completion & caller's ok flag, records refute reason, and moves to `Refuted`.
   - `VerifyExchangeCompletion`: In `PendingVerification`, Offeror sets `OfferorsOk = true` (verifying Offeree), Offeree sets `OffereesOk = true` (verifying Offeror). When both are `true`, status becomes `Completed` and payouts settle:
     - `offerorEarned = Round(TotalOfferedPoints * (OfferorCompletionScore / 100.0), AwayFromZero)`
@@ -177,7 +178,7 @@ All endpoints require `[Authorize]`. `ExchangeItemResponse` hides per-item `Poin
 | `POST` | `/api/Exchange/{exchangeId}/cancel` | `[Authorize]` | Route: `exchangeId` | `ExchangeResponse` | `400`, `401`, `404` |
 | `POST` | `/api/Exchange/{exchangeId}/items/{exchangeItemId}/complete` | `[Authorize]` | Route: `exchangeId`, `exchangeItemId` | `ExchangeResponse` | `400`, `401`, `404` |
 | `POST` | `/api/Exchange/{exchangeId}/items/{exchangeItemId}/uncomplete` | `[Authorize]` | Route: `exchangeId`, `exchangeItemId` | `ExchangeResponse` | `400`, `401`, `404` |
-| `POST` | `/api/Exchange/{exchangeId}/complete` | `[Authorize]` | `multipart/form-data` `CompleteExchangeRequest`: `files[]?`, `links[]?`, `note?` | `ExchangeResponse` | `400`, `401`, `404` |
+| `POST` | `/api/Exchange/{exchangeId}/complete` | `[Authorize]` | `multipart/form-data` `CompleteExchangeRequest`: `files[]` (1–5 images), `note?` (`links[]` rejected) | `ExchangeResponse` | `400`, `401`, `404` |
 | `POST` | `/api/Exchange/{exchangeId}/verify` | `[Authorize]` | Route: `exchangeId` | `ExchangeResponse` | `400`, `401`, `404` |
 | `POST` | `/api/Exchange/{exchangeId}/refute` | `[Authorize]` | Route: `exchangeId`; JSON `RefuteRequest?`: `{ reason? }` | `ExchangeResponse` | `400`, `401`, `404` |
 
@@ -196,7 +197,7 @@ All endpoints require `[Authorize]`. `FavourResponse` includes `baseAiPoints`, `
 | `POST` | `/api/Favour/{favourId}/reject` | `[Authorize]` | Route: `favourId` | `FavourResponse` (`Rejected`, refunded) | `400`, `401`, `404` |
 | `POST` | `/api/Favour/{favourId}/items/{itemId}/complete` | `[Authorize]` | Route: `favourId`, `itemId` | `FavourResponse` | `400`, `401`, `404` |
 | `POST` | `/api/Favour/{favourId}/items/{itemId}/uncomplete` | `[Authorize]` | Route: `favourId`, `itemId` | `FavourResponse` | `400`, `401`, `404` |
-| `POST` | `/api/Favour/{favourId}/complete` | `[Authorize]` | `multipart/form-data` `CompleteFavourRequest`: `files[]?`, `links[]?`, `note?` | `FavourResponse` (`PendingVerification`) | `400`, `401`, `404` |
+| `POST` | `/api/Favour/{favourId}/complete` | `[Authorize]` | `multipart/form-data` `CompleteFavourRequest`: `files[]` (1–5 images), `note?` (`links[]` rejected) | `FavourResponse` (`PendingVerification`) | `400`, `401`, `404` |
 | `POST` | `/api/Favour/{favourId}/verify` | `[Authorize]` | Route: `favourId` | `FavourResponse` (`Completed`, paid out) | `400`, `401`, `404` |
 | `POST` | `/api/Favour/{favourId}/refute` | `[Authorize]` | Route: `favourId`; JSON `RefuteRequest?`: `{ reason? }` | `FavourResponse` (`Refuted`) | `400`, `401`, `404` |
 
@@ -221,11 +222,8 @@ All endpoints require `[Authorize]`. `FavourResponse` includes `baseAiPoints`, `
 
 ## 5. Next Steps Hook Guide
 
-### Hooking Up Real LLM Calls (`backend/Services/AiService.cs`)
-All 3 methods in `Services/AiService.cs` are already `public async Task<...>` with `CancellationToken` propagated from the controllers, so you only need to replace the stub bodies (`await Task.CompletedTask;`) with your real `await` LLM HTTP/SDK calls — zero changes needed in `ExchangeService`, `FavourService`, or controllers:
-1. `EvaluateExchangeAsync(string title, string offerorDescription, List<ExchangeItem> offeredItems, string offereeDescription, List<ExchangeItem> requestedItems, CancellationToken cancellationToken = default)` → Return `AiExchangeValuationResult` with per-item points (`OfferedItemPoints`, `RequestedItemPoints`) and description bonus points.
-2. `EvaluateFavourAsync(string title, string description, List<ExchangeItem> requestedItems, CancellationToken cancellationToken = default)` → Return `AiFavourValuationResult` with `RequestedItemPoints` and `BonusPoints`.
-3. `EvaluateProofAsync(string taskDescription, List<ExchangeItem> items, List<IFormFile>? files, List<string>? links, string? note, CancellationToken cancellationToken = default)` → Read `IFormFile` streams in memory (e.g. Base64 encode for multimodal prompts), evaluate against the task description/items, and return `AiProofEvaluationResult` (`Score` `0.0`–`100.0`, `Summary`). Scores `< 50.0` automatically reject proof submission before persistence.
+### AI Configuration (`backend/AI/`)
+Configure `AISettings:apiKey` (via `dotnet user-secrets` or environment variables) alongside `AISettings:baseUrl`, `AISettings:modelName`, `AISettings:timeout` (default `60000` ms), and `AISettings:maxTokens` (default `4096`). `AiService` normalizes trailing `/v1` on `baseUrl` automatically and handles both Anthropic native `ThinkingBlock`s and inline `<think>...</think>` tags without sending an explicit `thinking` request parameter.
 
 ### Hooking Up Email Notifications Later (`IEmailService`)
 `IEmailService` is already registered in `Program.cs`. Suggested injection points when email work resumes:

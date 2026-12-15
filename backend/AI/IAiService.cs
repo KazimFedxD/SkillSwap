@@ -1,7 +1,7 @@
-using SkillSwap.DTOs;
+using SkillSwap.AI.DTOs;
 using SkillSwap.Models;
 
-namespace SkillSwap.Services;
+namespace SkillSwap.AI;
 
 public interface IAiService
 {

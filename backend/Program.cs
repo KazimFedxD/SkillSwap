@@ -10,6 +10,7 @@ using RazorLight;
 using SkillSwap.Data;
 using SkillSwap.Services;
 using SkillSwap.Email;
+using SkillSwap.AI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,7 +39,6 @@ builder.Services.AddScoped<IExchangeService, ExchangeService>();
 builder.Services.AddScoped<IFavourService, FavourService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<IUserService, UserService>();
-builder.Services.AddScoped<IAiService, AiService>();
 
 
 builder.Services.AddSingleton<DataManager>();
@@ -56,14 +56,20 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
     };
 });
 
-builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
-
 builder.Services.AddSingleton<IRazorLightEngine>(_ => new RazorLightEngineBuilder()
     .UseFileSystemProject(Path.Combine(AppContext.BaseDirectory, "Email", "Templates"))
     .UseMemoryCachingProvider()
     .Build());
 
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+
+
 builder.Services.AddScoped<IEmailService, EmailService>();
+
+builder.Services.Configure<AISettings>(builder.Configuration.GetSection("AISettings"));
+
+builder.Services.AddSingleton<IAiService, AiService>();
+
 
 var app = builder.Build();
 
