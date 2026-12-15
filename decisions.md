@@ -58,3 +58,15 @@
 - `Task.WhenAll` across dual-recipient emails (risks SMTP rate-limiting on Gmail and concurrent first-compile cache misses on identical RazorLight keys).
 - Letting SMTP exceptions bubble up as HTTP `500` after `db.SaveChanges()` already persisted the mutation.
 - Sending both `ExchangeVerifiedPartner` (`WaitingOnYourVerification = false`) and `ExchangeCompleted` on the final verification click.
+
+## 2026-12-15 16:35 — Dark Cyber-Modern Email Template System & RazorLight Demo Regeneration
+**Decision:** Redesigned all 28 self-contained RazorLight email templates in `backend/Email/Templates/*.cshtml` and the local preview gallery (`email-demos/index.html` + 28 rendered `.html` files) from the legacy warm Barter Ledger theme (`#F6F2EA` / `#161513` / `#D94E28` / `Fraunces` / brutalist offset shadows) to the redesigned frontend's dark-first **Vibrant Cyber-Modern** theme (`#040712` cyber-grid canvas, `#0A1020` rounded-2xl cards, `#111B33` inset surfaces, `#F8FAFC`/`#CBD5E1`/`#94A3B8` typography in `Plus Jakarta Sans` + `JetBrains Mono`, gradient-bordered `SkillSwap` emblem, `rounded-full` status pills matching `StatusBadge.tsx`, gradient `Button.tsx` CTAs, and Amber/Emerald `DualBalanceHud` metric cards). Kept every `.cshtml` template self-contained with inline table CSS, solid-hex fallbacks alongside CSS linear gradients, and `<meta name="color-scheme" content="dark">`, and rendered all 28 `email-demos/*.html` files directly through `EmailService.RenderTemplate` + `RazorLightEngine`.
+**Why:**
+1. The frontend redesign (`1f7116e`) defaulted SkillSwap to a dark obsidian Cyber-Modern visual language, leaving transactional emails visually disconnected on the old warm-paper theme.
+2. Keeping all 28 `.cshtml` files self-contained preserves zero-change compatibility with `EmailService.RenderTemplate` (`CompileRenderStringAsync`), `backend.csproj` `<Content Update>`, and all 28 `EmailModels` without introducing RazorLight layout resolution risk.
+3. Email clients (notably Gmail) strip inline `<svg>` elements; using a styled gradient-framed HTML table emblem (`&#8644;`) inside `.cshtml` emails while using the animated SVG `SkillSwapLogo` inside the browser-only `email-demos/index.html` gallery guarantees reliable rendering across inbox clients and rich fidelity in the browser preview.
+4. Generating `email-demos/*.html` via the real `EmailService.RenderTemplate` pipeline validates that all 28 Razor templates compile cleanly under RazorLight and guarantees the demos match production HTML byte-for-byte.
+**Rejected:**
+- Light-only Cyber-Modern emails (`#F8FAFC` / `#FFFFFF`): diverges from the frontend's default dark theme (`ThemeContext` defaults to `'dark'`).
+- Introducing a shared RazorLight `_EmailLayout.cshtml`: unnecessary indirection that risks `CompileRenderStringAsync` template-key resolution edge cases when `EmailService` already compiles templates individually.
+- Embedding raw inline `<svg>` for the logo inside `.cshtml` templates: stripped by Gmail and inconsistently supported in Outlook desktop.
