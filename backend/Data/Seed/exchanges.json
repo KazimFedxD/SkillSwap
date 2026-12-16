@@ -12,11 +12,10 @@
         "providerId": 3,
         "note": "Hero, pricing and contact sections, responsive.",
         "points": 40,
-        "deadline": "2026-12-25T12:00:00.0000000Z",
+        "deadline": "2026-12-25T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-11T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-11T12:00:00Z"
       }
     ],
     "requestedItems": [
@@ -27,11 +26,10 @@
         "providerId": 5,
         "note": "Primary mark plus two variants.",
         "points": 30,
-        "deadline": "2026-12-25T12:00:00.0000000Z",
+        "deadline": "2026-12-25T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-11T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-11T12:00:00Z"
       }
     ],
     "offerorDescription": "I have the design tokens and can build the page in a week.",
@@ -41,8 +39,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -60,9 +58,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-10T12:00:00.000000000Z",
-    "updatedAt": "2026-12-12T12:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-10T12:00:00Z",
+    "updatedAt": "2026-12-12T12:00:00Z"
   },
   {
     "id": 2,
@@ -77,11 +74,10 @@
         "providerId": 5,
         "note": "Marks, palette and type scale.",
         "points": 35,
-        "deadline": "2026-12-27T12:00:00.0000000Z",
+        "deadline": "2026-12-27T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-12T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-12T12:00:00Z"
       }
     ],
     "requestedItems": [
@@ -92,11 +88,10 @@
         "providerId": 3,
         "note": "Hero, pricing, contact.",
         "points": 45,
-        "deadline": "2026-12-27T12:00:00.0000000Z",
+        "deadline": "2026-12-27T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-12T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-12T12:00:00Z"
       }
     ],
     "offerorDescription": "Happy to trade identity work for the build, with a longer timeline.",
@@ -106,8 +101,8 @@
     "exchangeStatus": "Countered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -125,9 +120,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-10T12:00:00.000000000Z",
-    "updatedAt": "2026-12-12T12:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-10T12:00:00Z",
+    "updatedAt": "2026-12-12T12:00:00Z"
   },
   {
     "id": 3,
@@ -142,11 +136,10 @@
         "providerId": 4,
         "note": "Authenticated endpoints with paging and filters.",
         "points": 60,
-        "deadline": "2026-12-28T12:00:00.0000000Z",
+        "deadline": "2026-12-28T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-08T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-08T12:00:00Z"
       }
     ],
     "requestedItems": [
@@ -157,11 +150,10 @@
         "providerId": 6,
         "note": "Nightly extract with checks and a clean schema.",
         "points": 55,
-        "deadline": "2026-12-28T12:00:00.0000000Z",
+        "deadline": "2026-12-28T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-08T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-08T12:00:00Z"
       }
     ],
     "offerorDescription": "I can expose the sales tables as a clean API.",
@@ -171,8 +163,8 @@
     "exchangeStatus": "Accepted",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -190,9 +182,8 @@
     "offereeAcceptance": true,
     "offerorsOk": true,
     "offereesOk": false,
-    "createdAt": "2026-12-10T12:00:00.000000000Z",
-    "updatedAt": "2026-12-12T12:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-10T12:00:00Z",
+    "updatedAt": "2026-12-12T12:00:00Z"
   },
   {
     "id": 4,
@@ -207,11 +198,11 @@
         "providerId": 8,
         "note": "Eight second animated intro with sound design.",
         "points": 45,
-        "deadline": "2026-12-19T12:00:00.0000000Z",
+        "deadline": "2026-12-19T12:00:00Z",
         "isCompleted": true,
         "active": true,
-        "createdAt": "2026-12-02T12:00:00.000000000Z",
-        "updatedAt": "2026-12-03T12:00:00.000000000Z"
+        "createdAt": "2026-12-02T12:00:00Z",
+        "updatedAt": "2026-12-03T12:00:00Z"
       }
     ],
     "requestedItems": [
@@ -222,11 +213,11 @@
         "providerId": 9,
         "note": "Two-week rollout across three channels.",
         "points": 35,
-        "deadline": "2026-12-19T12:00:00.0000000Z",
+        "deadline": "2026-12-19T12:00:00Z",
         "isCompleted": true,
         "active": true,
-        "createdAt": "2026-12-02T12:00:00.000000000Z",
-        "updatedAt": "2026-12-03T12:00:00.000000000Z"
+        "createdAt": "2026-12-02T12:00:00Z",
+        "updatedAt": "2026-12-03T12:00:00Z"
       }
     ],
     "offerorDescription": "Animation and sound are covered, delivered ahead of schedule.",
@@ -236,8 +227,8 @@
     "exchangeStatus": "Completed",
     "isOfferedCompleted": true,
     "isRequestedCompleted": true,
-    "offerorCompletionScore": 92.0,
-    "offereeCompletionScore": 88.0,
+    "offerorCompletionScore": 92,
+    "offereeCompletionScore": 88,
     "offerorCompletionScoreNote": "Intro delivered early, motion quality above the brief.",
     "offereeCompletionScoreNote": "Campaign plan was complete and easy to execute.",
     "offerorProofLinks": [
@@ -257,9 +248,9 @@
     "offereeAcceptance": true,
     "offerorsOk": true,
     "offereesOk": true,
-    "createdAt": "2026-12-02T12:00:00.000000000Z",
-    "updatedAt": "2026-12-04T12:00:00.000000000Z",
-    "completedAt": "2026-12-05T12:00:00.000000000Z"
+    "createdAt": "2026-12-02T12:00:00Z",
+    "updatedAt": "2026-12-04T12:00:00Z",
+    "completedAt": "2026-12-05T12:00:00Z"
   },
   {
     "id": 5,
@@ -274,11 +265,10 @@
         "providerId": 7,
         "note": "Quickstart, auth guide and endpoint reference.",
         "points": 50,
-        "deadline": "2026-12-30T12:00:00.0000000Z",
+        "deadline": "2026-12-30T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-07T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-07T12:00:00Z"
       }
     ],
     "requestedItems": [
@@ -289,11 +279,10 @@
         "providerId": 1,
         "note": "A live session on the schema so the docs match reality.",
         "points": 40,
-        "deadline": "2026-12-30T12:00:00.0000000Z",
+        "deadline": "2026-12-30T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-07T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-07T12:00:00Z"
       }
     ],
     "offerorDescription": "I will write it in plain English with runnable examples.",
@@ -303,8 +292,8 @@
     "exchangeStatus": "PendingVerification",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -322,9 +311,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-10T12:00:00.000000000Z",
-    "updatedAt": "2026-12-12T12:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-10T12:00:00Z",
+    "updatedAt": "2026-12-12T12:00:00Z"
   },
   {
     "id": 6,
@@ -339,11 +327,10 @@
         "providerId": 10,
         "note": "Build, test and deploy stages with rollback.",
         "points": 55,
-        "deadline": "2026-12-24T12:00:00.0000000Z",
+        "deadline": "2026-12-24T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-09T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-09T12:00:00Z"
       }
     ],
     "requestedItems": [
@@ -354,11 +341,10 @@
         "providerId": 2,
         "note": "A short walkthrough of the Vue codebase.",
         "points": 30,
-        "deadline": "2026-12-24T12:00:00.0000000Z",
+        "deadline": "2026-12-24T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-09T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-09T12:00:00Z"
       }
     ],
     "offerorDescription": "Pipeline in place with preview environments.",
@@ -368,8 +354,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -387,9 +373,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-10T12:00:00.000000000Z",
-    "updatedAt": "2026-12-12T12:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-10T12:00:00Z",
+    "updatedAt": "2026-12-12T12:00:00Z"
   },
   {
     "id": 7,
@@ -404,11 +389,10 @@
         "providerId": 9,
         "note": "Three vertical cuts with captions and hooks.",
         "points": 40,
-        "deadline": "2026-12-22T12:00:00.0000000Z",
+        "deadline": "2026-12-22T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-10T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-10T12:00:00Z"
       },
       {
         "id": 2,
@@ -417,11 +401,10 @@
         "providerId": 9,
         "note": "Channel plan and posting schedule.",
         "points": 25,
-        "deadline": "2026-12-22T12:00:00.0000000Z",
+        "deadline": "2026-12-22T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-10T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-10T12:00:00Z"
       }
     ],
     "requestedItems": [
@@ -432,11 +415,10 @@
         "providerId": 3,
         "note": "A clickable hero prototype for the campaign header.",
         "points": 20,
-        "deadline": "2026-12-22T12:00:00.0000000Z",
+        "deadline": "2026-12-22T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-10T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-10T12:00:00Z"
       }
     ],
     "offerorDescription": "Three edits plus the campaign plan in one package.",
@@ -446,8 +428,8 @@
     "exchangeStatus": "Accepted",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -465,9 +447,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-10T12:00:00.000000000Z",
-    "updatedAt": "2026-12-12T12:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-10T12:00:00Z",
+    "updatedAt": "2026-12-12T12:00:00Z"
   },
   {
     "id": 8,
@@ -482,11 +463,10 @@
         "providerId": 1,
         "note": "Typed queries the finance team can self-serve.",
         "points": 45,
-        "deadline": "2026-12-26T12:00:00.0000000Z",
+        "deadline": "2026-12-26T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-10T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-10T12:00:00Z"
       }
     ],
     "requestedItems": [
@@ -497,11 +477,10 @@
         "providerId": 4,
         "note": "Revenue, cost and cash flow with scenarios.",
         "points": 50,
-        "deadline": "2026-12-26T12:00:00.0000000Z",
+        "deadline": "2026-12-26T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-10T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-10T12:00:00Z"
       }
     ],
     "offerorDescription": "I can give the finance team a self-serve reporting layer.",
@@ -511,8 +490,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -530,9 +509,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-10T12:00:00.000000000Z",
-    "updatedAt": "2026-12-12T12:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-10T12:00:00Z",
+    "updatedAt": "2026-12-12T12:00:00Z"
   },
   {
     "id": 9,
@@ -547,11 +525,10 @@
         "providerId": 7,
         "note": "Rewrite of the three pricing tiers.",
         "points": 25,
-        "deadline": "2026-12-18T12:00:00.0000000Z",
+        "deadline": "2026-12-18T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-12T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-12T12:00:00Z"
       }
     ],
     "requestedItems": [
@@ -562,11 +539,10 @@
         "providerId": 9,
         "note": "Search and display plan for the new pricing page.",
         "points": 25,
-        "deadline": "2026-12-18T12:00:00.0000000Z",
+        "deadline": "2026-12-18T12:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-12T12:00:00.000000000Z",
-        "updatedAt": null
+        "createdAt": "2026-12-12T12:00:00Z"
       }
     ],
     "offerorDescription": "New copy that says what each tier is for.",
@@ -576,8 +552,8 @@
     "exchangeStatus": "Canceled",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -595,8 +571,7 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-10T12:00:00.000000000Z",
-    "updatedAt": "2026-12-12T12:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-10T12:00:00Z",
+    "updatedAt": "2026-12-12T12:00:00Z"
   }
 ]
