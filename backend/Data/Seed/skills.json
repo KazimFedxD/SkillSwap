@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "name": "Backend",
+    "description": "",
+    "proficiencyLevel": 4.5,
+    "listingType": "Offered",
+    "categoryId": 1,
+    "userId": 1,
+    "createdAt": "2026-12-11T12:17:43.2188503Z",
+    "updatedAt": "2026-12-11T12:17:43.2188504Z"
+  },
+  {
+    "id": 2,
+    "name": "Frontend",
+    "description": "",
+    "proficiencyLevel": 3.5,
+    "listingType": "Offered",
+    "categoryId": 1,
+    "userId": 1,
+    "createdAt": "2026-12-11T12:17:52.9458913Z",
+    "updatedAt": "2026-12-11T12:17:52.9458914Z"
+  },
+  {
+    "id": 3,
+    "name": "Logo Design",
+    "description": "",
+    "proficiencyLevel": 5,
+    "listingType": "Offered",
+    "categoryId": 2,
+    "userId": 2,
+    "createdAt": "2026-12-11T12:18:56.2766229Z",
+    "updatedAt": "2026-12-11T12:18:56.2766229Z"
+  },
+  {
+    "id": 4,
+    "name": "SEO",
+    "description": "",
+    "proficiencyLevel": 3.5,
+    "listingType": "Offered",
+    "categoryId": 3,
+    "userId": 2,
+    "createdAt": "2026-12-11T12:19:02.3504691Z",
+    "updatedAt": "2026-12-11T12:19:02.3504692Z"
+  }
+]

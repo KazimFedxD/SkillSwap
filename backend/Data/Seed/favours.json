@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "requesterId": 1,
+    "providerId": 2,
+    "title": "facvoru m e",
+    "description": "i need a fabour",
+    "requestedItems": [
+      {
+        "id": 1,
+        "title": "sdfasdff",
+        "skillId": 4,
+        "providerId": 2,
+        "note": "dasasdsdaasd",
+        "points": 10,
+        "deadline": "2026-12-18T18:00:00Z",
+        "isCompleted": true,
+        "active": true,
+        "createdAt": "2026-12-11T12:26:32.5315155Z",
+        "updatedAt": "2026-12-11T12:27:07.9265668Z"
+      }
+    ],
+    "aiBonusPoints": 5,
+    "extraBonusPoints": 4,
+    "favourStatus": "Completed",
+    "isProviderCompleted": true,
+    "requesterVerified": true,
+    "completionScore": 85,
+    "completionScoreNote": "Stub AI proof evaluation passed.",
+    "proofLinks": [],
+    "proofNote": "",
+    "refuteReason": "",
+    "antiFarmingCapped": false,
+    "awardedFavourPoints": 24,
+    "awardedReputationPoints": 32,
+    "createdAt": "2026-12-11T12:26:32.5332057Z",
+    "updatedAt": "2026-12-11T12:27:22.7426211Z",
+    "completedAt": "2026-12-11T12:27:22.7425452Z"
+  }
+]

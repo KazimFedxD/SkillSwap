@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "username": "FedxD",
+    "email": "abbaskazim135@gmail.com",
+    "passwordHash": "AQAAAAIAAYagAAAAENn/egiXBFJgu74dqKqMfNiPg7XhtfFQ10KIyDF2dwrmet6rhQ5JB/46ZaulEvz/TQ==",
+    "bio": "",
+    "reputationScore": 21,
+    "favourPoints": 2,
+    "rating": 4,
+    "ratingCount": 1,
+    "createdAt": "2026-12-11T12:16:58.9249492Z",
+    "updatedAt": "2026-12-15T12:49:10.1285397Z",
+    "isAdmin": false,
+    "refreshToken": null,
+    "refreshTokenExpiryTime": null
+  },
+  {
+    "id": 2,
+    "username": "FedxDAlt",
+    "email": "fedxdofficial@gmail.com",
+    "passwordHash": "AQAAAAIAAYagAAAAEG7kH9ZZ86v1HoaiiKc1aEr4lTkI2aKiLPoWLPQaHnuPKRanEaDTUHUGVId6ejOPjw==",
+    "bio": "",
+    "reputationScore": 53,
+    "favourPoints": 45,
+    "rating": 1,
+    "ratingCount": 1,
+    "createdAt": "2026-12-11T12:18:22.8151363Z",
+    "updatedAt": "2026-12-11T13:07:22.8072245Z",
+    "isAdmin": false,
+    "refreshToken": null,
+    "refreshTokenExpiryTime": null
+  }
+]

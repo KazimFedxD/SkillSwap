@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "targetType": "Exchange",
+    "targetId": 2,
+    "reviewerId": 2,
+    "revieweeId": 1,
+    "rating": 4,
+    "comment": "nigga is nice",
+    "createdAt": "2026-12-11T12:25:23.8762968Z"
+  },
+  {
+    "id": 2,
+    "targetType": "Exchange",
+    "targetId": 2,
+    "reviewerId": 1,
+    "revieweeId": 2,
+    "rating": 1,
+    "comment": "not nice nigga",
+    "createdAt": "2026-12-11T12:25:42.1401219Z"
+  }
+]

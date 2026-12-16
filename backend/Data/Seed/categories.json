@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Programming",
+    "description": "All programming related skills.",
+    "skillCount": 2
+  },
+  {
+    "id": 2,
+    "name": "Design",
+    "description": "Graphic and UI/UX design skills.",
+    "skillCount": 1
+  },
+  {
+    "id": 3,
+    "name": "Marketing",
+    "description": "Marketing and sales skills.",
+    "skillCount": 1
+  }
+]
