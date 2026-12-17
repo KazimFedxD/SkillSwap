@@ -2,49 +2,85 @@
   {
     "id": 1,
     "name": "Programming",
-    "description": "All programming related skills.",
-    "skillCount": 7
+    "description": "Software engineering, web, mobile and anything that compiles.",
+    "skillCount": 33
   },
   {
     "id": 2,
     "name": "Design",
-    "description": "Graphic and UI/UX design skills.",
-    "skillCount": 3
+    "description": "Product design, brand identity, illustration and interface work.",
+    "skillCount": 11
   },
   {
     "id": 3,
     "name": "Marketing",
-    "description": "Marketing and sales skills.",
-    "skillCount": 3
+    "description": "Growth, campaigns, ads, SEO and social media.",
+    "skillCount": 10
   },
   {
     "id": 4,
     "name": "Data & AI",
-    "description": "Data engineering, analytics and machine learning.",
-    "skillCount": 3
+    "description": "Data engineering, analytics, machine learning and forecasting.",
+    "skillCount": 10
   },
   {
     "id": 5,
     "name": "Video & Motion",
-    "description": "Video editing, motion graphics and animation.",
-    "skillCount": 3
+    "description": "Editing, motion graphics, animation and 3D.",
+    "skillCount": 12
   },
   {
     "id": 6,
     "name": "Audio & Music",
-    "description": "Recording, mixing, mastering and sound design.",
-    "skillCount": 1
+    "description": "Recording, mixing, instruments and sound design.",
+    "skillCount": 7
   },
   {
     "id": 7,
     "name": "Writing & Content",
-    "description": "Copywriting, technical writing and SEO.",
-    "skillCount": 2
+    "description": "Copywriting, technical writing, editing and translation.",
+    "skillCount": 8
   },
   {
     "id": 8,
     "name": "Business & Finance",
-    "description": "Strategy, modelling, pitching and operations.",
-    "skillCount": 2
+    "description": "Strategy, modelling, operations and pitching.",
+    "skillCount": 10
+  },
+  {
+    "id": 9,
+    "name": "Photography",
+    "description": "Product, portrait, event and studio photography.",
+    "skillCount": 6
+  },
+  {
+    "id": 10,
+    "name": "Languages & Teaching",
+    "description": "Language tutoring, coaching and curriculum work.",
+    "skillCount": 5
+  },
+  {
+    "id": 11,
+    "name": "Events & Community",
+    "description": "Events, workshops and community running.",
+    "skillCount": 6
+  },
+  {
+    "id": 12,
+    "name": "Legal & Compliance",
+    "description": "Contracts, filings, privacy and compliance basics.",
+    "skillCount": 5
+  },
+  {
+    "id": 13,
+    "name": "Health & Fitness",
+    "description": "Training, nutrition, physiotherapy and wellness.",
+    "skillCount": 5
+  },
+  {
+    "id": 14,
+    "name": "Trades & Practical",
+    "description": "Repair, catering, gardening and hands-on work.",
+    "skillCount": 6
   }
 ]
