@@ -3,12 +3,12 @@
     "id": 1,
     "name": "GraphQL API Design",
     "description": "Schema design, resolvers and query-cost control for larger clients.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 1,
-    "createdAt": "2026-11-26T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-11-26T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 2,
@@ -18,19 +18,19 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 1,
-    "createdAt": "2026-11-18T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-18T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 3,
     "name": "PostgreSQL Tuning",
     "description": "Indexes, query plans and keeping the database boring.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 1,
-    "createdAt": "2026-11-04T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-04T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 4,
@@ -40,19 +40,19 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 2,
-    "createdAt": "2026-11-02T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-11-02T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 5,
     "name": "Background Jobs & Queues",
     "description": "Reliable async work without losing your mind.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 2,
-    "createdAt": "2026-11-22T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-22T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 6,
@@ -62,8 +62,8 @@
     "listingType": "Offered",
     "categoryId": 3,
     "userId": 2,
-    "createdAt": "2026-11-10T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-11-10T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 7,
@@ -73,19 +73,19 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 3,
-    "createdAt": "2026-11-04T11:00:00.000000000Z",
-    "updatedAt": "2026-12-12T11:00:00.000000000Z"
+    "createdAt": "2026-11-04T11:00:00Z",
+    "updatedAt": "2026-12-12T11:00:00Z"
   },
   {
     "id": 8,
     "name": "Tailwind Design Systems",
     "description": "Utility-first styling that stays consistent as the product grows.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 3,
-    "createdAt": "2026-11-24T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-11-24T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 9,
@@ -95,19 +95,19 @@
     "listingType": "Offered",
     "categoryId": 2,
     "userId": 3,
-    "createdAt": "2026-11-04T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-11-04T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 10,
     "name": "ASP.NET Core API Development",
     "description": "REST APIs with EF Core, JWT auth and clean separation of concerns.",
-    "proficiencyLevel": 5.0,
+    "proficiencyLevel": 5,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 4,
-    "createdAt": "2026-11-25T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-25T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 11,
@@ -117,19 +117,19 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 4,
-    "createdAt": "2026-11-09T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-11-09T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 12,
     "name": "Unit & Integration Testing",
     "description": "Test suites that catch the bug before a user does.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 4,
-    "createdAt": "2026-10-31T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-10-31T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 13,
@@ -139,19 +139,19 @@
     "listingType": "Offered",
     "categoryId": 2,
     "userId": 5,
-    "createdAt": "2026-11-30T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-30T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 14,
     "name": "Logo & Brand Identity",
     "description": "Marks, palettes and type systems built to scale.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 2,
     "userId": 5,
-    "createdAt": "2026-11-03T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-11-03T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 15,
@@ -161,8 +161,8 @@
     "listingType": "Offered",
     "categoryId": 14,
     "userId": 5,
-    "createdAt": "2026-11-23T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-11-23T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 16,
@@ -172,41 +172,41 @@
     "listingType": "Offered",
     "categoryId": 4,
     "userId": 6,
-    "createdAt": "2026-11-14T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-11-14T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 17,
     "name": "Machine Learning Models",
     "description": "Feature pipelines, evaluation and deployable models.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 4,
     "userId": 6,
-    "createdAt": "2026-11-22T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-11-22T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 18,
     "name": "Python Automation & Scripting",
     "description": "Bots, ETL scripts and small tools that remove repetitive work.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 4,
     "userId": 6,
-    "createdAt": "2026-11-28T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-11-28T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 19,
     "name": "SEO & Content Strategy",
     "description": "Technical audits, keyword maps and content that ranks.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 7,
     "userId": 7,
-    "createdAt": "2026-11-18T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-11-18T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 20,
@@ -216,30 +216,30 @@
     "listingType": "Offered",
     "categoryId": 7,
     "userId": 7,
-    "createdAt": "2026-11-29T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-11-29T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 21,
     "name": "Copywriting & Brand Voice",
     "description": "Landing pages, emails and taglines in one consistent voice.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 7,
     "userId": 7,
-    "createdAt": "2026-10-22T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-10-22T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 22,
     "name": "Motion Graphics & Animation",
     "description": "Animated titles, transitions and product explainers.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 5,
     "userId": 8,
-    "createdAt": "2026-10-19T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-10-19T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 23,
@@ -249,8 +249,8 @@
     "listingType": "Offered",
     "categoryId": 5,
     "userId": 8,
-    "createdAt": "2026-11-20T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-11-20T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 24,
@@ -260,8 +260,8 @@
     "listingType": "Offered",
     "categoryId": 5,
     "userId": 8,
-    "createdAt": "2026-12-07T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-12-07T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 25,
@@ -271,19 +271,19 @@
     "listingType": "Offered",
     "categoryId": 3,
     "userId": 9,
-    "createdAt": "2026-11-07T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-11-07T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 26,
     "name": "Short-Form Reels Editing",
     "description": "Vertical edits built for retention, with hooks and captions.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 3,
     "userId": 9,
-    "createdAt": "2026-11-13T11:00:00.000000000Z",
-    "updatedAt": "2026-12-12T11:00:00.000000000Z"
+    "createdAt": "2026-11-13T11:00:00Z",
+    "updatedAt": "2026-12-12T11:00:00Z"
   },
   {
     "id": 27,
@@ -293,8 +293,8 @@
     "listingType": "Offered",
     "categoryId": 3,
     "userId": 9,
-    "createdAt": "2026-11-26T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-11-26T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 28,
@@ -304,19 +304,19 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 10,
-    "createdAt": "2026-10-25T11:00:00.000000000Z",
-    "updatedAt": "2026-12-12T11:00:00.000000000Z"
+    "createdAt": "2026-10-25T11:00:00Z",
+    "updatedAt": "2026-12-12T11:00:00Z"
   },
   {
     "id": 29,
     "name": "Financial Modelling & Excel",
     "description": "Three-statement models and scenario planning.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 8,
     "userId": 10,
-    "createdAt": "2026-12-01T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-12-01T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 30,
@@ -326,8 +326,8 @@
     "listingType": "Offered",
     "categoryId": 4,
     "userId": 10,
-    "createdAt": "2026-10-18T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-10-18T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 31,
@@ -337,19 +337,19 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 11,
-    "createdAt": "2026-10-19T11:00:00.000000000Z",
-    "updatedAt": "2026-12-12T11:00:00.000000000Z"
+    "createdAt": "2026-10-19T11:00:00Z",
+    "updatedAt": "2026-12-12T11:00:00Z"
   },
   {
     "id": 32,
     "name": "REST API Design & Docs",
     "description": "Resource shapes, versioning and docs people actually read.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 11,
-    "createdAt": "2026-10-22T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-10-22T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 33,
@@ -359,30 +359,30 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 11,
-    "createdAt": "2026-11-17T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-11-17T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 34,
     "name": "Vue.js Frontend",
     "description": "Composition API, Pinia state and component libraries.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 12,
-    "createdAt": "2026-11-06T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-11-06T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 35,
     "name": "Component Library Build-Out",
     "description": "A component library your team will actually reuse.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 12,
-    "createdAt": "2026-10-30T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-10-30T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 36,
@@ -392,19 +392,19 @@
     "listingType": "Offered",
     "categoryId": 2,
     "userId": 12,
-    "createdAt": "2026-10-30T11:00:00.000000000Z",
-    "updatedAt": "2026-12-12T11:00:00.000000000Z"
+    "createdAt": "2026-10-30T11:00:00Z",
+    "updatedAt": "2026-12-12T11:00:00Z"
   },
   {
     "id": 37,
     "name": "Node.js API Services",
     "description": "Express and Fastify services with typed contracts.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 13,
-    "createdAt": "2026-11-05T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-11-05T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 38,
@@ -414,8 +414,8 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 13,
-    "createdAt": "2026-10-21T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-10-21T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 39,
@@ -425,19 +425,19 @@
     "listingType": "Offered",
     "categoryId": 8,
     "userId": 13,
-    "createdAt": "2026-12-05T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-12-05T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 40,
     "name": "Flutter Mobile Apps",
     "description": "One codebase, two stores, clean state management.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 14,
-    "createdAt": "2026-10-30T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-10-30T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 41,
@@ -447,19 +447,19 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 14,
-    "createdAt": "2026-11-18T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-11-18T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 42,
     "name": "Pitch Deck Design",
     "description": "Slides that make the business case obvious.",
-    "proficiencyLevel": 3.0,
+    "proficiencyLevel": 3,
     "listingType": "Offered",
     "categoryId": 8,
     "userId": 14,
-    "createdAt": "2026-11-03T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-11-03T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 43,
@@ -469,8 +469,8 @@
     "listingType": "Offered",
     "categoryId": 2,
     "userId": 15,
-    "createdAt": "2026-12-07T11:00:00.000000000Z",
-    "updatedAt": "2026-12-12T11:00:00.000000000Z"
+    "createdAt": "2026-12-07T11:00:00Z",
+    "updatedAt": "2026-12-12T11:00:00Z"
   },
   {
     "id": 44,
@@ -480,8 +480,8 @@
     "listingType": "Offered",
     "categoryId": 2,
     "userId": 15,
-    "createdAt": "2026-11-22T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-11-22T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 45,
@@ -491,30 +491,30 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 15,
-    "createdAt": "2026-10-29T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-10-29T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 46,
     "name": "Excel & Sheets Modelling",
     "description": "Clean models, clear assumptions, no mystery cells.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 4,
     "userId": 16,
-    "createdAt": "2026-11-12T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-11-12T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 47,
     "name": "Data Visualisation",
     "description": "Charts that answer the question instead of decorating it.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 4,
     "userId": 16,
-    "createdAt": "2026-10-20T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-10-20T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 48,
@@ -524,19 +524,19 @@
     "listingType": "Offered",
     "categoryId": 8,
     "userId": 16,
-    "createdAt": "2026-11-23T11:00:00.000000000Z",
-    "updatedAt": "2026-12-12T11:00:00.000000000Z"
+    "createdAt": "2026-11-23T11:00:00Z",
+    "updatedAt": "2026-12-12T11:00:00Z"
   },
   {
     "id": 49,
     "name": "Model Deployment & MLOps",
     "description": "CI for models, monitoring and honest retraining.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 4,
     "userId": 17,
-    "createdAt": "2026-11-13T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-11-13T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 50,
@@ -546,30 +546,30 @@
     "listingType": "Offered",
     "categoryId": 4,
     "userId": 17,
-    "createdAt": "2026-12-06T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-12-06T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 51,
     "name": "Docker & Containerisation",
     "description": "Small images, clear volumes, fewer surprises.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 17,
-    "createdAt": "2026-12-04T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-12-04T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 52,
     "name": "Long-Form Articles",
     "description": "Researched, edited and actually worth the scroll.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 7,
     "userId": 18,
-    "createdAt": "2026-10-26T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-10-26T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 53,
@@ -579,30 +579,30 @@
     "listingType": "Offered",
     "categoryId": 7,
     "userId": 18,
-    "createdAt": "2026-11-29T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-11-29T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 54,
     "name": "English Teaching for Adults",
     "description": "Conversation-first English for work and interviews.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 10,
     "userId": 18,
-    "createdAt": "2026-11-06T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-11-06T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 55,
     "name": "Documentary Editing",
     "description": "Long-form storytelling with rhythm and restraint.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 5,
     "userId": 19,
-    "createdAt": "2026-10-19T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-10-19T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 56,
@@ -612,8 +612,8 @@
     "listingType": "Offered",
     "categoryId": 9,
     "userId": 19,
-    "createdAt": "2026-11-21T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-11-21T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 57,
@@ -623,19 +623,19 @@
     "listingType": "Offered",
     "categoryId": 5,
     "userId": 19,
-    "createdAt": "2026-11-02T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-11-02T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 58,
     "name": "Audio Mixing & Mastering",
     "description": "Clean mixes, loudness targets and podcast-ready masters.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 6,
     "userId": 20,
-    "createdAt": "2026-11-22T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-11-22T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 59,
@@ -645,8 +645,8 @@
     "listingType": "Offered",
     "categoryId": 6,
     "userId": 20,
-    "createdAt": "2026-11-13T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-11-13T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 60,
@@ -656,19 +656,19 @@
     "listingType": "Offered",
     "categoryId": 6,
     "userId": 20,
-    "createdAt": "2026-11-23T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-11-23T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 61,
     "name": "SEO Audits",
     "description": "Technical and content audits with a ranked fix list.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 3,
     "userId": 21,
-    "createdAt": "2026-10-24T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-10-24T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 62,
@@ -678,30 +678,30 @@
     "listingType": "Offered",
     "categoryId": 3,
     "userId": 21,
-    "createdAt": "2026-11-23T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-11-23T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 63,
     "name": "Copywriting & Brand Voice",
     "description": "Landing pages, emails and taglines in one consistent voice.",
-    "proficiencyLevel": 3.0,
+    "proficiencyLevel": 3,
     "listingType": "Offered",
     "categoryId": 7,
     "userId": 21,
-    "createdAt": "2026-11-26T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-11-26T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 64,
     "name": "Business Planning & Ops",
     "description": "Plans, checklists and processes that survive contact with reality.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 8,
     "userId": 22,
-    "createdAt": "2026-10-18T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-10-18T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 65,
@@ -711,8 +711,8 @@
     "listingType": "Offered",
     "categoryId": 8,
     "userId": 22,
-    "createdAt": "2026-10-22T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-10-22T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 66,
@@ -722,19 +722,19 @@
     "listingType": "Offered",
     "categoryId": 11,
     "userId": 22,
-    "createdAt": "2026-10-24T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-10-24T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 67,
     "name": "3D Asset & WebGL Scenes",
     "description": "Low-poly models and interactive scenes for the web.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 5,
     "userId": 23,
-    "createdAt": "2026-11-27T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-11-27T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 68,
@@ -744,30 +744,30 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 23,
-    "createdAt": "2026-11-07T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-11-07T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 69,
     "name": "Motion Graphics & Animation",
     "description": "Animated titles, transitions and product explainers.",
-    "proficiencyLevel": 3.0,
+    "proficiencyLevel": 3,
     "listingType": "Offered",
     "categoryId": 5,
     "userId": 23,
-    "createdAt": "2026-11-01T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-11-01T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 70,
     "name": "Illustration & Concept Art",
     "description": "Ideas drawn out so they can be argued about.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 2,
     "userId": 24,
-    "createdAt": "2026-11-23T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-11-23T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 71,
@@ -777,30 +777,30 @@
     "listingType": "Offered",
     "categoryId": 2,
     "userId": 24,
-    "createdAt": "2026-10-19T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-10-19T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 72,
     "name": "Product Photography",
     "description": "Clean product shots on a small budget.",
-    "proficiencyLevel": 3.0,
+    "proficiencyLevel": 3,
     "listingType": "Offered",
     "categoryId": 9,
     "userId": 24,
-    "createdAt": "2026-11-17T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-11-17T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 73,
     "name": "Cloud Architecture",
     "description": "Sensible topologies, cost control and no mystery bills.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 25,
-    "createdAt": "2026-10-24T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-10-24T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 74,
@@ -810,8 +810,8 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 25,
-    "createdAt": "2026-10-18T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-10-18T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 75,
@@ -821,19 +821,19 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 25,
-    "createdAt": "2026-11-16T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-11-16T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 76,
     "name": "Product Roadmapping",
     "description": "Sequenced, honest plans with the trade-offs written down.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 8,
     "userId": 26,
-    "createdAt": "2026-11-12T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-11-12T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 77,
@@ -843,8 +843,8 @@
     "listingType": "Offered",
     "categoryId": 8,
     "userId": 26,
-    "createdAt": "2026-10-18T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-10-18T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 78,
@@ -854,19 +854,19 @@
     "listingType": "Offered",
     "categoryId": 11,
     "userId": 26,
-    "createdAt": "2026-10-31T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-10-31T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 79,
     "name": "Sound Design",
     "description": "Effects, ambience and interface sounds that feel right.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 6,
     "userId": 27,
-    "createdAt": "2026-11-30T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-11-30T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 80,
@@ -876,19 +876,19 @@
     "listingType": "Offered",
     "categoryId": 6,
     "userId": 27,
-    "createdAt": "2026-12-06T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-12-06T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 81,
     "name": "Video Editing & Post-Production",
     "description": "Long-form and short-form edits, colour and sound.",
-    "proficiencyLevel": 3.0,
+    "proficiencyLevel": 3,
     "listingType": "Offered",
     "categoryId": 5,
     "userId": 27,
-    "createdAt": "2026-11-19T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-11-19T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 82,
@@ -898,8 +898,8 @@
     "listingType": "Offered",
     "categoryId": 11,
     "userId": 28,
-    "createdAt": "2026-11-14T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-11-14T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 83,
@@ -909,30 +909,30 @@
     "listingType": "Offered",
     "categoryId": 3,
     "userId": 28,
-    "createdAt": "2026-11-20T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-11-20T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 84,
     "name": "Event & Workshop Planning",
     "description": "Runs the room, the schedule and the budget.",
-    "proficiencyLevel": 3.0,
+    "proficiencyLevel": 3,
     "listingType": "Offered",
     "categoryId": 11,
     "userId": 28,
-    "createdAt": "2026-12-04T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-12-04T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 85,
     "name": "Test Automation",
     "description": "End-to-end suites that run on every push.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 29,
-    "createdAt": "2026-11-11T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-11T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 86,
@@ -942,8 +942,8 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 29,
-    "createdAt": "2026-11-11T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-11-11T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 87,
@@ -953,19 +953,19 @@
     "listingType": "Offered",
     "categoryId": 1,
     "userId": 29,
-    "createdAt": "2026-10-22T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-10-22T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 88,
     "name": "3D Asset & WebGL Scenes",
     "description": "Low-poly models and interactive scenes for the web.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 5,
     "userId": 30,
-    "createdAt": "2026-10-26T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-10-26T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 89,
@@ -975,30 +975,30 @@
     "listingType": "Offered",
     "categoryId": 2,
     "userId": 30,
-    "createdAt": "2026-12-05T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-12-05T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 90,
     "name": "Video Editing & Post-Production",
     "description": "Long-form and short-form edits, colour and sound.",
-    "proficiencyLevel": 3.0,
+    "proficiencyLevel": 3,
     "listingType": "Offered",
     "categoryId": 5,
     "userId": 30,
-    "createdAt": "2026-11-15T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-15T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 91,
     "name": "Contract Review & Drafting",
     "description": "Plain-language contracts and clauses that protect both sides.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 12,
     "userId": 31,
-    "createdAt": "2026-12-05T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-12-05T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 92,
@@ -1008,8 +1008,8 @@
     "listingType": "Offered",
     "categoryId": 12,
     "userId": 31,
-    "createdAt": "2026-12-02T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-12-02T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 93,
@@ -1019,8 +1019,8 @@
     "listingType": "Offered",
     "categoryId": 12,
     "userId": 31,
-    "createdAt": "2026-12-06T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-12-06T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 94,
@@ -1030,19 +1030,19 @@
     "listingType": "Offered",
     "categoryId": 13,
     "userId": 32,
-    "createdAt": "2026-11-23T11:00:00.000000000Z",
-    "updatedAt": "2026-12-12T11:00:00.000000000Z"
+    "createdAt": "2026-11-23T11:00:00Z",
+    "updatedAt": "2026-12-12T11:00:00Z"
   },
   {
     "id": 95,
     "name": "Personal Training",
     "description": "Strength work in a real gym with a real plan.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 13,
     "userId": 32,
-    "createdAt": "2026-11-20T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-11-20T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 96,
@@ -1052,19 +1052,19 @@
     "listingType": "Offered",
     "categoryId": 13,
     "userId": 32,
-    "createdAt": "2026-11-12T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z"
+    "createdAt": "2026-11-12T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 97,
     "name": "Car Servicing & Repair",
     "description": "Brakes, oil, batteries and the diagnostics nobody else explains.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 14,
     "userId": 33,
-    "createdAt": "2026-11-07T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-11-07T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 98,
@@ -1074,8 +1074,8 @@
     "listingType": "Offered",
     "categoryId": 14,
     "userId": 33,
-    "createdAt": "2026-11-19T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-11-19T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 99,
@@ -1085,19 +1085,19 @@
     "listingType": "Offered",
     "categoryId": 14,
     "userId": 33,
-    "createdAt": "2026-10-26T11:00:00.000000000Z",
-    "updatedAt": "2026-12-10T11:00:00.000000000Z"
+    "createdAt": "2026-10-26T11:00:00Z",
+    "updatedAt": "2026-12-10T11:00:00Z"
   },
   {
     "id": 100,
     "name": "Urdu to English Translation",
     "description": "Accurate translation that keeps the tone of the original.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 10,
     "userId": 34,
-    "createdAt": "2026-10-28T11:00:00.000000000Z",
-    "updatedAt": "2026-12-08T11:00:00.000000000Z"
+    "createdAt": "2026-10-28T11:00:00Z",
+    "updatedAt": "2026-12-08T11:00:00Z"
   },
   {
     "id": 101,
@@ -1107,19 +1107,19 @@
     "listingType": "Offered",
     "categoryId": 10,
     "userId": 34,
-    "createdAt": "2026-12-07T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-12-07T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 102,
     "name": "Portrait Photography",
     "description": "Relaxed portraits that do not look posed.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Offered",
     "categoryId": 9,
     "userId": 34,
-    "createdAt": "2026-11-26T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z"
+    "createdAt": "2026-11-26T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 103,
@@ -1129,8 +1129,8 @@
     "listingType": "Offered",
     "categoryId": 9,
     "userId": 34,
-    "createdAt": "2026-11-12T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-11-12T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 104,
@@ -1140,8 +1140,8 @@
     "listingType": "Wanted",
     "categoryId": 2,
     "userId": 1,
-    "createdAt": "2026-11-19T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-11-19T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 105,
@@ -1151,8 +1151,8 @@
     "listingType": "Wanted",
     "categoryId": 2,
     "userId": 2,
-    "createdAt": "2026-11-10T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-11-10T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 106,
@@ -1162,19 +1162,19 @@
     "listingType": "Wanted",
     "categoryId": 3,
     "userId": 3,
-    "createdAt": "2026-12-05T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-12-05T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 107,
     "name": "Paid ads audit",
     "description": "Spending on ads without knowing which half works.",
-    "proficiencyLevel": 3.0,
+    "proficiencyLevel": 3,
     "listingType": "Wanted",
     "categoryId": 3,
     "userId": 4,
-    "createdAt": "2026-11-11T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-11-11T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 108,
@@ -1184,8 +1184,8 @@
     "listingType": "Wanted",
     "categoryId": 3,
     "userId": 5,
-    "createdAt": "2026-11-28T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-11-28T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 109,
@@ -1195,8 +1195,8 @@
     "listingType": "Wanted",
     "categoryId": 5,
     "userId": 6,
-    "createdAt": "2026-11-09T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-09T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 110,
@@ -1206,8 +1206,8 @@
     "listingType": "Wanted",
     "categoryId": 5,
     "userId": 7,
-    "createdAt": "2026-11-20T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-11-20T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 111,
@@ -1217,8 +1217,8 @@
     "listingType": "Wanted",
     "categoryId": 6,
     "userId": 8,
-    "createdAt": "2026-11-16T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-11-16T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 112,
@@ -1228,8 +1228,8 @@
     "listingType": "Wanted",
     "categoryId": 7,
     "userId": 9,
-    "createdAt": "2026-11-03T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-11-03T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 113,
@@ -1239,8 +1239,8 @@
     "listingType": "Wanted",
     "categoryId": 9,
     "userId": 10,
-    "createdAt": "2026-11-09T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-09T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 114,
@@ -1250,8 +1250,8 @@
     "listingType": "Wanted",
     "categoryId": 9,
     "userId": 11,
-    "createdAt": "2026-10-30T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-10-30T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 115,
@@ -1261,8 +1261,8 @@
     "listingType": "Wanted",
     "categoryId": 10,
     "userId": 12,
-    "createdAt": "2026-11-06T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-06T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 116,
@@ -1272,8 +1272,8 @@
     "listingType": "Wanted",
     "categoryId": 11,
     "userId": 13,
-    "createdAt": "2026-11-20T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-11-20T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 117,
@@ -1283,8 +1283,8 @@
     "listingType": "Wanted",
     "categoryId": 12,
     "userId": 14,
-    "createdAt": "2026-12-10T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-12-10T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 118,
@@ -1294,19 +1294,19 @@
     "listingType": "Wanted",
     "categoryId": 13,
     "userId": 15,
-    "createdAt": "2026-12-12T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-12-12T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 119,
     "name": "Basic plumbing fixes",
     "description": "Leaks and taps that need a hand.",
-    "proficiencyLevel": 4.0,
+    "proficiencyLevel": 4,
     "listingType": "Wanted",
     "categoryId": 14,
     "userId": 16,
-    "createdAt": "2026-12-06T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-12-06T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 120,
@@ -1316,8 +1316,8 @@
     "listingType": "Wanted",
     "categoryId": 6,
     "userId": 17,
-    "createdAt": "2026-11-25T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-11-25T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 121,
@@ -1327,8 +1327,8 @@
     "listingType": "Wanted",
     "categoryId": 1,
     "userId": 18,
-    "createdAt": "2026-11-08T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-08T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 122,
@@ -1338,8 +1338,8 @@
     "listingType": "Wanted",
     "categoryId": 7,
     "userId": 19,
-    "createdAt": "2026-12-02T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-12-02T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 123,
@@ -1349,8 +1349,8 @@
     "listingType": "Wanted",
     "categoryId": 10,
     "userId": 20,
-    "createdAt": "2026-12-06T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-12-06T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 124,
@@ -1360,8 +1360,8 @@
     "listingType": "Wanted",
     "categoryId": 13,
     "userId": 21,
-    "createdAt": "2026-12-01T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-12-01T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 125,
@@ -1371,8 +1371,8 @@
     "listingType": "Wanted",
     "categoryId": 1,
     "userId": 22,
-    "createdAt": "2026-11-08T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-11-08T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 126,
@@ -1382,8 +1382,8 @@
     "listingType": "Wanted",
     "categoryId": 8,
     "userId": 23,
-    "createdAt": "2026-11-22T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-11-22T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 127,
@@ -1393,8 +1393,8 @@
     "listingType": "Wanted",
     "categoryId": 14,
     "userId": 24,
-    "createdAt": "2026-11-15T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-11-15T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 128,
@@ -1404,8 +1404,8 @@
     "listingType": "Wanted",
     "categoryId": 4,
     "userId": 25,
-    "createdAt": "2026-11-15T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-15T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 129,
@@ -1415,8 +1415,8 @@
     "listingType": "Wanted",
     "categoryId": 1,
     "userId": 26,
-    "createdAt": "2026-11-24T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-11-24T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 130,
@@ -1426,8 +1426,8 @@
     "listingType": "Wanted",
     "categoryId": 4,
     "userId": 27,
-    "createdAt": "2026-12-09T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z"
+    "createdAt": "2026-12-09T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 131,
@@ -1437,8 +1437,8 @@
     "listingType": "Wanted",
     "categoryId": 12,
     "userId": 28,
-    "createdAt": "2026-12-01T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z"
+    "createdAt": "2026-12-01T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 132,
@@ -1448,8 +1448,8 @@
     "listingType": "Wanted",
     "categoryId": 8,
     "userId": 29,
-    "createdAt": "2026-11-02T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-02T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 133,
@@ -1459,8 +1459,8 @@
     "listingType": "Wanted",
     "categoryId": 11,
     "userId": 30,
-    "createdAt": "2026-11-12T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z"
+    "createdAt": "2026-11-12T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 134,
@@ -1470,7 +1470,7 @@
     "listingType": "Wanted",
     "categoryId": 1,
     "userId": 31,
-    "createdAt": "2026-11-12T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z"
+    "createdAt": "2026-11-12T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   }
 ]

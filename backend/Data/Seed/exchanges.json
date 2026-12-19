@@ -12,11 +12,11 @@
         "providerId": 17,
         "note": "Happy to walk you through the result live.",
         "points": 20,
-        "deadline": "2026-12-27T11:00:00.0000000Z",
+        "deadline": "2026-12-27T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-01T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-12-01T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -27,11 +27,11 @@
         "providerId": 8,
         "note": "Timeline assumes we start this week.",
         "points": 20,
-        "deadline": "2027-01-05T11:00:00.0000000Z",
+        "deadline": "2027-01-05T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-13T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-13T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "offerorDescription": "Can deliver a first version quickly, then iterate.",
@@ -41,8 +41,8 @@
     "exchangeStatus": "PendingVerification",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -60,9 +60,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-16T11:00:00.000000000Z",
-    "updatedAt": "2026-11-19T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-16T11:00:00Z",
+    "updatedAt": "2026-11-19T11:00:00Z"
   },
   {
     "id": 2,
@@ -77,11 +76,11 @@
         "providerId": 20,
         "note": "Includes a short handover document.",
         "points": 20,
-        "deadline": "2026-12-28T11:00:00.0000000Z",
+        "deadline": "2026-12-28T11:00:00Z",
         "isCompleted": true,
         "active": true,
-        "createdAt": "2026-11-25T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-25T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -92,11 +91,11 @@
         "providerId": 12,
         "note": "I will follow the existing style guide.",
         "points": 35,
-        "deadline": "2026-12-22T11:00:00.0000000Z",
+        "deadline": "2026-12-22T11:00:00Z",
         "isCompleted": true,
         "active": true,
-        "createdAt": "2026-11-26T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-11-26T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "offerorDescription": "This is exactly the kind of work I enjoy.",
@@ -129,9 +128,9 @@
     "offereeAcceptance": true,
     "offerorsOk": true,
     "offereesOk": true,
-    "createdAt": "2026-11-17T11:00:00.000000000Z",
-    "updatedAt": "2026-11-18T11:00:00.000000000Z",
-    "completedAt": "2026-11-19T11:00:00.000000000Z"
+    "createdAt": "2026-11-17T11:00:00Z",
+    "updatedAt": "2026-11-18T11:00:00Z",
+    "completedAt": "2026-11-19T11:00:00Z"
   },
   {
     "id": 3,
@@ -146,11 +145,11 @@
         "providerId": 19,
         "note": "Two rounds of revisions included.",
         "points": 45,
-        "deadline": "2026-12-23T11:00:00.0000000Z",
+        "deadline": "2026-12-23T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-27T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-27T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -161,11 +160,11 @@
         "providerId": 3,
         "note": "Timeline assumes we start this week.",
         "points": 45,
-        "deadline": "2026-12-22T11:00:00.0000000Z",
+        "deadline": "2026-12-22T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-01T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-12-01T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "offerorDescription": "References and examples available on request.",
@@ -175,8 +174,8 @@
     "exchangeStatus": "Countered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -194,9 +193,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-11T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-11T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 4,
@@ -211,11 +209,11 @@
         "providerId": 12,
         "note": "Two rounds of revisions included.",
         "points": 40,
-        "deadline": "2026-12-29T11:00:00.0000000Z",
+        "deadline": "2026-12-29T11:00:00Z",
         "isCompleted": true,
         "active": true,
-        "createdAt": "2026-12-14T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-14T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -226,11 +224,11 @@
         "providerId": 22,
         "note": "I will follow the existing style guide.",
         "points": 45,
-        "deadline": "2027-01-06T11:00:00.0000000Z",
+        "deadline": "2027-01-06T11:00:00Z",
         "isCompleted": true,
         "active": true,
-        "createdAt": "2026-12-03T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-12-03T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "offerorDescription": "I work in small stages so you always know where it stands.",
@@ -240,7 +238,7 @@
     "exchangeStatus": "Completed",
     "isOfferedCompleted": true,
     "isRequestedCompleted": true,
-    "offerorCompletionScore": 82.0,
+    "offerorCompletionScore": 82,
     "offereeCompletionScore": 84.4,
     "offerorCompletionScoreNote": "AI proof evaluation passed for the submitted work.",
     "offereeCompletionScoreNote": "Proof reviewed and accepted by the peer.",
@@ -263,9 +261,9 @@
     "offereeAcceptance": true,
     "offerorsOk": true,
     "offereesOk": true,
-    "createdAt": "2026-11-10T11:00:00.000000000Z",
-    "updatedAt": "2026-11-11T11:00:00.000000000Z",
-    "completedAt": "2026-11-12T11:00:00.000000000Z"
+    "createdAt": "2026-11-10T11:00:00Z",
+    "updatedAt": "2026-11-11T11:00:00Z",
+    "completedAt": "2026-11-12T11:00:00Z"
   },
   {
     "id": 5,
@@ -280,11 +278,11 @@
         "providerId": 1,
         "note": "Everything tested before I call it done.",
         "points": 40,
-        "deadline": "2027-01-04T11:00:00.0000000Z",
+        "deadline": "2027-01-04T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-13T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-12-13T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -295,11 +293,11 @@
         "providerId": 7,
         "note": "Scope confirmed in writing before I start.",
         "points": 40,
-        "deadline": "2026-12-26T11:00:00.0000000Z",
+        "deadline": "2026-12-26T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-16T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-16T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "offerorDescription": "References and examples available on request.",
@@ -309,8 +307,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -328,9 +326,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-12T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-12T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   },
   {
     "id": 6,
@@ -345,11 +342,11 @@
         "providerId": 25,
         "note": "Includes a short handover document.",
         "points": 30,
-        "deadline": "2027-01-02T11:00:00.0000000Z",
+        "deadline": "2027-01-02T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-02T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-12-02T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -360,11 +357,11 @@
         "providerId": 26,
         "note": "Includes a short handover document.",
         "points": 20,
-        "deadline": "2026-12-23T11:00:00.0000000Z",
+        "deadline": "2026-12-23T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-01T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-12-01T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "offerorDescription": "References and examples available on request.",
@@ -374,8 +371,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -393,9 +390,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-02T11:00:00.000000000Z",
-    "updatedAt": "2026-12-03T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-02T11:00:00Z",
+    "updatedAt": "2026-12-03T11:00:00Z"
   },
   {
     "id": 7,
@@ -410,11 +406,11 @@
         "providerId": 33,
         "note": "Timeline assumes we start this week.",
         "points": 35,
-        "deadline": "2026-12-24T11:00:00.0000000Z",
+        "deadline": "2026-12-24T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-28T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-28T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -425,11 +421,11 @@
         "providerId": 8,
         "note": "I will work from a shared brief so nothing is lost.",
         "points": 35,
-        "deadline": "2026-12-24T11:00:00.0000000Z",
+        "deadline": "2026-12-24T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-22T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-22T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "offerorDescription": "I work in small stages so you always know where it stands.",
@@ -439,8 +435,8 @@
     "exchangeStatus": "PendingVerification",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -458,9 +454,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-22T11:00:00.000000000Z",
-    "updatedAt": "2026-11-26T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-22T11:00:00Z",
+    "updatedAt": "2026-11-26T11:00:00Z"
   },
   {
     "id": 8,
@@ -475,11 +470,11 @@
         "providerId": 28,
         "note": "Two rounds of revisions included.",
         "points": 40,
-        "deadline": "2026-12-24T11:00:00.0000000Z",
+        "deadline": "2026-12-24T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-09T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-12-09T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -490,11 +485,11 @@
         "providerId": 25,
         "note": "Scope confirmed in writing before I start.",
         "points": 25,
-        "deadline": "2026-12-28T11:00:00.0000000Z",
+        "deadline": "2026-12-28T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-02T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-12-02T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "offerorDescription": "I already have the tools and templates for this.",
@@ -504,8 +499,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -523,9 +518,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-12T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-12T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 9,
@@ -540,11 +534,11 @@
         "providerId": 12,
         "note": "I will follow the existing style guide.",
         "points": 45,
-        "deadline": "2026-12-26T11:00:00.0000000Z",
+        "deadline": "2026-12-26T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-10T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-11-10T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -555,11 +549,11 @@
         "providerId": 6,
         "note": "Scope confirmed in writing before I start.",
         "points": 30,
-        "deadline": "2026-12-31T11:00:00.0000000Z",
+        "deadline": "2026-12-31T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-20T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-20T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "offerorDescription": "Can deliver a first version quickly, then iterate.",
@@ -569,8 +563,8 @@
     "exchangeStatus": "Canceled",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -588,9 +582,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-13T11:00:00.000000000Z",
-    "updatedAt": "2026-11-17T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-13T11:00:00Z",
+    "updatedAt": "2026-11-17T11:00:00Z"
   },
   {
     "id": 10,
@@ -605,11 +598,11 @@
         "providerId": 33,
         "note": "Happy to walk you through the result live.",
         "points": 20,
-        "deadline": "2027-01-02T11:00:00.0000000Z",
+        "deadline": "2027-01-02T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-17T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-11-17T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -620,11 +613,11 @@
         "providerId": 29,
         "note": "Scope confirmed in writing before I start.",
         "points": 35,
-        "deadline": "2026-12-28T11:00:00.0000000Z",
+        "deadline": "2026-12-28T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-12T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-12-12T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "offerorDescription": "Happy to start with a short call to confirm scope.",
@@ -634,8 +627,8 @@
     "exchangeStatus": "Rejected",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -653,9 +646,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-10T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-10T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 11,
@@ -670,11 +662,11 @@
         "providerId": 11,
         "note": "I will flag anything that needs your input early.",
         "points": 35,
-        "deadline": "2027-01-02T11:00:00.0000000Z",
+        "deadline": "2027-01-02T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-11T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-12-11T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -685,11 +677,11 @@
         "providerId": 34,
         "note": "Delivered in stages so you can review as we go.",
         "points": 50,
-        "deadline": "2026-12-30T11:00:00.0000000Z",
+        "deadline": "2026-12-30T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-20T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-20T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "offerorDescription": "This is exactly the kind of work I enjoy.",
@@ -699,8 +691,8 @@
     "exchangeStatus": "Accepted",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -718,9 +710,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-08T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-08T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 12,
@@ -735,11 +726,11 @@
         "providerId": 33,
         "note": "Everything tested before I call it done.",
         "points": 20,
-        "deadline": "2027-01-05T11:00:00.0000000Z",
+        "deadline": "2027-01-05T11:00:00Z",
         "isCompleted": true,
         "active": true,
-        "createdAt": "2026-12-13T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-12-13T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -750,11 +741,11 @@
         "providerId": 28,
         "note": "Everything tested before I call it done.",
         "points": 45,
-        "deadline": "2027-01-03T11:00:00.0000000Z",
+        "deadline": "2027-01-03T11:00:00Z",
         "isCompleted": true,
         "active": true,
-        "createdAt": "2026-12-06T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-06T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "offerorDescription": "This is exactly the kind of work I enjoy.",
@@ -787,9 +778,9 @@
     "offereeAcceptance": true,
     "offerorsOk": true,
     "offereesOk": true,
-    "createdAt": "2026-11-20T11:00:00.000000000Z",
-    "updatedAt": "2026-11-21T11:00:00.000000000Z",
-    "completedAt": "2026-11-22T11:00:00.000000000Z"
+    "createdAt": "2026-11-20T11:00:00Z",
+    "updatedAt": "2026-11-21T11:00:00Z",
+    "completedAt": "2026-11-22T11:00:00Z"
   },
   {
     "id": 13,
@@ -804,11 +795,11 @@
         "providerId": 34,
         "note": "Two rounds of revisions included.",
         "points": 30,
-        "deadline": "2026-12-30T11:00:00.0000000Z",
+        "deadline": "2026-12-30T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-26T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-11-26T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -819,11 +810,11 @@
         "providerId": 22,
         "note": "Deliverables in the agreed format, plus source files.",
         "points": 50,
-        "deadline": "2027-01-01T11:00:00.0000000Z",
+        "deadline": "2027-01-01T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-14T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-14T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "offerorDescription": "Happy to start with a short call to confirm scope.",
@@ -833,8 +824,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -852,9 +843,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-07T11:00:00.000000000Z",
-    "updatedAt": "2026-12-11T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-07T11:00:00Z",
+    "updatedAt": "2026-12-11T11:00:00Z"
   },
   {
     "id": 14,
@@ -869,11 +859,11 @@
         "providerId": 17,
         "note": "Two rounds of revisions included.",
         "points": 50,
-        "deadline": "2026-12-29T11:00:00.0000000Z",
+        "deadline": "2026-12-29T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-27T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-27T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -884,11 +874,11 @@
         "providerId": 8,
         "note": "I have done this exact thing before, so it should be quick.",
         "points": 50,
-        "deadline": "2026-12-28T11:00:00.0000000Z",
+        "deadline": "2026-12-28T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-24T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-24T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "offerorDescription": "Happy to start with a short call to confirm scope.",
@@ -898,8 +888,8 @@
     "exchangeStatus": "Countered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -917,9 +907,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-05T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-05T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 15,
@@ -934,11 +923,11 @@
         "providerId": 34,
         "note": "Delivered in stages so you can review as we go.",
         "points": 50,
-        "deadline": "2026-12-22T11:00:00.0000000Z",
+        "deadline": "2026-12-22T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-25T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-25T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -949,11 +938,11 @@
         "providerId": 28,
         "note": "I will work from a shared brief so nothing is lost.",
         "points": 20,
-        "deadline": "2027-01-02T11:00:00.0000000Z",
+        "deadline": "2027-01-02T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-13T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-13T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "offerorDescription": "This is exactly the kind of work I enjoy.",
@@ -963,8 +952,8 @@
     "exchangeStatus": "Canceled",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -982,9 +971,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-08T11:00:00.000000000Z",
-    "updatedAt": "2026-12-09T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-08T11:00:00Z",
+    "updatedAt": "2026-12-09T11:00:00Z"
   },
   {
     "id": 16,
@@ -999,11 +987,11 @@
         "providerId": 2,
         "note": "I will flag anything that needs your input early.",
         "points": 50,
-        "deadline": "2026-12-28T11:00:00.0000000Z",
+        "deadline": "2026-12-28T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-01T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-01T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1014,11 +1002,11 @@
         "providerId": 20,
         "note": "Happy to walk you through the result live.",
         "points": 45,
-        "deadline": "2026-12-29T11:00:00.0000000Z",
+        "deadline": "2026-12-29T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-11T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-11T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "offerorDescription": "I already have the tools and templates for this.",
@@ -1028,8 +1016,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1047,9 +1035,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-29T11:00:00.000000000Z",
-    "updatedAt": "2026-12-02T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-29T11:00:00Z",
+    "updatedAt": "2026-12-02T11:00:00Z"
   },
   {
     "id": 17,
@@ -1064,11 +1051,11 @@
         "providerId": 25,
         "note": "Two rounds of revisions included.",
         "points": 30,
-        "deadline": "2026-12-26T11:00:00.0000000Z",
+        "deadline": "2026-12-26T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-28T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-11-28T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1079,11 +1066,11 @@
         "providerId": 7,
         "note": "Includes a short handover document.",
         "points": 45,
-        "deadline": "2026-12-31T11:00:00.0000000Z",
+        "deadline": "2026-12-31T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-17T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-11-17T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "offerorDescription": "References and examples available on request.",
@@ -1093,8 +1080,8 @@
     "exchangeStatus": "Accepted",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1112,9 +1099,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-12T11:00:00.000000000Z",
-    "updatedAt": "2026-12-16T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-12T11:00:00Z",
+    "updatedAt": "2026-12-16T11:00:00Z"
   },
   {
     "id": 18,
@@ -1129,11 +1115,11 @@
         "providerId": 31,
         "note": "Delivered in stages so you can review as we go.",
         "points": 45,
-        "deadline": "2027-01-01T11:00:00.0000000Z",
+        "deadline": "2027-01-01T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-21T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-21T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1144,11 +1130,11 @@
         "providerId": 32,
         "note": "Delivered in stages so you can review as we go.",
         "points": 40,
-        "deadline": "2026-12-26T11:00:00.0000000Z",
+        "deadline": "2026-12-26T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-11T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-11-11T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "offerorDescription": "Happy to start with a short call to confirm scope.",
@@ -1158,8 +1144,8 @@
     "exchangeStatus": "Canceled",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1177,9 +1163,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-15T11:00:00.000000000Z",
-    "updatedAt": "2026-11-16T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-15T11:00:00Z",
+    "updatedAt": "2026-11-16T11:00:00Z"
   },
   {
     "id": 19,
@@ -1194,11 +1179,11 @@
         "providerId": 5,
         "note": "I will follow the existing style guide.",
         "points": 40,
-        "deadline": "2026-12-30T11:00:00.0000000Z",
+        "deadline": "2026-12-30T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-06T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-06T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1209,11 +1194,11 @@
         "providerId": 27,
         "note": "Deliverables in the agreed format, plus source files.",
         "points": 40,
-        "deadline": "2026-12-28T11:00:00.0000000Z",
+        "deadline": "2026-12-28T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-07T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-12-07T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "offerorDescription": "I have done this a few times now and can move fast.",
@@ -1223,8 +1208,8 @@
     "exchangeStatus": "Rejected",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1242,9 +1227,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-11T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-11T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 20,
@@ -1259,11 +1243,11 @@
         "providerId": 7,
         "note": "Happy to walk you through the result live.",
         "points": 35,
-        "deadline": "2026-12-24T11:00:00.0000000Z",
+        "deadline": "2026-12-24T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-14T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-14T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1274,11 +1258,11 @@
         "providerId": 33,
         "note": "Everything tested before I call it done.",
         "points": 45,
-        "deadline": "2026-12-30T11:00:00.0000000Z",
+        "deadline": "2026-12-30T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-20T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-20T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "offerorDescription": "I will keep you updated rather than going quiet.",
@@ -1288,8 +1272,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1307,9 +1291,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-07T11:00:00.000000000Z",
-    "updatedAt": "2026-11-08T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-07T11:00:00Z",
+    "updatedAt": "2026-11-08T11:00:00Z"
   },
   {
     "id": 21,
@@ -1324,11 +1307,11 @@
         "providerId": 19,
         "note": "Deliverables in the agreed format, plus source files.",
         "points": 20,
-        "deadline": "2027-01-05T11:00:00.0000000Z",
+        "deadline": "2027-01-05T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-30T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-30T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1339,11 +1322,11 @@
         "providerId": 28,
         "note": "Delivered in stages so you can review as we go.",
         "points": 50,
-        "deadline": "2027-01-04T11:00:00.0000000Z",
+        "deadline": "2027-01-04T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-04T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-04T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "offerorDescription": "Can deliver a first version quickly, then iterate.",
@@ -1353,8 +1336,8 @@
     "exchangeStatus": "Accepted",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1372,9 +1355,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-13T11:00:00.000000000Z",
-    "updatedAt": "2026-11-14T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-13T11:00:00Z",
+    "updatedAt": "2026-11-14T11:00:00Z"
   },
   {
     "id": 22,
@@ -1389,11 +1371,11 @@
         "providerId": 32,
         "note": "Includes a short handover document.",
         "points": 20,
-        "deadline": "2026-12-26T11:00:00.0000000Z",
+        "deadline": "2026-12-26T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-07T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-07T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1404,11 +1386,11 @@
         "providerId": 10,
         "note": "Delivered in stages so you can review as we go.",
         "points": 45,
-        "deadline": "2026-12-25T11:00:00.0000000Z",
+        "deadline": "2026-12-25T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-19T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-19T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "offerorDescription": "References and examples available on request.",
@@ -1418,8 +1400,8 @@
     "exchangeStatus": "Countered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1437,9 +1419,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-13T11:00:00.000000000Z",
-    "updatedAt": "2026-12-14T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-13T11:00:00Z",
+    "updatedAt": "2026-12-14T11:00:00Z"
   },
   {
     "id": 23,
@@ -1454,11 +1435,11 @@
         "providerId": 33,
         "note": "I will follow the existing style guide.",
         "points": 50,
-        "deadline": "2027-01-05T11:00:00.0000000Z",
+        "deadline": "2027-01-05T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-10T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-12-10T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1469,11 +1450,11 @@
         "providerId": 31,
         "note": "I have done this exact thing before, so it should be quick.",
         "points": 30,
-        "deadline": "2027-01-06T11:00:00.0000000Z",
+        "deadline": "2027-01-06T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-13T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-12-13T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "offerorDescription": "I already have the tools and templates for this.",
@@ -1483,8 +1464,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1502,9 +1483,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-16T11:00:00.000000000Z",
-    "updatedAt": "2026-11-20T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-16T11:00:00Z",
+    "updatedAt": "2026-11-20T11:00:00Z"
   },
   {
     "id": 24,
@@ -1519,11 +1499,11 @@
         "providerId": 28,
         "note": "I will work from a shared brief so nothing is lost.",
         "points": 30,
-        "deadline": "2027-01-02T11:00:00.0000000Z",
+        "deadline": "2027-01-02T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-11T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-12-11T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1534,11 +1514,11 @@
         "providerId": 32,
         "note": "Timeline assumes we start this week.",
         "points": 30,
-        "deadline": "2026-12-27T11:00:00.0000000Z",
+        "deadline": "2026-12-27T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-12T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-12T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "offerorDescription": "Happy to start with a short call to confirm scope.",
@@ -1548,8 +1528,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1567,9 +1547,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-24T11:00:00.000000000Z",
-    "updatedAt": "2026-11-28T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-24T11:00:00Z",
+    "updatedAt": "2026-11-28T11:00:00Z"
   },
   {
     "id": 25,
@@ -1584,11 +1563,11 @@
         "providerId": 7,
         "note": "Delivered in stages so you can review as we go.",
         "points": 30,
-        "deadline": "2026-12-31T11:00:00.0000000Z",
+        "deadline": "2026-12-31T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-19T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-19T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1599,11 +1578,11 @@
         "providerId": 11,
         "note": "Delivered in stages so you can review as we go.",
         "points": 40,
-        "deadline": "2027-01-01T11:00:00.0000000Z",
+        "deadline": "2027-01-01T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-01T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-01T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "offerorDescription": "References and examples available on request.",
@@ -1613,8 +1592,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1632,9 +1611,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-16T11:00:00.000000000Z",
-    "updatedAt": "2026-11-20T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-16T11:00:00Z",
+    "updatedAt": "2026-11-20T11:00:00Z"
   },
   {
     "id": 26,
@@ -1649,11 +1627,11 @@
         "providerId": 9,
         "note": "Delivered in stages so you can review as we go.",
         "points": 35,
-        "deadline": "2027-01-03T11:00:00.0000000Z",
+        "deadline": "2027-01-03T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-14T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-14T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1664,11 +1642,11 @@
         "providerId": 27,
         "note": "Scope confirmed in writing before I start.",
         "points": 40,
-        "deadline": "2027-01-03T11:00:00.0000000Z",
+        "deadline": "2027-01-03T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-05T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-05T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "offerorDescription": "Can deliver a first version quickly, then iterate.",
@@ -1678,8 +1656,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1697,9 +1675,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-03T11:00:00.000000000Z",
-    "updatedAt": "2026-12-07T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-03T11:00:00Z",
+    "updatedAt": "2026-12-07T11:00:00Z"
   },
   {
     "id": 27,
@@ -1714,11 +1691,11 @@
         "providerId": 6,
         "note": "Happy to walk you through the result live.",
         "points": 45,
-        "deadline": "2026-12-31T11:00:00.0000000Z",
+        "deadline": "2026-12-31T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-11T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-11T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1729,11 +1706,11 @@
         "providerId": 31,
         "note": "I have done this exact thing before, so it should be quick.",
         "points": 50,
-        "deadline": "2027-01-03T11:00:00.0000000Z",
+        "deadline": "2027-01-03T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-07T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-07T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "offerorDescription": "References and examples available on request.",
@@ -1743,8 +1720,8 @@
     "exchangeStatus": "Accepted",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1762,9 +1739,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-20T11:00:00.000000000Z",
-    "updatedAt": "2026-11-24T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-20T11:00:00Z",
+    "updatedAt": "2026-11-24T11:00:00Z"
   },
   {
     "id": 28,
@@ -1779,11 +1755,11 @@
         "providerId": 15,
         "note": "Timeline assumes we start this week.",
         "points": 50,
-        "deadline": "2027-01-02T11:00:00.0000000Z",
+        "deadline": "2027-01-02T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-17T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-17T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1794,11 +1770,11 @@
         "providerId": 20,
         "note": "Everything tested before I call it done.",
         "points": 50,
-        "deadline": "2026-12-29T11:00:00.0000000Z",
+        "deadline": "2026-12-29T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-30T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-30T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "offerorDescription": "I work in small stages so you always know where it stands.",
@@ -1808,8 +1784,8 @@
     "exchangeStatus": "Accepted",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1827,9 +1803,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-28T11:00:00.000000000Z",
-    "updatedAt": "2026-11-29T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-28T11:00:00Z",
+    "updatedAt": "2026-11-29T11:00:00Z"
   },
   {
     "id": 29,
@@ -1844,11 +1819,11 @@
         "providerId": 33,
         "note": "Timeline assumes we start this week.",
         "points": 45,
-        "deadline": "2026-12-31T11:00:00.0000000Z",
+        "deadline": "2026-12-31T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-21T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-21T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1859,11 +1834,11 @@
         "providerId": 25,
         "note": "Happy to walk you through the result live.",
         "points": 35,
-        "deadline": "2027-01-04T11:00:00.0000000Z",
+        "deadline": "2027-01-04T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-29T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-11-29T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "offerorDescription": "I have done this a few times now and can move fast.",
@@ -1873,8 +1848,8 @@
     "exchangeStatus": "PendingVerification",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1892,9 +1867,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-14T11:00:00.000000000Z",
-    "updatedAt": "2026-11-16T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-14T11:00:00Z",
+    "updatedAt": "2026-11-16T11:00:00Z"
   },
   {
     "id": 30,
@@ -1909,11 +1883,11 @@
         "providerId": 13,
         "note": "I will work from a shared brief so nothing is lost.",
         "points": 20,
-        "deadline": "2027-01-01T11:00:00.0000000Z",
+        "deadline": "2027-01-01T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-07T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-12-07T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1924,11 +1898,11 @@
         "providerId": 31,
         "note": "Two rounds of revisions included.",
         "points": 35,
-        "deadline": "2026-12-31T11:00:00.0000000Z",
+        "deadline": "2026-12-31T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-21T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-21T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "offerorDescription": "Can deliver a first version quickly, then iterate.",
@@ -1938,8 +1912,8 @@
     "exchangeStatus": "Accepted",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -1957,9 +1931,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-13T11:00:00.000000000Z",
-    "updatedAt": "2026-11-16T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-13T11:00:00Z",
+    "updatedAt": "2026-11-16T11:00:00Z"
   },
   {
     "id": 31,
@@ -1974,11 +1947,11 @@
         "providerId": 5,
         "note": "I have done this exact thing before, so it should be quick.",
         "points": 20,
-        "deadline": "2027-01-02T11:00:00.0000000Z",
+        "deadline": "2027-01-02T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-15T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-15T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -1989,11 +1962,11 @@
         "providerId": 26,
         "note": "Scope confirmed in writing before I start.",
         "points": 45,
-        "deadline": "2026-12-23T11:00:00.0000000Z",
+        "deadline": "2026-12-23T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-24T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-24T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "offerorDescription": "References and examples available on request.",
@@ -2003,8 +1976,8 @@
     "exchangeStatus": "Offered",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -2022,9 +1995,8 @@
     "offereeAcceptance": false,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-16T11:00:00.000000000Z",
-    "updatedAt": "2026-11-20T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-16T11:00:00Z",
+    "updatedAt": "2026-11-20T11:00:00Z"
   },
   {
     "id": 32,
@@ -2039,11 +2011,11 @@
         "providerId": 15,
         "note": "I have done this exact thing before, so it should be quick.",
         "points": 40,
-        "deadline": "2027-01-04T11:00:00.0000000Z",
+        "deadline": "2027-01-04T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-30T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-30T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -2054,11 +2026,11 @@
         "providerId": 16,
         "note": "Deliverables in the agreed format, plus source files.",
         "points": 20,
-        "deadline": "2026-12-27T11:00:00.0000000Z",
+        "deadline": "2026-12-27T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-16T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-16T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "offerorDescription": "I work in small stages so you always know where it stands.",
@@ -2068,8 +2040,8 @@
     "exchangeStatus": "PendingVerification",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -2087,9 +2059,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-02T11:00:00.000000000Z",
-    "updatedAt": "2026-11-04T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-02T11:00:00Z",
+    "updatedAt": "2026-11-04T11:00:00Z"
   },
   {
     "id": 33,
@@ -2104,11 +2075,11 @@
         "providerId": 18,
         "note": "Delivered in stages so you can review as we go.",
         "points": 25,
-        "deadline": "2027-01-06T11:00:00.0000000Z",
+        "deadline": "2027-01-06T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-10T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-12-10T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -2119,11 +2090,11 @@
         "providerId": 21,
         "note": "Two rounds of revisions included.",
         "points": 45,
-        "deadline": "2026-12-29T11:00:00.0000000Z",
+        "deadline": "2026-12-29T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-15T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-15T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "offerorDescription": "References and examples available on request.",
@@ -2133,8 +2104,8 @@
     "exchangeStatus": "Accepted",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -2152,9 +2123,8 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-11-22T11:00:00.000000000Z",
-    "updatedAt": "2026-11-24T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-22T11:00:00Z",
+    "updatedAt": "2026-11-24T11:00:00Z"
   },
   {
     "id": 34,
@@ -2169,11 +2139,11 @@
         "providerId": 11,
         "note": "Happy to walk you through the result live.",
         "points": 35,
-        "deadline": "2027-01-04T11:00:00.0000000Z",
+        "deadline": "2027-01-04T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-14T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-14T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "requestedItems": [
@@ -2184,11 +2154,11 @@
         "providerId": 25,
         "note": "Happy to walk you through the result live.",
         "points": 20,
-        "deadline": "2026-12-29T11:00:00.0000000Z",
+        "deadline": "2026-12-29T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-15T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-11-15T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "offerorDescription": "References and examples available on request.",
@@ -2198,8 +2168,8 @@
     "exchangeStatus": "Accepted",
     "isOfferedCompleted": false,
     "isRequestedCompleted": false,
-    "offerorCompletionScore": 0.0,
-    "offereeCompletionScore": 0.0,
+    "offerorCompletionScore": 0,
+    "offereeCompletionScore": 0,
     "offerorCompletionScoreNote": "",
     "offereeCompletionScoreNote": "",
     "offerorProofLinks": [],
@@ -2217,8 +2187,7 @@
     "offereeAcceptance": true,
     "offerorsOk": false,
     "offereesOk": false,
-    "createdAt": "2026-12-13T11:00:00.000000000Z",
-    "updatedAt": "2026-12-15T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-13T11:00:00Z",
+    "updatedAt": "2026-12-15T11:00:00Z"
   }
 ]

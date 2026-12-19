@@ -13,11 +13,11 @@
         "providerId": 9,
         "note": "Two rounds of revisions included.",
         "points": 45,
-        "deadline": "2026-12-26T11:00:00.0000000Z",
+        "deadline": "2026-12-26T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-10T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-10T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "aiBonusPoints": 5,
@@ -25,7 +25,7 @@
     "favourStatus": "PendingVerification",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -33,9 +33,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-17T11:00:00.000000000Z",
-    "updatedAt": "2026-11-19T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-17T11:00:00Z",
+    "updatedAt": "2026-11-19T11:00:00Z"
   },
   {
     "id": 2,
@@ -51,11 +50,11 @@
         "providerId": 25,
         "note": "Scope confirmed in writing before I start.",
         "points": 40,
-        "deadline": "2026-12-31T11:00:00.0000000Z",
+        "deadline": "2026-12-31T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-15T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-15T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "aiBonusPoints": 0,
@@ -63,7 +62,7 @@
     "favourStatus": "PendingVerification",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -71,9 +70,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-19T11:00:00.000000000Z",
-    "updatedAt": "2026-11-22T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-19T11:00:00Z",
+    "updatedAt": "2026-11-22T11:00:00Z"
   },
   {
     "id": 3,
@@ -89,11 +87,11 @@
         "providerId": 13,
         "note": "Two rounds of revisions included.",
         "points": 35,
-        "deadline": "2027-01-04T11:00:00.0000000Z",
+        "deadline": "2027-01-04T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-25T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-25T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "aiBonusPoints": 5,
@@ -101,7 +99,7 @@
     "favourStatus": "Rejected",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -109,9 +107,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-22T11:00:00.000000000Z",
-    "updatedAt": "2026-11-25T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-22T11:00:00Z",
+    "updatedAt": "2026-11-25T11:00:00Z"
   },
   {
     "id": 4,
@@ -127,11 +124,11 @@
         "providerId": 4,
         "note": "Scope confirmed in writing before I start.",
         "points": 25,
-        "deadline": "2026-12-29T11:00:00.0000000Z",
+        "deadline": "2026-12-29T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-08T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-12-08T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "aiBonusPoints": 10,
@@ -139,7 +136,7 @@
     "favourStatus": "Requested",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -147,9 +144,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-13T11:00:00.000000000Z",
-    "updatedAt": "2026-11-14T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-13T11:00:00Z",
+    "updatedAt": "2026-11-14T11:00:00Z"
   },
   {
     "id": 5,
@@ -165,11 +161,11 @@
         "providerId": 18,
         "note": "I will follow the existing style guide.",
         "points": 35,
-        "deadline": "2026-12-31T11:00:00.0000000Z",
+        "deadline": "2026-12-31T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-09T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-09T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "aiBonusPoints": 5,
@@ -177,7 +173,7 @@
     "favourStatus": "Requested",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -185,9 +181,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-15T11:00:00.000000000Z",
-    "updatedAt": "2026-11-17T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-15T11:00:00Z",
+    "updatedAt": "2026-11-17T11:00:00Z"
   },
   {
     "id": 6,
@@ -203,11 +198,11 @@
         "providerId": 27,
         "note": "Timeline assumes we start this week.",
         "points": 45,
-        "deadline": "2027-01-02T11:00:00.0000000Z",
+        "deadline": "2027-01-02T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-02T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-12-02T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "aiBonusPoints": 10,
@@ -215,7 +210,7 @@
     "favourStatus": "Requested",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -223,9 +218,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-25T11:00:00.000000000Z",
-    "updatedAt": "2026-11-28T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-25T11:00:00Z",
+    "updatedAt": "2026-11-28T11:00:00Z"
   },
   {
     "id": 7,
@@ -241,11 +235,11 @@
         "providerId": 22,
         "note": "Includes a short handover document.",
         "points": 40,
-        "deadline": "2026-12-29T11:00:00.0000000Z",
+        "deadline": "2026-12-29T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-10T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-10T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "aiBonusPoints": 5,
@@ -253,7 +247,7 @@
     "favourStatus": "Canceled",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -261,9 +255,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-12-15T11:00:00.000000000Z",
-    "updatedAt": "2026-12-17T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-15T11:00:00Z",
+    "updatedAt": "2026-12-17T11:00:00Z"
   },
   {
     "id": 8,
@@ -279,11 +272,11 @@
         "providerId": 20,
         "note": "I have done this exact thing before, so it should be quick.",
         "points": 40,
-        "deadline": "2026-12-23T11:00:00.0000000Z",
+        "deadline": "2026-12-23T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-05T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-12-05T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "aiBonusPoints": 0,
@@ -291,7 +284,7 @@
     "favourStatus": "Requested",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -299,9 +292,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-22T11:00:00.000000000Z",
-    "updatedAt": "2026-11-23T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-22T11:00:00Z",
+    "updatedAt": "2026-11-23T11:00:00Z"
   },
   {
     "id": 9,
@@ -317,11 +309,11 @@
         "providerId": 20,
         "note": "I will follow the existing style guide.",
         "points": 35,
-        "deadline": "2027-01-02T11:00:00.0000000Z",
+        "deadline": "2027-01-02T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-14T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-12-14T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "aiBonusPoints": 0,
@@ -329,7 +321,7 @@
     "favourStatus": "Accepted",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -337,9 +329,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-12-06T11:00:00.000000000Z",
-    "updatedAt": "2026-12-07T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-06T11:00:00Z",
+    "updatedAt": "2026-12-07T11:00:00Z"
   },
   {
     "id": 10,
@@ -355,11 +346,11 @@
         "providerId": 28,
         "note": "Everything tested before I call it done.",
         "points": 45,
-        "deadline": "2026-12-28T11:00:00.0000000Z",
+        "deadline": "2026-12-28T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-29T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-29T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "aiBonusPoints": 0,
@@ -367,7 +358,7 @@
     "favourStatus": "Accepted",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -375,9 +366,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-26T11:00:00.000000000Z",
-    "updatedAt": "2026-11-27T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-26T11:00:00Z",
+    "updatedAt": "2026-11-27T11:00:00Z"
   },
   {
     "id": 11,
@@ -393,11 +383,11 @@
         "providerId": 5,
         "note": "I have done this exact thing before, so it should be quick.",
         "points": 40,
-        "deadline": "2026-12-31T11:00:00.0000000Z",
+        "deadline": "2026-12-31T11:00:00Z",
         "isCompleted": true,
         "active": true,
-        "createdAt": "2026-12-05T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-12-05T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "aiBonusPoints": 5,
@@ -415,9 +405,9 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 60,
     "awardedReputationPoints": 80,
-    "createdAt": "2026-11-18T11:00:00.000000000Z",
-    "updatedAt": "2026-11-19T11:00:00.000000000Z",
-    "completedAt": "2026-11-20T11:00:00.000000000Z"
+    "createdAt": "2026-11-18T11:00:00Z",
+    "updatedAt": "2026-11-19T11:00:00Z",
+    "completedAt": "2026-11-20T11:00:00Z"
   },
   {
     "id": 12,
@@ -433,11 +423,11 @@
         "providerId": 3,
         "note": "Everything tested before I call it done.",
         "points": 35,
-        "deadline": "2026-12-30T11:00:00.0000000Z",
+        "deadline": "2026-12-30T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-08T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-08T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "aiBonusPoints": 10,
@@ -445,7 +435,7 @@
     "favourStatus": "Canceled",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -453,9 +443,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-25T11:00:00.000000000Z",
-    "updatedAt": "2026-11-26T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-25T11:00:00Z",
+    "updatedAt": "2026-11-26T11:00:00Z"
   },
   {
     "id": 13,
@@ -471,11 +460,11 @@
         "providerId": 11,
         "note": "Two rounds of revisions included.",
         "points": 20,
-        "deadline": "2026-12-26T11:00:00.0000000Z",
+        "deadline": "2026-12-26T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-04T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-12-04T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "aiBonusPoints": 10,
@@ -483,7 +472,7 @@
     "favourStatus": "Requested",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -491,9 +480,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-15T11:00:00.000000000Z",
-    "updatedAt": "2026-11-18T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-15T11:00:00Z",
+    "updatedAt": "2026-11-18T11:00:00Z"
   },
   {
     "id": 14,
@@ -509,11 +497,11 @@
         "providerId": 5,
         "note": "Includes a short handover document.",
         "points": 35,
-        "deadline": "2026-12-29T11:00:00.0000000Z",
+        "deadline": "2026-12-29T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-13T11:00:00.000000000Z",
-        "updatedAt": "2026-12-16T11:00:00.000000000Z"
+        "createdAt": "2026-11-13T11:00:00Z",
+        "updatedAt": "2026-12-16T11:00:00Z"
       }
     ],
     "aiBonusPoints": 5,
@@ -521,7 +509,7 @@
     "favourStatus": "Accepted",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -529,9 +517,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-30T11:00:00.000000000Z",
-    "updatedAt": "2026-12-01T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-30T11:00:00Z",
+    "updatedAt": "2026-12-01T11:00:00Z"
   },
   {
     "id": 15,
@@ -547,11 +534,11 @@
         "providerId": 10,
         "note": "Everything tested before I call it done.",
         "points": 20,
-        "deadline": "2026-12-31T11:00:00.0000000Z",
+        "deadline": "2026-12-31T11:00:00Z",
         "isCompleted": true,
         "active": true,
-        "createdAt": "2026-11-22T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-11-22T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "aiBonusPoints": 5,
@@ -569,9 +556,9 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 30,
     "awardedReputationPoints": 40,
-    "createdAt": "2026-12-01T11:00:00.000000000Z",
-    "updatedAt": "2026-12-03T11:00:00.000000000Z",
-    "completedAt": "2026-12-03T11:00:00.000000000Z"
+    "createdAt": "2026-12-01T11:00:00Z",
+    "updatedAt": "2026-12-03T11:00:00Z",
+    "completedAt": "2026-12-03T11:00:00Z"
   },
   {
     "id": 16,
@@ -587,11 +574,11 @@
         "providerId": 24,
         "note": "I will work from a shared brief so nothing is lost.",
         "points": 40,
-        "deadline": "2026-12-27T11:00:00.0000000Z",
+        "deadline": "2026-12-27T11:00:00Z",
         "isCompleted": true,
         "active": true,
-        "createdAt": "2026-12-01T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-12-01T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "aiBonusPoints": 10,
@@ -599,7 +586,7 @@
     "favourStatus": "Completed",
     "isProviderCompleted": true,
     "requesterVerified": true,
-    "completionScore": 88.0,
+    "completionScore": 88,
     "completionScoreNote": "AI proof evaluation passed; points released.",
     "proofLinks": [
       "https://cdn.skillswap.demo/proof/deliverable-walkthrough"
@@ -609,9 +596,9 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 60,
     "awardedReputationPoints": 80,
-    "createdAt": "2026-11-10T11:00:00.000000000Z",
-    "updatedAt": "2026-11-11T11:00:00.000000000Z",
-    "completedAt": "2026-11-12T11:00:00.000000000Z"
+    "createdAt": "2026-11-10T11:00:00Z",
+    "updatedAt": "2026-11-11T11:00:00Z",
+    "completedAt": "2026-11-12T11:00:00Z"
   },
   {
     "id": 17,
@@ -627,11 +614,11 @@
         "providerId": 23,
         "note": "Happy to walk you through the result live.",
         "points": 20,
-        "deadline": "2026-12-27T11:00:00.0000000Z",
+        "deadline": "2026-12-27T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-01T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-12-01T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "aiBonusPoints": 10,
@@ -639,7 +626,7 @@
     "favourStatus": "PendingVerification",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -647,9 +634,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-20T11:00:00.000000000Z",
-    "updatedAt": "2026-11-23T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-20T11:00:00Z",
+    "updatedAt": "2026-11-23T11:00:00Z"
   },
   {
     "id": 18,
@@ -665,11 +651,11 @@
         "providerId": 16,
         "note": "Includes a short handover document.",
         "points": 45,
-        "deadline": "2026-12-26T11:00:00.0000000Z",
+        "deadline": "2026-12-26T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-12-04T11:00:00.000000000Z",
-        "updatedAt": "2026-12-15T11:00:00.000000000Z"
+        "createdAt": "2026-12-04T11:00:00Z",
+        "updatedAt": "2026-12-15T11:00:00Z"
       }
     ],
     "aiBonusPoints": 5,
@@ -677,7 +663,7 @@
     "favourStatus": "Draft",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -685,9 +671,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-11-25T11:00:00.000000000Z",
-    "updatedAt": "2026-11-27T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-11-25T11:00:00Z",
+    "updatedAt": "2026-11-27T11:00:00Z"
   },
   {
     "id": 19,
@@ -703,11 +688,11 @@
         "providerId": 10,
         "note": "Two rounds of revisions included.",
         "points": 35,
-        "deadline": "2026-12-26T11:00:00.0000000Z",
+        "deadline": "2026-12-26T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-23T11:00:00.000000000Z",
-        "updatedAt": "2026-12-17T11:00:00.000000000Z"
+        "createdAt": "2026-11-23T11:00:00Z",
+        "updatedAt": "2026-12-17T11:00:00Z"
       }
     ],
     "aiBonusPoints": 0,
@@ -715,7 +700,7 @@
     "favourStatus": "Accepted",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -723,9 +708,8 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-12-12T11:00:00.000000000Z",
-    "updatedAt": "2026-12-13T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-12T11:00:00Z",
+    "updatedAt": "2026-12-13T11:00:00Z"
   },
   {
     "id": 20,
@@ -741,11 +725,11 @@
         "providerId": 9,
         "note": "I will flag anything that needs your input early.",
         "points": 45,
-        "deadline": "2026-12-30T11:00:00.0000000Z",
+        "deadline": "2026-12-30T11:00:00Z",
         "isCompleted": false,
         "active": true,
-        "createdAt": "2026-11-22T11:00:00.000000000Z",
-        "updatedAt": "2026-12-14T11:00:00.000000000Z"
+        "createdAt": "2026-11-22T11:00:00Z",
+        "updatedAt": "2026-12-14T11:00:00Z"
       }
     ],
     "aiBonusPoints": 0,
@@ -753,7 +737,7 @@
     "favourStatus": "Canceled",
     "isProviderCompleted": false,
     "requesterVerified": false,
-    "completionScore": 0.0,
+    "completionScore": 0,
     "completionScoreNote": "",
     "proofLinks": [],
     "proofNote": "",
@@ -761,8 +745,7 @@
     "antiFarmingCapped": false,
     "awardedFavourPoints": 0,
     "awardedReputationPoints": 0,
-    "createdAt": "2026-12-05T11:00:00.000000000Z",
-    "updatedAt": "2026-12-07T11:00:00.000000000Z",
-    "completedAt": null
+    "createdAt": "2026-12-05T11:00:00Z",
+    "updatedAt": "2026-12-07T11:00:00Z"
   }
 ]
