@@ -9,8 +9,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- The publish output did not carry the RazorLight templates, which made
+         every email-dependent request 500. Copy them to publish explicitly. -->
     <Content Update="Email/Templates/*.cshtml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
   </ItemGroup>
 

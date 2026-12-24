@@ -1,10 +1,9 @@
 import axios, { AxiosError, AxiosHeaders, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios';
 import type { GenericResponse, TokenResponse } from '../types/api';
 import { ApiHttpError, extractErrorMessage } from '../utils/errors';
+import { API_BASE_URL } from '../config';
 
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5147'
-).replace(/\/+$/, '');
+export { API_BASE_URL };
 
 export const AUTH_STORAGE_KEY = 'skillswap.auth';
 

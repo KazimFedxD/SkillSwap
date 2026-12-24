@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { API_HOST } from '../config';
 
 export class ApiHttpError extends Error {
   status?: number;
@@ -47,7 +48,9 @@ export function extractErrorMessage(
   }
 
   if (isNetworkError) {
-    return 'Network error. Please verify the SkillSwap backend server is running.';
+    // Name the host we actually called: a DNS/TLS/CORS failure is invisible
+    // otherwise and reads like "the backend is down" when it may not be.
+    return `Network error reaching ${API_HOST}. Please verify the SkillSwap backend server is running.`;
   }
 
   if (payload && typeof payload === 'object') {
